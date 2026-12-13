@@ -20,6 +20,9 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameState="*res://scripts/autoload/game_state.gd"
+DayClock="*res://scripts/economy/day_clock.gd"
+Debt="*res://scripts/economy/debt.gd"
+Market="*res://scripts/economy/market.gd"
 
 [audio]
 
