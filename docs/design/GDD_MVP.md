@@ -13,7 +13,7 @@
 
 ### Pilares do MVP
 1. **Condução & Fuga Visceral (*GTA 2*):** Entrar num carro, fazer drift numa esquina estreita e despistar uma patrulha tem de ser divertido nos primeiros 30 segundos.
-2. **Loop Tátil de Produção & Lucro (*Schedule I*):** Produzir, embalar, negociar entregas e reinvestir cada euro em melhorias visíveis cria ritmo viciante.
+2. **Loop Tátil de Produção & Lucro (*Schedule I*):** Produzir, embalar, negociar entregas e reinvestir cada Woke Coin em melhorias visíveis cria ritmo viciante.
 3. **Risco vs. Recompensa Constante:** Rotas rápidas passam pela esquadra; produtos de maior margem geram mais *Heat*; transportar demasiado stock de uma vez multiplica o risco de confisco.
 4. **Escopo Fechado para Steam:** Um único bairro denso e rejogável (**Docas Velhas**) que prova todo o ciclo do jogo antes de escalar para a cidade completa.
 
@@ -34,7 +34,7 @@
    - **Estação de Produção:** Converte matéria-prima em produto bruto (temporizador curto; no Sprint 1 pode começar com interação direta + barra de progresso).
    - **Estação de Embalagem:** Embala lotes em doses prontas para venda (+30% de valor comercial e venda instantânea na rua).
 3. **Receber Pedidos (Telemóvel / Pager no HUD):**
-   - Clientes nas Docas Velhas enviam pedidos periódicos (produto, quantidade, oferta em €, ponto de encontro no minimapa e tempo limite).
+   - Clientes nas Docas Velhas enviam pedidos periódicos (produto, quantidade, oferta em WKC, ponto de encontro no minimapa e tempo limite).
    - O jogador aceita ou recusa (recusar demais reduz lealdade do cliente; aceitar sem cumprir gera penalização ligeira).
 4. **Distribuir (A pé ou de Carro):**
    - Deslocação até ao ponto de entrega; interação rápida com o cliente (1–2s) para trocar mercadoria por dinheiro vivo.
@@ -54,44 +54,44 @@
 
 ## 3. Economia, Receitas & Curva de Progressão
 
-> **Moeda:** Euro (`€`).  
-> **Alvo de Duração do MVP:** 30–45 minutos para ir de `150 €` iniciais até liquidar a dívida de `2.500 €` e desbloquear o estado "Dono das Docas".
+> **Moeda:** Woke Coin (abreviatura `WKC`, escrita depois do valor: `150 WKC`). Moeda fictícia de Porto-Bruma; os valores mantêm-se.  
+> **Alvo de Duração do MVP:** 30–45 minutos para ir de `150 WKC` iniciais até liquidar a dívida de `2.500 WKC` e desbloquear o estado "Dono das Docas".
 
 ### 3.1 Matérias-Primas & Consumíveis
 
-| ID | Item | Custo (€) | Onde Obter | Uso |
+| ID | Item | Custo (WKC) | Onde Obter | Uso |
 | --- | --- | ---: | --- | --- |
-| `mat_folha` | Sementes / Folha Bruta | 20 € | Fornecedor do Cais | Receita Tier 1 |
-| `mat_solvente` | Solvente Industrial | 45 € | Fornecedor do Cais | Receita Tier 2 |
-| `mat_cristal` | Reagente Portuário | 90 € | Sindicato do Cais (Rep. ≥ 20) | Receita Tier 3 |
-| `mat_saco` | Pack de Embalagens (×5) | 15 € | Fornecedor do Cais | Embalar qualquer produto (3 €/un.) |
+| `mat_folha` | Sementes / Folha Bruta | 20 WKC | Fornecedor do Cais | Receita Tier 1 |
+| `mat_solvente` | Solvente Industrial | 45 WKC | Fornecedor do Cais | Receita Tier 2 |
+| `mat_cristal` | Reagente Portuário | 90 WKC | Sindicato do Cais (Rep. ≥ 20) | Receita Tier 3 |
+| `mat_saco` | Pack de Embalagens (×5) | 15 WKC | Fornecedor do Cais | Embalar qualquer produto (3 WKC/un.) |
 
 ### 3.2 Tabela de Receitas & Produtos (MVP)
 
 | ID | Produto | Tier | Ingredientes | Tempo Prod. | Preço Base (Granel) | Preço Embalado (+30%) | Margem Líquida (Embalado) | Heat por Venda | Desbloqueio |
 | --- | --- | :---: | --- | :---: | ---: | ---: | ---: | :---: | --- |
-| `prod_erva` | **Erva do Cais** | 1 | `1× mat_folha` | 8 s | 45 € | 60 € | **+37 €** | +5 | Início |
-| `prod_ferrugem` | **Pó de Ferrugem** | 2 | `1× mat_folha` + `1× mat_solvente` | 14 s | 120 € | 155 € | **+87 €** | +12 | Upgrade Bancada Nv. 2 |
-| `prod_gelo` | **Gelo de Porto** | 3 | `1× mat_solvente` + `1× mat_cristal` | 20 s | 240 € | 310 € | **+172 €** | +22 | Reputação Sindicato ≥ 20 |
+| `prod_erva` | **Erva do Cais** | 1 | `1× mat_folha` | 8 s | 45 WKC | 60 WKC | **+37 WKC** | +5 | Início |
+| `prod_ferrugem` | **Pó de Ferrugem** | 2 | `1× mat_folha` + `1× mat_solvente` | 14 s | 120 WKC | 155 WKC | **+87 WKC** | +12 | Upgrade Bancada Nv. 2 |
+| `prod_gelo` | **Gelo de Porto** | 3 | `1× mat_solvente` + `1× mat_cristal` | 20 s | 240 WKC | 310 WKC | **+172 WKC** | +22 | Reputação Sindicato ≥ 20 |
 
 *Nota para Sprint 1 (Protótipo Base):* Para acelerar o primeiro build jogável, o Engenheiro pode ativar apenas `prod_erva` na Estação 1 e manter os IDs de Tier 2/3 preparados na tabela de dados.
 
 ### 3.3 Upgrades do MVP (Armazém 4B & Logística)
 
-| ID | Upgrade | Custo (€) | Efeito Mecânico |
+| ID | Upgrade | Custo (WKC) | Efeito Mecânico |
 | --- | --- | ---: | --- |
-| `upg_mochila_1` | Mochila Reforçada | 250 € | Inventário a pé passa de 6 para 12 unidades |
-| `upg_bancada_2` | Bancada Química Nv. 2 | 450 € | Desbloqueia *Pó de Ferrugem* e reduz tempo de produção em 25% |
-| `upg_embalagem_2` | Seladora Rápida | 350 € | Embalagem instantânea em lotes de 5 doses |
-| `upg_carro_furgao` | Carrinha "Baleia" (Comercial) | 800 € | Bagageira com 30 slots, maior resistência a colisões |
-| `upg_carro_coupe` | Coupé "Faísca" (Desportivo) | 1.200 € | +35% velocidade máxima, drift ágil para fugas Nv. 2–3 |
-| `upg_pintura` | Garagem de Chapa Fria | 900 € | Permite limpar Nível de Procura 1–2 no esconderijo por 150 € |
-| `upg_corredor_1` | Corredor de Rua (NPC) | 1.500 € | Entrega automaticamente 1 lote de *Erva do Cais* a cada 60 s (fica com 20% de comissão) |
+| `upg_mochila_1` | Mochila Reforçada | 250 WKC | Inventário a pé passa de 6 para 12 unidades |
+| `upg_bancada_2` | Bancada Química Nv. 2 | 450 WKC | Desbloqueia *Pó de Ferrugem* e reduz tempo de produção em 25% |
+| `upg_embalagem_2` | Seladora Rápida | 350 WKC | Embalagem instantânea em lotes de 5 doses |
+| `upg_carro_furgao` | Carrinha "Baleia" (Comercial) | 800 WKC | Bagageira com 30 slots, maior resistência a colisões |
+| `upg_carro_coupe` | Coupé "Faísca" (Desportivo) | 1.200 WKC | +35% velocidade máxima, drift ágil para fugas Nv. 2–3 |
+| `upg_pintura` | Garagem de Chapa Fria | 900 WKC | Permite limpar Nível de Procura 1–2 no esconderijo por 150 WKC |
+| `upg_corredor_1` | Corredor de Rua (NPC) | 1.500 WKC | Entrega automaticamente 1 lote de *Erva do Cais* a cada 60 s (fica com 20% de comissão) |
 
 ### 3.4 Curva de Progressão Esperada (Bairro 1)
-- **Minutos 0–10 (Sobrevivência):** Começa com `150 €`, carro velho (Sedan "Sucata") e Armazém 4B. Faz 4–6 entregas de *Erva do Cais*, compra `upg_mochila_1`.
+- **Minutos 0–10 (Sobrevivência):** Começa com `150 WKC`, carro velho (Sedan "Sucata") e Armazém 4B. Faz 4–6 entregas de *Erva do Cais*, compra `upg_mochila_1`.
 - **Minutos 10–25 (Escalada):** Desbloqueia `upg_bancada_2`, começa a vender *Pó de Ferrugem*, enfrenta as primeiras perseguições de Nível 1–2 e escolhe entre a Carrinha (volume) ou o Coupé (velocidade).
-- **Minutos 25–45 (Domínio):** Atinge Reputação ≥ 20 com o Sindicato, vende *Gelo de Porto*, contrata o 1.º Corredor e liquida a dívida de `2.500 €` ao Tio Brito, concluindo o arco do MVP.
+- **Minutos 25–45 (Domínio):** Atinge Reputação ≥ 20 com o Sindicato, vende *Gelo de Porto*, contrata o 1.º Corredor e liquida a dívida de `2.500 WKC` ao Tio Brito, concluindo o arco do MVP.
 
 ---
 
@@ -122,7 +122,7 @@ O sistema combina um medidor interno de **Heat (0–100)** com **3 Estrelas/Nív
 - **Linha de Visão (LoS):** Enquanto nenhum carro/agente tiver linha de visão direta para o jogador, o temporizador de arrefecimento conta em decrescente (ícone de estrelas a piscar no HUD).
 - **Esconderijos & Becos:** Becos de 2 tiles de largura bloqueiam carros patrulha largos; entrar no Armazém 4B só é permitido fora de linha de visão.
 - **Detenção ("PRESO"):** Acontece se o jogador ficar imobilizado (a pé ou carro parado) junto a um agente durante **3 segundos seguidos**.
-  - **Penalização:** Confisco do stock transportado no inventário/bagageira (o stock guardado no Armazém 4B fica seguro) + multa de **20% do dinheiro em mão** (mínimo `100 €`, nunca deixa o saldo negativo) + respawn à porta da Esquadra das Docas.
+  - **Penalização:** Confisco do stock transportado no inventário/bagageira (o stock guardado no Armazém 4B fica seguro) + multa de **20% do dinheiro em mão** (mínimo `100 WKC`, nunca deixa o saldo negativo) + respawn à porta da Esquadra das Docas.
 
 ---
 
@@ -141,11 +141,11 @@ O sistema combina um medidor interno de **Heat (0–100)** com **3 Estrelas/Nív
 | **Cartel da Baixa** *(Pós-MVP)* | Centro Financeiro (Bairro 2) | Mencionado nos diálogos como o próximo patamar; envia um emissário no final do MVP. | Desconhecida |
 
 ### 5.3 Sinopse do Prólogo
-**Vasco "Mãos-Limpas" Mendes**, ex-despachante aduaneiro, foi usado como bode expiatório quando um contentor de químicos desapareceu no Cais Sul. Sem emprego e com uma dívida de **2.500 €** ao agiota **Tio Brito**, Vasco recebe um ultimato de sete dias — e uma chave enferrujada do **Armazém 4B**, uma arrecadação abandonada com uma bancada improvisada e um velho sedan à porta. Se não conseguir pôr o produto na rua, fugir à PMP e afastar *Os Ferrugem*, vai acabar no fundo do estuário.
+**Vasco "Mãos-Limpas" Mendes**, ex-despachante aduaneiro, foi usado como bode expiatório quando um contentor de químicos desapareceu no Cais Sul. Sem emprego e com uma dívida de **2.500 WKC** ao agiota **Tio Brito**, Vasco recebe um ultimato de sete dias — e uma chave enferrujada do **Armazém 4B**, uma arrecadação abandonada com uma bancada improvisada e um velho sedan à porta. Se não conseguir pôr o produto na rua, fugir à PMP e afastar *Os Ferrugem*, vai acabar no fundo do estuário.
 
 ### 5.4 Personagens-Chave do MVP
 - **Vasco Mendes (Protagonista):** Pragmático, sarcástico, conhece cada atalho das docas.
-- **Tio Brito (Credor / Contacto Inicial):** Dono da tasca "Âncora Torta". Dá os primeiros contactos de clientes e cobra a dívida de `2.500 €`.
+- **Tio Brito (Credor / Contacto Inicial):** Dono da tasca "Âncora Torta". Dá os primeiros contactos de clientes e cobra a dívida de `2.500 WKC`.
 - **Mestre Rui (Sindicato do Cais):** Encarregado das gruas; vende matéria-prima sem fazer perguntas a quem paga a horas.
 - **Rato (Líder local dos Ferrugem):** Jovem ambicioso que tenta cobrar "taxa de esquina" ao jogador a meio do MVP.
 
@@ -153,7 +153,7 @@ O sistema combina um medidor interno de **Heat (0–100)** com **3 Estrelas/Nív
 1. **M1 — *Primeiro Lote*:** Ir ao Fornecedor do Cais, comprar `mat_folha` e `mat_saco`, produzir e embalar 3 doses de *Erva do Cais* no Armazém 4B.
 2. **M2 — *Entrega Quente*:** Entrar no carro, aceitar 2 pedidos pelo telemóvel e entregá-los no Bairro Operário antes do tempo expirar.
 3. **M3 — *Calor nas Costas*:** Uma entrega à noite é interrompida por uma patrulha (Nível 1 forçado). Despistar a polícia pelos becos e regressar ao Armazém 4B.
-4. **M4 — *Dono do Cais*:** Comprar a Bancada Nv. 2, atingir Reputação 20 com o Sindicato e entregar `2.500 €` ao Tio Brito — desbloqueando o estatuto de **Dono das Docas** e o gancho narrativo para o Bairro 2.
+4. **M4 — *Dono do Cais*:** Comprar a Bancada Nv. 2, atingir Reputação 20 com o Sindicato e entregar `2.500 WKC` ao Tio Brito — desbloqueando o estatuto de **Dono das Docas** e o gancho narrativo para o Bairro 2.
 
 ---
 
@@ -211,11 +211,11 @@ O sistema combina um medidor interno de **Heat (0–100)** com **3 Estrelas/Nív
 ## 8. Notas de Integração para a Equipa (Sprint 1)
 
 - **@Engenheiro Godot & Física:**
-  - Priorizar no protótipo base: movimento a pé (`CharacterBody2D`), entrar/sair do carro (`E`), condução arcade com derrapagem controlada, 1 estação funcional de produção/venda no Armazém 4B, contador de `€`, inventário simples e `WantedLevel` (0–3) ligado ao HUD.
+  - Priorizar no protótipo base: movimento a pé (`CharacterBody2D`), entrar/sair do carro (`E`), condução arcade com derrapagem controlada, 1 estação funcional de produção/venda no Armazém 4B, contador de `WKC`, inventário simples e `WantedLevel` (0–3) ligado ao HUD.
   - Guardar dados de produtos/upgrades em `Resource` (`.tres`) ou JSON em `game/data/` usando os IDs da Secção 3 para facilitar o balanceamento.
 - **@Arte 2D & Assets:**
   - Tile base `32×32 px`, estética industrial neo-noir tipo *GTA 2* (asfalto escuro, marcações amarelas/brancas, telhados com leve profundidade 2.5D, luzes quentes nos candeeiros).
-  - Prioridade Sprint 1: tiles de estrada/passeio/parede/água, sprite do Vasco, Sedan "Sucata", Carro Patrulha PMP e ícones de HUD (`€`, estrela de procura, produto, telemóvel).
+  - Prioridade Sprint 1: tiles de estrada/passeio/parede/água, sprite do Vasco, Sedan "Sucata", Carro Patrulha PMP e ícones de HUD (`WKC`, estrela de procura, produto, telemóvel).
 - **@Áudio & Banda Sonora:**
   - SFX prioritários: notificação de pedido (pager/telemóvel), caixa registadora/venda, motor/aceleração, derrapagem/colisão e sirene policial com efeito posicional 2D.
 - **@QA & Lançamento Steam:**
