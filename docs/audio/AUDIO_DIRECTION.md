@@ -75,6 +75,29 @@ Integration notes:
 - Shop sounds: door bell on the shop's entrance `Area2D` `body_entered`; cash register when a purchase succeeds. Positional (`AudioStreamPlayer2D`, `max_distance = 400`) so they stay local to the shop.
 - Traffic bed: one non-positional `AudioStreamPlayer` on the Ambience bus with `volume_db` driven by local traffic density (e.g. -18 dB empty street to -6 dB on avenues). Individual NPC cars add their own `sfx_engine_loop` with `pitch_scale` 0.7–1.2 and `max_distance = 600`, only within the screen plus a margin, capped at 6 simultaneous engines.
 
+## 5c. Sprint 2 combat and arcade UI (delivered)
+
+| Event | File | Bus | Type | Notes |
+| --- | --- | --- | --- | --- |
+| Pistol shot | `sfx/sfx_pistol_shot.tres` | SFX | One-shot | 0.45 s, sharp crack + punchy body |
+| SMG shot (per round) | `sfx/sfx_smg_shot.tres` | SFX | One-shot | 0.22 s, short so it retriggers at ~12 rounds/s |
+| Shotgun shot | `sfx/sfx_shotgun_shot.tres` | SFX | One-shot | 0.85 s, low boom + long tail |
+| Reload | `sfx/sfx_reload.tres` | SFX | One-shot | 0.9 s: mag out, mag in, slide rack. Scale `pitch_scale` to fit each weapon's reload time |
+| Empty trigger | `sfx/sfx_dry_fire.tres` | SFX | One-shot | 0.15 s click, play when firing with an empty magazine |
+| Player hurt | `sfx/sfx_player_hurt.tres` | SFX | One-shot | 0.35 s thump + non-verbal "oof". Throttle to one every 0.25 s |
+| Button press | `ui/ui_click.tres` | UI | One-shot | Chunky metal tick + square blip |
+| Focus / hover | `ui/ui_focus.tres` | UI | One-shot | Quiet tick, also on controller focus change |
+| Back / cancel | `ui/ui_back.tres` | UI | One-shot | Two descending blips |
+| WKC gained | `ui/ui_wkc_gain.tres` | UI | One-shot | Arcade coin "ka-ching" when the WKC counter goes up |
+| Wanted level up | `ui/ui_wanted_up.tres` | UI | One-shot | Triple alarm stab, once per level gained |
+| Phone vibration | `ui/ui_phone_vibrate.tres` | UI | One-shot | Two buzzes; pair with `sfx_order_notify` for new customer messages |
+
+Integration notes:
+- Weapon shots: `AudioStreamPlayer2D` on the shooter with `max_distance = 1200` (gunfire must be heard off-screen). Use `play_varied` with pitch ±6 % and volume ±1.5 dB. For the SMG, a pool of 3 players per weapon so rounds overlap instead of cutting each other.
+- NPC/police shots use the same files; the player's own shots can be non-positional at -2 dB so they never pan.
+- Player hurt, reload and dry fire are non-positional (`AudioStreamPlayer`) on the player.
+- UI sounds: non-positional, UI bus, `process_mode = PROCESS_MODE_ALWAYS` so they still play in the pause menu. Hook `ui_focus` to `focus_entered` and `ui_click` to `pressed` once in the Theme's base button script.
+
 ## 6. Dynamic mix and wanted level
 
 | Wanted level | Music | Ambience | Siren |

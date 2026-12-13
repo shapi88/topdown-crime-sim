@@ -17,6 +17,18 @@ Every file in `game/assets/audio/` listed below is **original**, procedurally ge
 | `sfx/sfx_firetruck_siren_loop.tres` | Procedural (original) | CC0 | Yes |
 | `sfx/sfx_ambulance_siren_loop.tres` | Procedural (original) | CC0 | Yes |
 | `ambience/amb_traffic_loop.tres` | Procedural (original) | CC0 | Yes |
+| `sfx/sfx_pistol_shot.tres` | Procedural (original) | CC0 | No |
+| `sfx/sfx_smg_shot.tres` | Procedural (original) | CC0 | No |
+| `sfx/sfx_shotgun_shot.tres` | Procedural (original) | CC0 | No |
+| `sfx/sfx_reload.tres` | Procedural (original) | CC0 | No |
+| `sfx/sfx_dry_fire.tres` | Procedural (original) | CC0 | No |
+| `sfx/sfx_player_hurt.tres` | Procedural (original) | CC0 | No |
+| `ui/ui_click.tres` | Procedural (original) | CC0 | No |
+| `ui/ui_focus.tres` | Procedural (original) | CC0 | No |
+| `ui/ui_back.tres` | Procedural (original) | CC0 | No |
+| `ui/ui_wkc_gain.tres` | Procedural (original) | CC0 | No |
+| `ui/ui_wanted_up.tres` | Procedural (original) | CC0 | No |
+| `ui/ui_phone_vibrate.tres` | Procedural (original) | CC0 | No |
 | `buses/default_bus_layout.tres` | Godot configuration | CC0 | — |
 
 ## Rule for new assets
