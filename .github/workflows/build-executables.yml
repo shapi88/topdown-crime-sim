@@ -6,7 +6,15 @@ on:
     paths:
       - "game/**"
       - ".github/workflows/build-executables.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "game/**"
+      - ".github/workflows/build-executables.yml"
   workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.3"
 
 jobs:
   export:
@@ -17,39 +25,94 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          lfs: true
 
-      - name: Verify Godot project exists
+      - name: Check Godot project
+        id: project
         run: |
-          if [ ! -f game/project.godot ]; then
-            echo "game/project.godot ainda não foi criado. A aguardar commit inicial do Engenheiro Godot & Física."
-            exit 0
+          if [ -f game/project.godot ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "game/project.godot does not exist yet. Skipping export."
+          fi
+
+      # In GitHub Actions containers HOME is /github/home, but the image
+      # installs export templates under /root. Without this the export fails
+      # with "No export template found".
+      - name: Setup export templates
+        if: steps.project.outputs.exists == 'true'
+        run: |
+          mkdir -v -p ~/.local/share/godot/export_templates/
+          if [ -d /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ] && [ ! -d ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable ]; then
+            cp -r /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/
+          fi
+          ls ~/.local/share/godot/export_templates/
+
+      # A clean runner has no .godot/imported/. Without a prior import,
+      # PNG/OGG/WAV files can be left out of the .pck or break the export.
+      # Exit-time cleanup messages ("resources still in use at exit",
+      # "leaked at exit") are ignored: they affect neither the import nor the game.
+      - name: Import resources (headless)
+        if: steps.project.outputs.exists == 'true'
+        run: |
+          cd game
+          godot --headless --verbose --import 2>&1 | tee ../import.log
+          if grep -E "^(ERROR|SCRIPT ERROR)" ../import.log | grep -v -E "still in use at exit|leaked at exit"; then
+            echo "::error::Errors during Godot resource import."
+            exit 1
           fi
 
       - name: Create build output directories
+        if: steps.project.outputs.exists == 'true'
         run: mkdir -p builds/windows builds/macos
 
       - name: Export Windows Desktop (.exe)
-        if: hashFiles('game/project.godot') != ''
+        if: steps.project.outputs.exists == 'true'
         run: |
           cd game
           godot --headless --verbose --export-release "Windows Desktop" "../builds/windows/TopDownCrimeSim.exe"
 
       - name: Export macOS (.zip / .app)
-        if: hashFiles('game/project.godot') != ''
+        if: steps.project.outputs.exists == 'true'
         run: |
           cd game
           godot --headless --verbose --export-release "macOS" "../builds/macos/TopDownCrimeSim-macOS.zip"
 
+      # Godot can exit with code 0 even when an export fails.
+      # Make sure the binaries exist and have a plausible size.
+      - name: Verify artifacts are not empty
+        if: steps.project.outputs.exists == 'true'
+        run: |
+          set -e
+          check() {
+            f="$1"; min="$2"
+            if [ ! -s "$f" ]; then
+              echo "::error::$f is missing or empty."; exit 1
+            fi
+            size=$(stat -c%s "$f")
+            echo "$f: $size bytes"
+            if [ "$size" -lt "$min" ]; then
+              echo "::error::$f is only $size bytes (expected at least $min)."; exit 1
+            fi
+          }
+          check builds/windows/TopDownCrimeSim.exe 10000000
+          check builds/macos/TopDownCrimeSim-macOS.zip 10000000
+          unzip -l builds/macos/TopDownCrimeSim-macOS.zip | grep -q "\.app/" || { echo "::error::The macOS .zip does not contain a .app."; exit 1; }
+
       - name: Upload Windows executable artifact
-        if: hashFiles('game/project.godot') != ''
+        if: steps.project.outputs.exists == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: TopDownCrimeSim-Windows
           path: builds/windows/
+          if-no-files-found: error
 
       - name: Upload macOS executable artifact
-        if: hashFiles('game/project.godot') != ''
+        if: steps.project.outputs.exists == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: TopDownCrimeSim-macOS
           path: builds/macos/
+          if-no-files-found: error
