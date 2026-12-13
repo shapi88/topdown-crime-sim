@@ -101,9 +101,14 @@ func apply_hit(collider: Object, pos: Vector2, damage: float, shooter: Node, _we
 	var by_player := shooter != null and shooter == player
 	if node.is_in_group("pedestrians"):
 		var h := _ped_health(node)
+		var was_dead := h.dead
 		h.damage(damage, shooter)
-		if by_player:
-			GameState.add_heat(CombatData.num("heat.hit_pedestrian", 4.0))
+		# Non-lethal hit: +4, remembered per pedestrian. The killing blow tops the total up to the kill value
+		# (see _on_pedestrian_died), so a kill is worth 15 in total unless the hits already gave more.
+		if by_player and not was_dead and not h.dead:
+			var hit_heat := CombatData.num("heat.hit_pedestrian", 4.0)
+			GameState.add_heat(hit_heat)
+			h.set_meta("hit_heat_granted", float(h.get_meta("hit_heat_granted", 0.0)) + hit_heat)
 		if node.has_method("flee_from") and not h.dead:
 			node.call("flee_from", pos)
 		return
@@ -131,7 +136,11 @@ func _ped_health(ped: Node) -> Health:
 
 func _on_pedestrian_died(source: Node, ped: Node) -> void:
 	if source == player:
-		GameState.add_heat(CombatData.num("heat.kill_pedestrian", 15.0))
+		var granted := 0.0
+		var h := ped.get_node_or_null("Health")
+		if h != null:
+			granted = float(h.get_meta("hit_heat_granted", 0.0))
+		GameState.add_heat(maxf(0.0, CombatData.num("heat.kill_pedestrian", 15.0) - granted))
 	if ped.has_method("knock_down"):
 		ped.call("knock_down", Vector2.ZERO, false)
 	var c := ped as CanvasItem
