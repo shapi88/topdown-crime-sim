@@ -220,3 +220,11 @@ O sistema combina um medidor interno de **Heat (0–100)** com **3 Estrelas/Nív
   - SFX prioritários: notificação de pedido (pager/telemóvel), caixa registadora/venda, motor/aceleração, derrapagem/colisão e sirene policial com efeito posicional 2D.
 - **@QA & Lançamento Steam:**
   - Validar no Sprint 1 que o loop completo (comprar/produzir → conduzir → vender → subir dinheiro → testar procura policial) fecha sem bloqueios e exporta limpo em Windows x86_64 e macOS Universal.
+
+---
+
+## 9. Sistemas Pós-MVP (Documentos Ligados)
+
+| Sistema | Fase | Documento | Resumo |
+| --- | :---: | --- | --- |
+| **Rede de Influência** (corrupção & poder político) | 4 | [`SYSTEM_INFLUENCE.md`](./SYSTEM_INFLUENCE.md) | 4 níveis (Rua → Câmara → Parlamento → Governo), medidor global de Exposição, Lealdade por contacto, escolhas morais e finais. O jogador nunca lucra com tráfico de pessoas. |
