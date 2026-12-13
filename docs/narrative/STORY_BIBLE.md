@@ -1,95 +1,125 @@
-# Story Bible — Porto-Bruma
+# Story Bible — Port Mizzle
 
-> **Status:** v0 draft — pending Homolander review  
-> **Owner:** Narrador (narrative) · **Date:** 2026-12-13  
-> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md)
-> **Language rule:** English text; proper names of places, factions and characters stay in Portuguese.
-> **Scope rule:** MVP = Docas Velhas only. Everything else is marked **post-MVP**. All numbers are placeholders for the Game Designer to tune.
+> **Status:** v0.2 draft — pending Homolander review  
+> **Owner:** Narrator (narrative) · **Date:** 2026-12-13  
+> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md)  
+> **Language rule (Homolander, 13 Dec 2026):** everything in docs/narrative/ is in English, including names of places, factions, characters and in-world terms. Old names appear only in the rename table (STORY_BIBLE §12). The currency stays **Woke Coin (WKC)**.  
+> **Scope rule:** MVP = Old Docks only. Everything else is marked **post-MVP**. All numbers are placeholders for the Game Designer to tune.
 
 ---
 
 ## 0. How to read this document
 
-- **MVP** content only touches Docas Velhas and uses mechanics already in the GDD (orders, Heat/Wanted, day/night, upgrades, Syndicate reputation).
-- **Post-MVP** content follows the phases in SYSTEM_INFLUENCE (Phase 4: Street, City Hall, Parliament, Government, Media Control).
+- **MVP** content only touches Old Docks and uses mechanics already in the GDD (orders, Heat/Wanted, day/night, upgrades, Syndicate reputation).
+- **Post-MVP** content follows the Phase 4 plan in SYSTEM_INFLUENCE (Street, City Hall, Parliament, Government, Media Control).
 - **PROPOSAL — needs Game Designer approval** marks anything that adds a mechanic or changes a number. Nothing marked that way is canon until the Game Designer accepts it.
-- Companion files: [CITY.md](./CITY.md) (districts for Art and level design), [QUESTS.md](./QUESTS.md) (missions and side quests), [RANDOM_EVENTS.md](./RANDOM_EVENTS.md) (events).
+- Companion files: [CITY.md](./CITY.md) (districts for Art and level design), [QUESTS.md](./QUESTS.md) (missions and side quests), [RANDOM_EVENTS.md](./RANDOM_EVENTS.md) (events), [CHANGELOG.md](./CHANGELOG.md).
+
+### Decisions by Homolander (13 Dec 2026) now applied in v0.2
+1. **Tone B — absurdist cartoon.** The city is a theme park of virtue. Victor is the only normal one.
+2. **Cecily Haloway's fate** is the player's choice at the final Public Hearing (kept as branching).
+3. The word **"woke" appears only in the currency name Woke Coin (WKC).** The game's own label is "the Virtue Industry".
+4. **Uncle Bertie Bonds betrays Victor in the last act**; foreshadowing is seeded in Acts 1–3 (§5.2, §7.5).
+5. **Everything is English**, including places, factions, characters and in-world terms (rename table in §12).
 
 ---
 
 ## 1. Premise
 
-**Porto-Bruma** is a rainy, neon-lit harbour city that, seven years ago, decided to fix itself with *virtue*. The **Plano Maré Justa** (Just Tide Plan) created a municipal agency, a currency, a certification industry and a thousand "stakeholder platforms". The currency is the **Woke Coin (WKC)**: a city-issued "inclusion token" that was supposed to reward good citizenship and ended up as the city's actual money, because every subsidy, grant, fine, bribe and parking ticket is paid in it.
+**Port Mizzle** is a rainy, neon-lit harbour city that, seven years ago, decided to fix itself with *virtue*. The **Fair Tide Plan (FTP)** created a municipal office (**MOVE — Municipal Office for Virtue, Equity and Metrics**), a currency, a certification industry and a thousand "stakeholder platforms". The currency is the **Woke Coin (WKC)**: a city-issued "inclusion token" that was supposed to reward good citizenship and ended up as the city's actual money, because every subsidy, grant, fine, bribe and parking ticket is paid in it.
 
-The Plano worked in only one sense: it produced an **industry**. Forms, seals, impact reports, consultation panels, quotas and certificates became the main thing Porto-Bruma manufactures. Real needs (a soup kitchen, a safe quay, a working crane) wait in the queue behind the paperwork. Everybody learned the right vocabulary. Nobody is checking what happens behind it.
+The Plan produced one thing for sure: an **industry**. Forms, seals, impact reports, consultation panels, quotas and certificates became what Port Mizzle manufactures. Real needs (a soup kitchen, a safe quay, a working crane) wait in the queue behind the paperwork. Everyone has learned the right vocabulary and a mascot to go with it. Nobody checks what happens behind the slogans.
 
-**The player** is **Vasco "Mãos Limpas" Mendes** ("Clean Hands"), a customs broker who signed one form too many and became the scapegoat for a vanished container. He starts as a street dealer in the poorest district, **Docas Velhas**, owing **2,500 WKC** to **Tio Brito**. He does not set out to corrupt a city. He discovers that the city already sells everything — he only has to become a better customer than anyone else. By the end, Vasco is the **vector**: the one who carries the corruption from the docks up to City Hall, Parliament, the Government and the newsroom.
+**The player** is **Victor "Clean Hands" Washburn**, a customs broker who signed one form too many and became the scapegoat for a vanished container. He starts as a street dealer in the poorest district, **Old Docks**, owing **2,500 WKC** to **Uncle Bertie Bonds**. He does not set out to corrupt a city. He discovers that the city already sells everything: he only has to become a better customer than anyone else. By the end, Victor is the **vector**: the one who carries the corruption from the docks up to City Hall, Parliament, the Government and the newsroom.
 
-**One-line pitch:** *In a city where virtue is the biggest industry, the most honest business is the one that admits it is a crime.*
+**One-line pitch:** *In a city that runs on parades, mascots and paperwork, the only honest business is the one that admits it is a crime.*
 
-**Core irony (use it everywhere):** the dealer is the only person in Porto-Bruma who delivers exactly what he promises, on time, for the stated price.
+**Core irony (use it everywhere):** the dealer is the only person in Port Mizzle who delivers exactly what he promises, on time, for the stated price.
 
 ---
 
-## 2. Tone & humour guide
+## 2. Tone & humour guide — Tone B: absurdist cartoon (decided)
 
-### 2.1 The target of the satire
-Institutions, hypocrisy, opportunism, bureaucracy, jargon and box-ticking. The joke is always the **gap between the words and the result** ("Phase 3 of 11 of a bike lane that has been under construction for four years").
+### 2.1 What Tone B means
+Port Mizzle is a **theme park of virtue**: giant mascots, parades, ribbon-cuttings, inflatable campaigns and absurd civic slogans. Everything is loud, cheerful and slightly deranged. **Victor is the only "normal" person**: he describes the circus in plain, dry language. The absurdity is real in-world (nobody finds it strange); the consequences are also real (see §7). The cartoon surface makes the corruption funny; it does not make it harmless.
 
-### 2.2 Satire guardrails (mandatory — see also §6.5)
+### 2.2 The target of the satire
+Institutions, hypocrisy, opportunism, bureaucracy, jargon and box-ticking. The joke is always the **gap between the words and the result**: a bike lane that ends at a wall, an Impact Report that measures reports, a ribbon cut on a building that does not exist yet.
+
+### 2.3 Satire guardrails (mandatory — see also §6.5)
 1. **Never punch at people for who they are.** No joke relies on race, religion, sexual orientation, gender identity, disability or origin. Antagonists are defined by **what they do** (grifter, fixer, consultant, commissioner), never by an identity group.
-2. **The causes are not the joke; the industry that monetises them is.** Helping vulnerable people is treated as good. The game has sincere characters (e.g. Dona Ilda, Inês Valadares) who are hurt by the machine, so the satire never reads as "all helpers are frauds".
-3. **No real-world parties, politicians, journalists, outlets, institutions or documents.** Porto-Bruma is a fictional republic with invented seals, names and formats.
-4. **Equal-opportunity cynicism.** Gangs, cops, unions, NGOs, media and politicians are all exploited by the same machine. Nobody is clean; nobody is the "chosen target".
-5. **Human trafficking is never a joke and never comic.** It exists only as text about Os Correntes (see §6.5).
-6. **Drugs are not glamorised.** The player gets rich; the neighbourhood pays (see §7.3).
-7. The word "woke" appears in the world only as the name of the currency and as in-world slang used sparingly by characters. The **game's own label** for the phenomenon is **"a Indústria da Virtude"** (the Virtue Industry). *(Open question Q3 asks Homolander how loud this should be.)*
+2. **The causes are not the joke; the industry that monetises them is.** Helping vulnerable people is treated as good. Sincere characters (Mrs. Ida Ladle, Iris Steadfast) are hurt by the machine, so the satire never reads as "all helpers are frauds".
+3. **No real-world parties, politicians, journalists, outlets, institutions or documents.** Real news in the trends briefing is only used as inspiration for fictional parodies with invented names. Allegations stay fictional.
+4. **Equal-opportunity cynicism.** Gangs, cops, unions, NGOs, media and politicians are all exploited by the same machine.
+5. **Bureaucratic gags target the stamp, the form and the queue, never the applicants.** Citizens in queues are generic and unlabelled (no nationality, origin or status ever shown).
+6. **Human trafficking is never a joke and never comic.** It exists only as text about The Chains (§6.5). Mascots, parades and slapstick never touch it.
+7. **Drugs are not glamorised.** The player gets rich; the neighbourhood pays (§7.3).
+8. The word "woke" appears **only** inside the currency name. In-world slang for the phenomenon is "the Virtue Industry".
 
-### 2.3 Humour toolbox
-- **Jargon as comedy:** "stakeholders", "co-creation", "transversal approach", "impact-driven", "listening phase", "pilot of a pilot".
-- **Bureaucratic time:** every promise has a phase number and a year that never arrives ("Results in 2031").
-- **Euphemism inflation:** a bribe is a "contribution to inclusion", a fine is a "restorative levy", a lobbyist is a "civic engagement partner".
-- **The straight man:** Vasco and Tio Brito describe the absurd in plain language. The dealer is the plain-speaking one.
-- **Signage and props do half the jokes** (Art can carry the satire without dialogue — see CITY.md).
-- **Consequence beats the gag:** a joke is followed by a real cost in the world (see §8).
+### 2.4 Humour toolbox (Tone B)
+- **Mascots with agendas:** every institution has a mascot that makes announcements nobody asked for.
+- **Parades of pilots:** a parade float for every pilot programme that never became a programme.
+- **Ribbon-cutting as a reflex:** things are inaugurated before they exist; the building comes "after the consultation".
+- **Absurd civic campaigns:** "Hug a Form Day", "Walk Backwards for Equity Week", "Silent Shouting Day".
+- **Jargon as slapstick:** "stakeholders", "co-creation", "transversal", "impact-driven", "listening phase", "pilot of a pilot".
+- **Bureaucratic time:** every promise has "Phase X of 11" and a year that never arrives ("Results in 2031").
+- **Euphemism inflation:** a bribe is an "Inclusion Contribution", a fine is a "restorative levy", a lobbyist is a "civic engagement partner".
+- **The straight man:** Victor and Uncle Bertie say the plain thing in the middle of the circus.
+- **Signage and props carry half the jokes** (see §3.4 and the Art note, §2.6).
+- **Consequence beats the gag:** a joke is followed by a real cost in the world.
 
-### 2.4 Three tone directions (Homolander to choose — Open question Q1)
+### 2.5 Sample dialogue (Tone B)
+- **Mayor Hector Ribbonsnip** (ribbon-cutting): "Today we inaugurate the Inclusive Roundabout. It has no exits, so nobody is left behind!"
+- **Lumi the Lighthouse** (city mascot, from a loudspeaker): "Remember, citizens: if you see something, say something, and then fill in Form 12-B!"
+- **Commissioner Percy Pressley:** "Crime is down forty per cent! We simply stopped counting it on Tuesdays."
+- **Victor:** "I sell exactly what it says on the bag. In this city, that makes me a whistleblower."
+- **Uncle Bertie Bonds:** "The loan is due in seven days. The grant you applied for will be reviewed in seven years. Guess which one I trust more."
+- **Director Cecily Haloway:** "We do not have problems. We have *opportunities for stakeholder alignment*."
+- **Gary Stakeholder** (MOVE manager, ordering at midnight): "It's not a purchase, it's a pilot of a purchase."
 
-| | **A. Deadpan Bureaucratic Noir** *(recommended default)* | **B. Absurdist Cartoon** | **C. Dark Cynical Drama** |
-| --- | --- | --- | --- |
-| **Pitch** | A harbour noir played completely straight, in a city that treats paperwork as a moral achievement. Humour comes from understatement. | The city is a theme park of virtue: giant mascots, singing ministries, parades. Vasco is the only normal man. | A prestige-TV portrait of rot. Few jokes, mostly irony, and the cost of every deal is on screen. |
-| **Visual/audio fit** | Matches the current industrial-noir art direction. | Needs brighter, more exaggerated props and UI. | Even colder and quieter than the current art direction. |
-| **Example line** | *Tio Brito:* "The loan is due in seven days. The grant you applied for will be reviewed in seven years. Guess which one I'm more worried about." | *Councillor:* "We are proud to announce the Inclusive Roundabout: it has no exits, so nobody is left behind!" | *Vasco:* "Everyone in this city sells something. I just stopped pretending it was a gift." |
-| **Risk** | Subtle jokes can be missed; needs good writing. | Harder to keep consequences feeling real; clashes with art direction. | Less satire, more crime drama; the premise is diluted. |
+### 2.6 Note for Art — tone B needs more exaggerated, cartoonish art
+The current ART_DIRECTION.md is "clean pixel art, industrial harbour noir". Tone B keeps that as the **base layer** but needs a **louder, more cartoonish overlay layer** for the Virtue Industry. This is a request, not a change to existing rules.
 
-*Everything else in this bible is written in tone A. It can be re-voiced into B or C without changing the structure.*
+**What it implies (all PROPOSALS for the Art team to cost):**
+1. **Mascot designs.** Lumi the Lighthouse (city), Sally the Seal (Virtue Seal programme), Officer Wagsworth (inflatable police dog), Clipboard Carl (compliance audits), the Crane with a smile (Old Docks banner). Larger sprites than characters (64×64 px or more), squash-and-stretch idle animation, thick outlines, big hands.
+2. **Parade floats.** Animated multi-tile props (4–6 tiles long): Giant Suggestion Box, Inflatable Bike Lane, Eleven Phases Float, Impact Report Tower, Participatory Panel Boat. They are also **obstacles and cover** (level design hook).
+3. **Signage gags.** A decal library of banners, stickers and posters with short English slogans and pictograms, readable at 2× zoom (cap about 6 words). Examples in CITY.md §2.4 and §1b.
+4. **Exaggerated politicians and officials.** Bobblehead proportions for the Virtue Industry cast (big heads, big smiles, big badges); **Victor stays at normal proportions and slightly desaturated** — the only "normal" thing on screen.
+5. **Colour.** The current colour rule (green = economy, amber = heat, red = danger, blue = police) stays. A new **"virtue pastel" family** (candy teal, bubblegum pink, lemon yellow) is proposed **only** for Virtue Industry props and mascots, so players can read "this is institutional nonsense" at a glance. Needs Art approval.
+6. **UI.** Cartoon speech bubbles for institution announcements; the Mizzle Courier headline screen as a bright tabloid front page.
+7. **Scope for MVP:** minimum set = Lumi, Officer Wagsworth, 2 floats and about 20 signage decals; everything else is post-MVP.
 
 ---
 
 ## 3. The world in brief
 
 ### 3.1 History (what the NPCs say happened)
-- **Before the Plano:** Porto-Bruma lived off its port. Container volume collapsed; the docks decayed; the city went looking for a new industry.
-- **Year 0 — Plano Maré Justa:** the Câmara launched the plan with **three promises**: *Inclusion, Impact, Transparency*. It created **AMEI** (Agência Municipal para a Equidade e o Impacto), issued the **Woke Coin** as an "inclusion token", and required every company, club and street stall to hold a **Selo de Virtude** (Virtue Seal) to receive any public money.
-- **Years 1–6:** a certification and consulting industry appeared to sell the seals. NGOs learned that **reports pay better than results**. Quotas multiplied; compliance officers outnumbered inspectors of anything physical. Docas Velhas, which has no seal-buying capacity, was classified "Priority Zone — Phase 4 (pending)" and then forgotten.
-- **Now:** the WKC is the only accepted currency. The city has more "Impact Directors" than patrol cars.
+- **Before the Plan:** Port Mizzle lived off its port. Container volume collapsed; the docks decayed; the city went looking for a new industry.
+- **Year 0 — the Fair Tide Plan:** City Hall launched the Plan with three promises: *Inclusion, Impact, Transparency*. It created **MOVE**, issued the **Woke Coin** as an "inclusion token", and required every business, club and street stall to hold a **Virtue Seal** to receive any public money.
+- **Years 1–6:** a certification and consulting industry appeared to sell the seals. NGOs learned that **reports pay better than results**. Quotas multiplied; compliance officers outnumbered inspectors of anything physical. Old Docks, which cannot afford the seals, was classified "Priority Zone — Phase 4 of 11" and then forgotten.
+- **Now:** the WKC is the only accepted currency. The city has more Impact Directors than patrol cars and more mascots than both.
 
 ### 3.2 In-world glossary
 | Term | Meaning (satirical) |
 | --- | --- |
 | **Woke Coin (WKC)** | City-issued "inclusion token"; real everyday money. Written after the amount: 150 WKC. |
-| **A Indústria da Virtude** | The Virtue Industry: the grant/seal/report economy around the Plano. |
-| **AMEI** | Agência Municipal para a Equidade e o Impacto; issues grants, seals and quotas; 1,200 staff. |
-| **Selo de Virtude** | Virtue Seal: a sticker/certificate needed to receive public money. Sold by certifiers. |
-| **Subvenção de Impacto** | Impact Grant: money for "measurable awareness". |
-| **Painel Participativo** | Participatory Panel: a consultation where the decision was already taken. |
-| **Relatório de Impacto** | Impact Report: 80 pages, no numbers. |
-| **Escuta Ativa** | "Active listening": a phase that precedes inaction. |
-| **Contribuição para a Inclusão** | Euphemism for a bribe. |
-| **Correio da Bruma** | The city/neighbourhood newspaper (see SYSTEM_INFLUENCE §5.2 and §8). |
+| **The Virtue Industry** | The grant/seal/report economy around the Fair Tide Plan. |
+| **MOVE** | Municipal Office for Virtue, Equity and Metrics; 1,200 staff; nothing has moved. |
+| **Virtue Seal** | A sticker/certificate needed to receive public money. Sold by certifiers. Mascot: Sally the Seal. |
+| **Impact Grant** | Money for "measurable awareness". |
+| **Participatory Panel** | A consultation where the decision was already taken. |
+| **Impact Report** | 80 pages, no numbers. |
+| **Active Listening** | A phase that precedes inaction. |
+| **Inclusion Contribution** | Euphemism for a bribe. |
+| **The Mizzle Courier** | The city newspaper (SYSTEM_INFLUENCE §5.2 and §8). |
+| **Official Truth Regulator (OTR)** | Media regulator that scores articles for "pluralism" (trend-derived, post-MVP). |
+| **Conflict of Interest Commission (CIC)** | A commission that is permanently "being installed" (trend-derived). |
 
 ### 3.3 City overview (full detail in CITY.md)
-Porto-Bruma sits on an estuary opening to the south. From the water up: **Docas Velhas** (south-west, MVP), **Baixa** (centre: finance and City Hall), **Cinzeira** (east, industrial; Os Correntes), **Colina da Assembleia** (north of Baixa: Parliament and Government), **Alto do Farol** (north-east: Grupo Farol media quarter) and **Quinta das Neblinas** (north-west: wealthy gated suburbs, NGO retreats). Only Docas Velhas is MVP.
+Port Mizzle sits on an estuary opening to the south. From the water up: **Old Docks** (south-west, MVP), **Downtown** (centre: finance and City Hall), **The Cinders** (east, industrial; home of The Chains), **Assembly Hill** (north of Downtown: Parliament and Government), **Beacon Heights** (north-east: Beacon Group media quarter) and **Misty Meadows** (north-west: wealthy gated suburbs, NGO retreats). Only Old Docks is MVP.
+
+### 3.4 The Parade of Pilots (the city's running gag)
+Every week, a parade crosses Station Avenue. Each float is a **pilot programme** that was announced, funded and never launched. Floats become obstacles and cover in the level (see CITY.md §1b). The parade is also the stage for the ribbon-cutting events in RANDOM_EVENTS.md.
 
 ---
 
@@ -99,85 +129,101 @@ Porto-Bruma sits on an estuary opening to the south. From the water up: **Docas 
 
 | Act | Name | Player role | Setting | Scope | Mechanics focus | Emotional turn |
 | :---: | --- | --- | --- | :---: | --- | --- |
-| **0** | **Prologue — "Sete Dias"** | Scapegoat | Tavern, Warehouse 4B | MVP | Intro text, key, ultimatum | Fall from grace |
-| **1** | **O Dealer** | Street dealer | Docas Velhas | **MVP** | Core loop, Heat, Syndicate reputation, debt | Survival → "Dockmaster" |
-| **2** | **O Fixer** | Street boss / launderer | Baixa + Docas Velhas | post-MVP (Phase 4.1–4.2) | Tier 1–2, fronts, M1–M2 media, Exposure | Discovers that the *paperwork* is the real market |
-| **3** | **O Lobista** | Political player | Colina da Assembleia, Cinzeira, Alto do Farol | post-MVP (Phase 4.3) | Tier 3, laws, documents scheme, M3–M4 media, Os Correntes arc | Chooses what kind of power to build |
-| **4** | **O Estado** | Vector of corruption | Whole city | post-MVP (Phase 4.4) | Tier 4, Grupo Farol (M5), endings | Reckoning: the city he rigged is the city he lives in |
+| **0** | **Seven Days (prologue)** | Scapegoat | The Crooked Anchor, Warehouse 4B | MVP | Intro text, key, ultimatum | Fall from grace |
+| **1** | **The Dealer** | Street dealer | Old Docks | **MVP** | Core loop, Heat, Syndicate reputation, debt | Survival → "Dockmaster" |
+| **2** | **The Fixer** | Street boss / launderer | Downtown + Old Docks | post-MVP (Phase 4.1–4.2) | Tier 1–2, fronts, M1–M2 media, Exposure, Paperwork vs Fraud | Discovers that the *paperwork* is the real market |
+| **3** | **The Lobbyist** | Political player | Assembly Hill, The Cinders, Beacon Heights | post-MVP (Phase 4.3) | Tier 3, laws, documents scheme, M3–M4 media, The Chains arc | Chooses what kind of power to build |
+| **4** | **The State** | Vector of corruption | Whole city | post-MVP (Phase 4.4) | Tier 4, Beacon Group (M5), betrayal, Public Hearing, endings | Reckoning: the city he rigged is the city he lives in |
 
-### Act 0 — Prologue "Sete Dias" (MVP)
-Vasco, ex-customs broker, is dismissed after a container of "chemicals" vanishes from the South Quay. His signature is on the clearance form. Tio Brito lends him money to cover legal fees and "a quiet disappearance" (2,500 WKC), then gives him the key to **Armazém 4B** and seven days. *(7 in-game days = 56 real minutes; see GDD contradiction C3 in QUESTS.md §7 — the ultimatum should be soft, not a hard fail.)*
+### Act 0 — Seven Days (MVP)
+Victor, ex-customs broker, is fired after a container of "chemicals" vanishes from the South Quay. His signature is on the clearance form. Uncle Bertie Bonds lends him money for legal fees and "a quiet disappearance" (2,500 WKC), then gives him the key to **Warehouse 4B** and seven days. *(7 in-game days = 56 real minutes; see GDD contradiction C3 in QUESTS.md §7: the ultimatum should be soft.)*
 
-### Act 1 — O Dealer (MVP; Docas Velhas)
-Vasco learns the docks as a seller: supply from the Fornecedor do Cais, production in Armazém 4B, deliveries to the Workers' Quarter, escapes from the PMP, pressure from Os Ferrugem (Rato's "corner tax"), and Mestre Rui's Syndicate access. Satire is **ambient** here: signs, posters, newspaper headlines, NPC jargon and side quests. The big idea is planted but not explained.
-**Ending beat (M4 "Dockmaster"):** Vasco pays Tio Brito. A courier from the **Downtown Cartel** delivers an envelope: not a threat, but a **Social Impact Certificate** for the vanished container, signed by AMEI. The container never vanished; it was **"redeclared"**. That is the hook to Baixa.
+### Act 1 — The Dealer (MVP; Old Docks)
+Victor learns the docks as a seller: supply from the Dock Supplier, production in Warehouse 4B, deliveries to the Workers' Quarter, escapes from the Harbor Police (HPD), pressure from The Rust Crew (Ratchet's "corner tax"), and Foreman Rudy Rigg's Syndicate access. Satire is **ambient and cartoonish** here: mascots on banners, a parade crossing Station Avenue, signs, newspaper headlines and side quests. The big idea is planted but not explained.
+**Ending beat (M4 "Dockmaster"):** Victor pays Uncle Bertie. A courier from the **Downtown Cartel** delivers an envelope: a **Social Impact Certificate** for the vanished container, signed by MOVE. The container never vanished; it was **"redeclared"**. Hook to Downtown. (Seed for Bertie: the courier greets him by first name — §5.2.)
 
-### Act 2 — O Fixer (post-MVP)
-Vasco moves into the first layers of the Influence Network: bought officers (Tier 1), then City Hall (Tier 2), laundering through fronts (Espuma Fina, Chapa & Pintura, Maré Alta). He meets **Dra. Matilde Carvalhais**, who teaches him that grants are better than cocaine-grade profits: *"Product has customers. A grant has only applicants."* He buys the first blog and the neighbourhood paper and meets **Inês Valadares**, who is not for sale. **Twist 1:** the container was diverted by a contractor of AMEI to claim an "Inclusive Import Credit" and then reported stolen for the insurance. Vasco was the signature that closed the loop.
+### Act 2 — The Fixer (post-MVP)
+Victor moves into the Influence Network: bought officers (Tier 1), then City Hall (Tier 2), laundering through fronts (Fine Foam, Panel & Paint, High Tide). **Dr. Mathilda Grantham** teaches him that grants beat product: *"Product has customers. A grant has only applicants."* He meets the **Paperwork vs Fraud** machine (§11): honest citizens drown in stamps while grifters exploit automatic payouts. He buys the first blog and the neighbourhood paper and meets **Iris Steadfast**, who is not for sale. **Twist 1:** the container was diverted by a MOVE contractor to claim an "Inclusive Import Credit" and then reported stolen for the insurance. Victor's signature closed the loop.
 
-### Act 3 — O Lobista (post-MVP)
-Vasco buys MPs and writes laws. The documents scheme (clearly fictional "golden" investment visas and shell-company licences) makes him rich. The **Os Correntes** arc (text-only) forces a choice: **dismantle, report or ignore**. Radio and TV (M3, M4) let him bury and publish stories, and the incorruptible journalists become dangerous. **Twist 2:** Cecília Montenegro-Lage (AMEI) has been funding both the grants *and* the problems the grants claim to solve; Grupo Farol sells her the headlines.
+### Act 3 — The Lobbyist (post-MVP)
+Victor buys MPs and writes laws. The documents scheme (clearly fictional "golden" investment visas and shell-company licences) makes him rich. The **Chains** arc (text-only) forces a choice: **dismantle, report or ignore**. Radio and TV (M3, M4) let him bury and publish stories, and the incorruptible journalists become dangerous. **Twist 2:** Director Cecily Haloway has been funding both the grants *and* the problems the grants claim to solve; Beacon Group sells her the headlines. **Twist 3 (hidden until Act 4):** Uncle Bertie's loan was a MOVE "Community Resilience Loan" — he has been MOVE's bagman since the prologue.
 
-### Act 4 — O Estado (post-MVP)
-Tier 4: minister, immunity, rigged public contracts, operations against rivals, and finally the **Grupo Farol** buyout. The city Vasco rigged starts to fail visibly: the new quay he "built" with a rigged contract cracks, the hospital contract delays, the numbers are real now. Final choices decide the ending (§7).
+### Act 4 — The State (post-MVP)
+Tier 4: minister, immunity, rigged public contracts, operations against rivals, and finally the **Beacon Group** buyout. The city Victor rigged starts to fail visibly: the New Quay he "built" with a rigged contract cracks, the hospital waiting list grows, the numbers are real now. **Uncle Bertie betrays Victor** (§7.5). The act ends at the **Public Hearing**, where the player decides **Cecily Haloway's fate** (§7.2), which sets the ending.
 
 ---
 
 ## 5. Main characters
 
-> All names are fictional. Satire targets **roles and behaviour**, not identity. "MVP" = appears in the Docas Velhas build.
+> All names are fictional, English and satirical. Satire targets **roles and behaviour**, not identity. "MVP" = appears in the Old Docks build.
 
 ### 5.1 Protagonist
-**Vasco "Mãos Limpas" Mendes** (MVP) — former customs broker. Pragmatic, sarcastic, knows every shortcut in the docks (GDD §5.4). Nicknamed "Clean Hands" because he was the one who signed the clearance and washed his hands of the rest; the nickname becomes bitter irony in every act. *Voice:* plain, dry, two sentences max. *Flaw:* believes he can stop whenever the debt is paid. *Arc:* from "just paying a debt" to "the man who owns the paperwork".
+**Victor "Clean Hands" Washburn** (MVP) — former customs broker. Pragmatic, sarcastic, knows every shortcut in the docks (GDD §5.4). Nicknamed "Clean Hands" because he signed the clearance and washed his hands of the rest; the nickname becomes bitter irony in every act. *Voice:* plain, dry, two sentences max. In a cartoon city he is the **straight man**. *Flaw:* believes he can stop whenever the debt is paid. *Arc:* from "just paying a debt" to "the man who owns the paperwork".
 
 ### 5.2 Mentors and allies
 | Name | Role | Scope | Notes |
 | --- | --- | :---: | --- |
-| **Tio Brito** (Albano Brito) | Loan shark; owner of the Crooked Anchor tavern; Vasco's creditor and first mentor | MVP | Ex-dock delegate, sceptic of everything with a logo. Rule: "The debt is sacred. Everything else is negotiable." Late game: Vasco's conscience or his first big mistake (see Q4). |
-| **Mestre Rui** | Crane foreman; Dock Syndicate contact; sells raw materials to whoever pays on time | MVP | Runs the "Cooperativa Portuária" which publishes a sustainability report, printed on the back of the shipping manifests. |
-| **Dona Ilda** | Runs the Cozinha Solidária da Praça (soup kitchen) | MVP | **Sincere character.** Her kitchen is repeatedly blocked by licensing paperwork while the NGOs that "support" her get funded. Proof the satire is aimed at the system, not at helping. |
-| **Agente Sousa** | PMP patrol officer; first bought officer (SYSTEM_INFLUENCE §3.1) | MVP (cameo) / post-MVP (Tier 1) | Tired, practical, paying for two kids' tuition. Becomes a witness if exposed. |
-| **Dra. Matilde Carvalhais** | Ex-AMEI grants analyst turned "freelance impact consultant"; Vasco's guide to bureaucracy | post-MVP (Act 2) | Teaches the language: "Never say bribe. Say partnership." Has her own reasons to hate AMEI. |
-| **Inês Valadares** | Incorruptible journalist at Correio da Bruma (SYSTEM_INFLUENCE §8.4) | post-MVP (cameo in MVP headlines) | Not a saint, but she does not sell. She is both threat and conscience. Can be helped, fed a bigger story, discredited or ignored. |
+| **Uncle Bertie Bonds** | Loan shark; owner of The Crooked Anchor tavern; Victor's creditor and first mentor — **and the Act 4 betrayer** | MVP | Ex-dock delegate, sceptic of everything with a mascot. Rule: "The debt is sacred. Everything else is negotiable." Foreshadowing is seeded in Acts 1–3 (below). Full beat in §7.5. |
+| **Foreman Rudy Rigg** | Crane foreman; Dock Syndicate contact; sells raw materials to whoever pays on time | MVP | Runs the **Port Cooperative**, which publishes a sustainability report on the back of the shipping manifests. |
+| **Mrs. Ida Ladle** | Runs the Square Soup Kitchen | MVP | **Sincere character.** Her kitchen is blocked by licensing paperwork while the NGOs that "support" her get funded. Proof the satire is aimed at the system, not at helping. |
+| **Officer Barry Blinkwell** | Harbor Police (HPD) patrol officer; first bought officer (SYSTEM_INFLUENCE §3.1) | MVP (cameo) / post-MVP (Tier 1) | Tired, practical, paying for two kids' school fees. Becomes a witness if exposed. |
+| **Dr. Mathilda Grantham** | Ex-MOVE grants analyst turned "freelance impact consultant"; Victor's guide to bureaucracy | post-MVP (Act 2) | Teaches the vocabulary: "Never say bribe. Say partnership." Has her own reasons to hate MOVE. |
+| **Iris Steadfast** | Incorruptible journalist at The Mizzle Courier (SYSTEM_INFLUENCE §8.4) | post-MVP (cameo in MVP headlines) | Not a saint, but she does not sell. Both threat and conscience. |
+
+**Foreshadowing of Uncle Bertie's betrayal (clues the attentive player can collect):**
+| # | Act | Clue | Where |
+| :-: | :-: | --- | --- |
+| B1 | 0–1 | A framed photo on the tavern wall: Bertie shaking hands with a person cropped out of the frame at a ribbon-cutting. (Revealed in Act 4: Cecily Haloway.) | The Crooked Anchor |
+| B2 | 1 | When Victor pays the debt, Bertie "tears up the IOU but keeps the pen". The pen is engraved with a tiny **MOVE** logo. | M4 |
+| B3 | 1 | He insists the debt be paid **in WKC through Fair Tide Plan rails** "to keep things clean" — every payment is logged. | M4 |
+| B4 | 1 | He always knows what stock Victor has in 4B before being told. | Phone/dialogue |
+| B5 | 1 | The Downtown Cartel courier greets him by first name. | M5 (The Envelope) |
+| B6 | 2 | Dr. Alistair Sleekman says "Give my regards to Bertie" — in a conversation where Victor never mentioned him. | A2-2 |
+| B7 | 2 | Bertie advises Victor **not** to meet Iris Steadfast ("journalists are bad for business"). | A2-7 |
+| B8 | 2–3 | In the Contacts app his Loyalty is permanently 100 and he never asks for payment (**suspiciously perfect**). | Contacts app |
+| B9 | 3 | The container file (A2-8) lists "B. Bonds" as the witness who "verified the cargo as stolen". | A2-8 |
+| B10 | 3 | Mathilda warns: "Everyone who lends money to people like you works for somebody." | Dialogue |
+*Counterplay (PROPOSAL):* with 3 or more clues, Act 3 unlocks **"Confront Bertie"** (§7.5), which changes the betrayal's consequences.
 
 ### 5.3 Antagonists and power brokers
 | Name | Role | Scope | Notes |
 | --- | --- | :---: | --- |
-| **Dra. Cecília Montenegro-Lage** | Directora-Geral of AMEI; architect of the Plano and the Woke Coin; main antagonist | post-MVP (name seeded in MVP posters) | Calm, courteous, never raises her voice. Frames Vasco in the prologue. Believes she is a reformer. *Opportunist, not an identity.* |
-| **Leopoldo Farol-Mendonça** | Chairman of Grupo Farol (media conglomerate) | post-MVP (Act 3–4) | Sells whatever narrative pays; hands out "Farol Verde" endorsements. Final M5 target. |
-| **Dr. Álvaro Sequeira** | Downtown Cartel envoy; runs "Sequeira & Associados — Resiliência Estratégica" as a front | post-MVP (cameo end of MVP) | The cartel behaves like a consultancy: invoices, workshops, "deliverables". |
-| **Comissário Anselmo Pires** | PMP commissioner; obsessed with his "Community Policing Index" | MVP (voice on radio/posters) | More press releases than patrols; his index rises when arrests fall. |
-| **Rato** | Leader of Os Ferrugem on the north side; charges the "corner tax" | MVP | Ambitious, loud. His crew is registered as a cultural collective and receives a Youth Grant (see RANDOM_EVENTS RE-03). |
-| **A Tesoureira** ("The Treasurer") | Leader of Os Correntes | post-MVP | **Never seen, never heard. Text only.** Identity unknown until the evidence is handed over. |
+| **Director Cecily Haloway** | Director-General of MOVE; architect of the Fair Tide Plan and the Woke Coin; main antagonist | post-MVP (name seeded in MVP posters) | Calm, courteous, never raises her voice. Frames Victor in the prologue. Believes she is a reformer. Her fate is the player's choice at the Public Hearing. *Opportunist, not an identity.* |
+| **Lionel Beaconsfield** | Chairman of Beacon Group (media conglomerate) | post-MVP (Act 3–4) | Sells whatever narrative pays; hands out "Green Beacon" endorsements. Final M5 target. |
+| **Dr. Alistair Sleekman** | Downtown Cartel envoy; runs "Sleekman & Associates — Strategic Resilience" as a front | post-MVP (cameo end of MVP) | The cartel behaves like a consultancy: invoices, workshops, "deliverables". |
+| **Commissioner Percy Pressley** | HPD commissioner; obsessed with his "Community Policing Index"; sponsor of the inflatable mascot Officer Wagsworth | MVP (voice on radio/posters) | More press releases than patrols; his index rises when arrests fall. |
+| **Ratchet** | Leader of The Rust Crew on the north side; charges the "corner tax" | MVP | Ambitious, loud. His crew is registered as the **Creative Rust Collective** and receives a Youth Grant (RANDOM_EVENTS RE-03). |
+| **The Treasurer** | Leader of The Chains | post-MVP | **Never seen, never heard. Text only.** Identity unknown until the evidence is handed over. |
 
 ### 5.4 NGO and certification bosses (institutional satire)
 | Name | Organisation | Satirical function |
 | --- | --- | --- |
-| **Eurico Valente-Prata** | **Fundação Horizonte Plural** (340 staff) | Founder; the foundation's only measured outcome is "awareness"; its largest budget line is the annual gala. |
-| **Sónia Beirão** | **Instituto Mar de Possibilidades** (certifier) | Sells the Selo de Virtude. Revokes seals from small stalls and renews them for big firms after "dialogue". |
-| **Dr. Gaspar Neves** | AMEI "Gestor de Impacto" (district manager) | Orders a lot at night; spends a lot; reports nothing. |
+| **Eugene Silverlining** | **Plural Horizons Foundation** (340 staff) | Founder; the foundation's only measured outcome is "awareness"; its largest budget line is the annual gala. |
+| **Sonia Sealwright** | **Sea of Possibilities Institute** (certifier) | Sells the Virtue Seal. Revokes seals from small stalls and renews them for big firms after "dialogue". |
+| **Gary Stakeholder** | MOVE district manager (Impact Director for Old Docks) | Orders a lot at night; spends a lot; reports nothing; measures impact in Impact Reports. |
+| **Ethel Stampwell** | Clerk at the Neighbourhood Service Counter | Her rubber stamp outranks the Mayor's signature. Official wait: 8 months. "With a coffee": 8 minutes. (Trend-derived; the joke is the stamp, never the applicants.) |
 
 ### 5.5 Politicians (SYSTEM_INFLUENCE tiers)
 | Tier | Role | Name | Phase |
 | :---: | --- | --- | --- |
-| 1 | Patrol officer | Agente Sousa (and up to 4 more per district) | post-MVP |
-| 2 | Licensing Inspector | **Sebastião Gouveia** — loves a form with a stamp | post-MVP |
-| 2 | Urban Planning Councillor | **Vereador Nuno Taveira** — "roadworks" that never end | post-MVP |
-| 2 | Public Safety Councillor | **Vereadora Sandra Pestana** — "Safe Streets Through Listening" | post-MVP |
-| 2 | Mayor (not purchasable; pressure target) | **Presidente da Câmara Hélder Cordeiro-Neves** | post-MVP |
-| 3 | Lobbyist | **Dr. Rodrigo Lobo-Tavares** ("civic engagement partner") | post-MVP |
-| 3 | Backbench MPs | **Lurdes Albuquerque**, **Filipe Bastos**, others | post-MVP |
-| 4 | Minister | **Fernando Castelo-Branco**, Ministro da Coesão, Equidade e Narrativa | post-MVP |
-| — | Prime Minister (off-screen) | **Beatriz Serra** | post-MVP |
+| 1 | Patrol officer | Officer Barry Blinkwell (and up to 4 more per district) | post-MVP |
+| 2 | Licensing Inspector | **Inspector Stanley Stampley** — loves a form with a stamp | post-MVP |
+| 2 | Urban Planning Councillor | **Councillor Norman Cone** — "roadworks" that are one traffic cone | post-MVP |
+| 2 | Public Safety Councillor | **Councillor Sandra Safestreet** — "Safe Streets Through Listening" | post-MVP |
+| 2 | Mayor (not purchasable; pressure target) | **Mayor Hector Ribbonsnip** | post-MVP |
+| 3 | Lobbyist | **Dr. Roderick Lobb** ("civic engagement partner") | post-MVP |
+| 3 | Backbench MPs | **MP Lorna Ballot**, **MP Phil Backbench**, others | post-MVP |
+| 4 | Minister | **Minister Ferdinand Whitecastle**, Minister of Cohesion, Equity and Narrative | post-MVP |
+| — | Prime Minister (off-screen) | **Prime Minister Beatrice Summit** | post-MVP |
 
 ### 5.6 Media figures (SYSTEM_INFLUENCE §8)
 | Outlet (tier) | Figure | Role |
 | --- | --- | --- |
-| **Bruma Sem Filtro** (M1, blog) | **Duarte Salgueiro** | Sells outrage by the click; very cheap, very leaky. |
-| **Correio da Bruma** (M2) | **Armando Quaresma** (editor, corruptible) · **Inês Valadares** (incorruptible) | The paper everyone reads before breakfast. |
-| **Rádio Estuário FM** (M3) | **Zé Lopes**, host of "Bom Dia, Estuário" | Morning show that sets the day's narrative. |
-| **BrumaTV** (M4) | **Marta Vilar-Sousa**, anchor of "Jornal da Noite" | Faces the camera and reads whatever is on the prompter. |
-| **Grupo Farol** (M5) | **Leopoldo Farol-Mendonça** | Owns all of the above; the end-game purchase. |
+| **Mizzle Unfiltered** (M1, blog) | **Dudley Clickbait** | Sells outrage by the click; very cheap, very leaky. |
+| **The Mizzle Courier** (M2) | **Arnold Quill** (editor, corruptible) · **Iris Steadfast** (incorruptible) | The paper everyone reads before breakfast. |
+| **Estuary FM** (M3) | **Joe Morningside**, host of "Good Morning, Estuary" | Morning show that sets the day's narrative. |
+| **MizzleTV** (M4) | **Mandy Teleprompt**, anchor of "The Night Bulletin" | Faces the camera and reads whatever is on the prompter. |
+| **Beacon Group** (M5) | **Lionel Beaconsfield** | Owns all of the above; the end-game purchase. |
 
 ---
 
@@ -185,68 +231,98 @@ Tier 4: minister, immunity, rigged public contracts, operations against rivals, 
 
 | Faction | Scope | Territory | Public face | Real activity | Relationship to player |
 | --- | :---: | --- | --- | --- | --- |
-| **Dock Syndicate** (in-world name "Sindicato das Docas") | MVP | South Quay & Harbor Warehouses | "Cooperativa Portuária" with a sustainability report | Controls raw materials and reagents | Neutral (0); reputation ≥ 20 unlocks Harbor Ice (GDD §3.2) |
-| **Os Ferrugem** | MVP | North Workers' Quarter & alleys | "Coletivo Ferrugem Criativa" (cultural collective; holds a Youth Grant) | Street gang; corner tax; steals deliveries | Suspicious (−10) |
-| **Harbor Police (PMP)** (Polícia Marítima Portuária — *name proposed*) | MVP | Station Avenue & bridges | Community Policing Index, "Dia da Escuta" | Patrols, raids | Hostile when caught in the act |
-| **Downtown Cartel** (in-world: "Cartel da Baixa") | post-MVP | Baixa / Financial Center | "Sequeira & Associados" | Money flows, rigged supply | Unknown; sends envoy at the end of MVP |
-| **AMEI** | post-MVP (name in MVP posters) | Baixa | Equity and Impact | Seals, grants, quotas; real engine of the Virtue Industry | Antagonist institution |
-| **Grupo Farol** | post-MVP | Alto do Farol | News and "Farol Verde" endorsements | Narrative market | Final media prize (M5) |
-| **ACU** (Anti-Corruption Unit; in-world "Unidade Anticorrupção") | post-MVP | Colina da Assembleia | Press conferences | Investigates Exposure | Neutral until Exposure ≥ 40 |
-| **Os Correntes** | post-MVP (District 3: Cinzeira) | Cinzeira warehouses and offices | "Correntes Talento & Logística, Lda." | **Human trafficking — text only, always off-screen (see §6.5)** | Hostile; may be dismantled, reported or ignored |
+| **Dock Syndicate** | MVP | South Quay & Harbor Warehouses | "Port Cooperative" with a sustainability report | Controls raw materials and reagents | Neutral (0); reputation ≥ 20 unlocks Harbor Ice (GDD §3.2) |
+| **The Rust Crew** | MVP | North Workers' Quarter & alleys | "Creative Rust Collective" (cultural collective; holds a Youth Grant) | Street gang; corner tax; steals deliveries | Suspicious (−10) |
+| **Harbor Police (HPD)** | MVP | Station Avenue & bridges | Community Policing Index, mascot Officer Wagsworth | Patrols, raids | Hostile when caught in the act |
+| **Downtown Cartel** | post-MVP | Downtown / Financial Center | "Sleekman & Associates" | Money flows, rigged supply | Unknown; sends envoy at the end of MVP |
+| **MOVE** | post-MVP (name in MVP posters) | Downtown | Virtue, Equity and Metrics; mascot Lumi the Lighthouse | Seals, grants, quotas; the real engine of the Virtue Industry | Antagonist institution |
+| **Beacon Group** | post-MVP | Beacon Heights | News and "Green Beacon" endorsements | Narrative market | Final media prize (M5) |
+| **Anti-Corruption Unit (ACU)** | post-MVP | Assembly Hill | Press conferences | Investigates Exposure | Neutral until Exposure ≥ 40 |
+| **The Chains** | post-MVP (District 3: The Cinders) | Warehouses and offices in The Cinders | "Chain Link Talent & Logistics Ltd." | **Human trafficking — text only, always off-screen (§6.5)** | Hostile; may be dismantled, reported or ignored |
 
-### 6.5 Os Correntes — content rules (non-negotiable; see SYSTEM_INFLUENCE §6)
-1. Trafficking exists **only** as an activity of Os Correntes, **always reprehensible, always off-screen, text only** (newspaper headlines, reports, messages, dialogue, case files).
-2. **No playable victims. No victims as interactive NPCs. No sprites, scenes, cutscenes or audio** depicting the act or the abuse. The origin or identity of any victim is **never specified**, to avoid linking the crime to any group.
-3. **The player never profits.** No mission, product, upgrade or contract pays money for exploiting or transporting people. The player's fake-documents scheme is **purely financial/administrative fraud** (investment visas and licences for shell companies, tax dodgers and organised-crime figures; never involves people).
-4. **The player can dismantle, report or ignore.** The dismantle arc plays out in **empty offices and document warehouses** and ends with handing over evidence — no rescue scenes.
-5. **No jokes about it.** The only faction in the game with a fully serious voice.
-6. **Satire boundary:** the *certifier* who stamps a "Selo de Virtude" on Os Correntes' front is the institutional joke (a seal issued for a fee without checking). The crime itself is not.
+### 6.5 The Chains — content rules (non-negotiable; see SYSTEM_INFLUENCE §6)
+1. Trafficking exists **only** as an activity of The Chains, **always reprehensible, always off-screen, text only** (newspaper headlines, reports, messages, dialogue, case files).
+2. **No playable victims. No victims as interactive NPCs. No sprites, scenes, cutscenes or audio** depicting the act or the abuse. The origin or identity of any victim is **never specified**.
+3. **The player never profits.** No mission, product, upgrade or contract pays money for exploiting or transporting people. The player's fake-documents scheme is **purely financial/administrative fraud** (invented investment visas and licences for shell companies, tax dodgers and organised-crime figures; never involves people).
+4. **The player can dismantle, report or ignore.** The dismantle arc plays out in **empty offices and document warehouses** and ends with handing over evidence; no rescue scenes.
+5. **No jokes about it, and no Tone B on it.** No mascots, no parade floats, no slapstick. It is the only faction in the game with a fully serious voice.
+6. **Satire boundary:** the *certifier* who stamps a Virtue Seal on The Chains' front is the institutional joke (a seal issued for a fee without checking). The crime itself is not.
+7. **Territory taken from The Chains never becomes a sales hotspot or income source** for the player (no profit from that faction's operations).
 
 ---
 
 ## 7. Endings and consequences
 
-### 7.1 MVP endings (Docas Velhas)
+### 7.1 MVP endings (Old Docks)
 | Ending | Condition | Result |
 | --- | --- | --- |
-| **Dockmaster** (default) | Debt paid, Syndicate reputation ≥ 20 (M4) | "Dockmaster" status; the envelope from the Downtown Cartel; hook to Baixa. |
-| **O Estuário** (soft fail) | Ultimatum not met / repeated BUSTED | PROPOSAL — needs Game Designer approval: non-graphic game-over card ("Vasco's cheque bounced."), restart from last save. Tone is dry, not violent. |
+| **Dockmaster** (default) | Debt paid, Syndicate reputation ≥ 20 (M4) | "Dockmaster" status; the envelope from the Downtown Cartel; hook to Downtown. |
+| **The Estuary** (soft fail) | Ultimatum not met / repeated BUSTED | PROPOSAL — needs Game Designer approval: non-graphic game-over card ("Victor's cheque bounced."), restart from last save. |
 
-### 7.2 Full-game endings (from SYSTEM_INFLUENCE §5.3)
-| Ending | Condition (existing) | Story beat |
+### 7.2 Full-game endings and Director Haloway's fate
+At the end of Act 4, the **Public Hearing** (televised) lets the player decide **Director Cecily Haloway's fate**. This choice is combined with the existing endings in SYSTEM_INFLUENCE §5.3 and does not replace their conditions.
+
+| Fate (player choice) | What happens | Typical ending it supports | Conscience / Exposure (placeholder) |
+| --- | --- | --- | --- |
+| **Expose her** | Victor reveals the container file. Haloway falls; MOVE is "restructured" into "MOVE 2.0" with the same staff and a new mascot. | **Benefactor Godfather** (needs Conscience ≥ 50, The Chains dismantled) or **Dirty Hands** if Exposure is 100 | Conscience +15; Exposure −10 (if file clean) |
+| **Replace her** | Victor becomes the Plan's "patron". Haloway becomes his deputy and the new mascot for "Accountable Virtue". | **I Am the State** | Conscience −10; Exposure +10 |
+| **Protect her** | Victor buries the file; Haloway is kept as the public face. She owes him everything and says so in every speech. | **I Am the State** (with a fragile epilogue) or **Clean Exit** | Conscience −5; Exposure −5 (needs a bought outlet) |
+| **Betrayal modifier** | If Bertie betrays Victor and the player did not pre-empt it, the container file is **not** available: the **Expose** option is locked unless a backup copy exists (A2-8). | — | See §7.5 |
+
+*All values are PROPOSALS — needs Game Designer approval.*
+
+### 7.3 Existing endings (SYSTEM_INFLUENCE §5.3)
+| Ending | Condition (existing) | Story beat (Tone B) |
 | --- | --- | --- |
-| **I Am the State** | Tier 4 + Exposure < 40 for 7 days (or < 60 with Grupo Farol) | Vasco governs through a minister who "takes his calls first". The city keeps working on paper. The closing newspaper front page is the nicest ever written about him. |
-| **Benefactor Godfather** | Tier 4 + Conscience ≥ 50 + Os Correntes dismantled | Vasco rebuilds the quay and funds Dona Ilda's kitchen with the same corrupt money. Ambiguous. |
-| **Dirty Hands** | Exposure hits 100 with Tier 3/4 active | Mega-trial: "O Julgamento do Século" (the title is on a TV banner sponsored by Grupo Farol). Epilogue in prison or on the run. |
+| **I Am the State** | Tier 4 + Exposure < 40 for 7 days (or < 60 with Beacon Group) | Victor governs through a minister who "takes his calls first". The city keeps working on paper. The closing newspaper front page is the nicest ever written about him; a parade passes under his window. |
+| **Benefactor Godfather** | Tier 4 + Conscience ≥ 50 + The Chains dismantled | Victor rebuilds the quay and funds Mrs. Ladle's kitchen with the same corrupt money. Ambiguous. |
+| **Dirty Hands** | Exposure hits 100 with Tier 3/4 active | Mega-trial: "The Trial of the Century" (a banner sponsored by Beacon Group). Epilogue in prison or on the run. |
 | **Clean Exit** | After Tier 2, sell the network and flee | A one-way ticket and a small, sad bar abroad. Score from total laundered. |
 
-### 7.3 Consequences of drugs (mandatory — drugs have story consequences)
-- **MVP (flavour + light mechanics):** repeat customers' orders reveal what the product does to their lives (late rent notices, a missing shift, a note to the Cozinha Solidária). Correio da Bruma headline screen reflects what the player sells. *(Daily headline screen in the MVP = PROPOSAL — needs Game Designer approval.)*
-- **Post-MVP:** selling Rust Dust and Harbor Ice at volume changes the district: more closed shutters, more demand but lower prices, more ambulance props, a "Condição do Bairro" meter. *(PROPOSAL — needs Game Designer approval; see QUESTS.md §6 mechanic proposals.)*
-- Tio Brito, Dona Ilda and Agente Sousa all have lines that react to the player's product tier.
+### 7.4 Consequences of drugs and corruption (mandatory)
+**Drugs:**
+- **MVP (flavour + light mechanics):** repeat customers' orders reveal what the product does to their lives (late rent notices, a missed shift, a note to the Square Soup Kitchen). The Mizzle Courier headline screen reflects what the player sells. *(Daily headline screen = PROPOSAL.)*
+- **Post-MVP:** selling Rust Dust and Harbor Ice at volume changes the district: closed shutters, higher demand but lower prices, more ambulance props, a **Neighbourhood Condition** meter. *(PROPOSAL; QUESTS §6.)*
+- Uncle Bertie, Mrs. Ladle and Officer Blinkwell all have lines that react to the product tier.
 
-### 7.4 Consequences of corruption (mandatory)
+**Corruption:**
 | Player action | Story/world consequence |
 | --- | --- |
-| Buy an officer | Sousa becomes dependent; if exposed he becomes a witness (SYSTEM_INFLUENCE §3.1). |
-| Pass *Police Budget Cut* | Fewer patrols, but newspaper reports break-ins in the district; Heat down, neighbourhood trust down. |
-| Pass *Harbor Tax Break* | Cheap materials for the player, but the Cooperativa Portuária cuts maintenance: the crane at Docas Velhas fails later. |
-| Rigged harbour-works contract (Tier 4) | **"Cais Novo"** is built cheap and starts to crack; a late-game event (RE-18) changes Docas Velhas. |
-| Rigged hospital contract | Conscience −25 and a headline about waiting times; moral choice from §4.3. |
+| Buy an officer | Blinkwell becomes dependent; if exposed he becomes a witness (SYSTEM_INFLUENCE §3.1). |
+| Pass *Police Budget Cut* | Fewer patrols, but the Courier reports break-ins; Heat down, neighbourhood trust down. |
+| Pass *Harbor Tax Break* | Cheap materials for the player, but the Port Cooperative cuts maintenance: the Old Docks crane fails later. |
+| Rigged harbour-works contract (Tier 4) | **New Quay** is built cheap and starts to crack; RE-18 changes Old Docks. |
+| Rigged hospital contract | Conscience −25 and a headline about waiting times. |
+| **Emergency Logistics (ambulance route)** | Every siren use raises the Hospital Waiting List; the Courier blames the player (see §11). |
 | Buy a journalist, then break the promise | Whistleblower (§8.5): the story returns. |
-| Ignore Os Correntes | The faction grows, Conscience −20, bad endings locked (SYSTEM_INFLUENCE §6). |
+| Ignore The Chains | The faction grows, Conscience −20, bad endings locked (SYSTEM_INFLUENCE §6). |
+
+### 7.5 Uncle Bertie Bonds's betrayal (Act 4)
+**The reveal.** Bertie's "debt" was a MOVE-funded "Community Resilience Loan". MOVE needs a scapegoat who stays too busy to talk. Bertie has been reporting to Director Haloway since the prologue (the photo, the pen). He is not a villain: he is a man who owes someone bigger and has run out of time.
+
+**The beat (just before the Public Hearing).** Bertie visits The Crooked Anchor (closed for the occasion), pours Victor a drink and says: *"I was going to tell you, but I filled in the form and it said I couldn't."* He gives MOVE the **container file** and Victor's ledger in exchange for his own loan being written off.
+
+**Mechanical consequences (placeholders mapped to existing informant rules, SYSTEM_INFLUENCE §4.2):**
+- **+25 Exposure immediately**, and next day **one front or the hideout is raided** (existing "informant" effect).
+- **The Crooked Anchor is shut** (the tutorial tavern becomes a locked door with a MOVE sticker).
+- The **Expose** option at the Hearing is locked unless the player holds a backup copy (A2-8) or pre-empted the betrayal.
+- Bertie's choices after betrayal (existing options for informants, §4.2–4.3): **Buy him back** (3× upfront cost; he returns but is "owned"), **Hand him to the ACU** (Exposure −20, network Loyalty −15), **Make him leave town** (Conscience −10).
+- **Hidden informant flag is a PROPOSAL** (needs Game Designer approval): Bertie is scripted as an informant regardless of Loyalty so the usual loyalty tools cannot prevent it.
+
+**Pre-empting it ("Confront Bertie", PROPOSAL):** with 3 or more clues (B1–B10) the player can confront him at the end of Act 3. Outcomes: **(a) Turn him** (Bertie feeds MOVE false files, Exposure −10, Victor gets a backup copy), **(b) Cut ties** (Conscience −5, no betrayal), or **(c) Keep him close** (betrayal still happens but with a 1-day warning).
 
 ---
 
 ## 8. Satire pillars (what we always poke)
 
 1. **The Seal Market** — a certificate you pay for to prove you don't need paying for certificates.
-2. **The Report Economy** — output is measured in pages, not outcomes.
+2. **The Report Economy** — output measured in pages, not outcomes.
 3. **The Consultation Loop** — a decision taken, then asked about.
 4. **The Euphemism Treadmill** — bribes, fines and layoffs renamed every quarter.
 5. **Selective Enforcement** — rules strict for small stalls, flexible for large firms.
-6. **The Gala** — the most expensive event is always the one for "raising awareness".
+6. **The Gala and the Parade** — the most expensive event is always the one for "raising awareness".
 7. **The Headline Market** — newsrooms with "impact" sponsors.
+8. **Paperwork vs Fraud** — honest people drown in stamps; grifters use the automatic payout (§11).
 
 ---
 
@@ -254,33 +330,148 @@ Tier 4: minister, immunity, rigged public contracts, operations against rivals, 
 
 | # | Name | Scope | Idea |
 | --- | --- | :---: | --- |
-| 1 | **"A Consultor da Meia-Noite"** | MVP | AMEI manager Dr. Gaspar Neves orders a big batch at night at the Square. Great pay, patrols watching. |
-| 2 | **"A Cozinha da Dona Ilda"** | MVP | A genuine need: Vasco helps a soup kitchen get supplies the licensing office keeps blocking. |
-| 3 | **"Doze Carimbos"** | MVP | Mestre Rui's crane is stopped by a "compliance audit". Vasco runs a stamp chase between offices before they close for the night. |
-| 4 | **"Dia da Polícia de Proximidade"** | MVP | The PMP stages a community photo-op. Hide the deliveries behind the cameras. |
-| 5 | **"O Painel Participativo"** | MVP | Vasco "participates" in a consultation panel to win a municipal clearance — with a prepared set of answers. |
-| 6 | **"Selo de Virtude, Edição Limitada"** | post-MVP | Buy a Virtue Seal for the laundromat; the certifier also certified Os Correntes' front. |
-| 7 | **"A Ciclovia Inclusiva"** | post-MVP | A bike lane never completed becomes the perfect patrol-free route. |
-| 8 | **"A Gala do Impacto"** | post-MVP | Infiltrate Fundação Horizonte Plural's gala to copy a grant database. |
+| 1 | **The Midnight Consultant** | MVP | MOVE manager Gary Stakeholder orders a big batch at night at the Square. |
+| 2 | **Mrs. Ladle's Kitchen** | MVP | A genuine need: help a soup kitchen get supplies the licensing office keeps blocking. |
+| 3 | **The Stamp** | MVP | Foreman Rudy's crane is stopped by an audit; the only way is Ethel Stampwell's stamp: 8 months officially, 8 minutes with a coffee. |
+| 4 | **Community Policing Day** | MVP | The HPD stages a photo-op with Officer Wagsworth; hide the deliveries behind the cameras. |
+| 5 | **The Participatory Panel** | MVP | Victor "participates" in a consultation with a prepared set of answers. |
+| 6 | **Limited Edition Virtue Seal** | post-MVP | Buy a seal for the laundromat; the certifier also certified The Chains' front. |
+| 7 | **The Inclusive Bike Lane** | post-MVP | A bike lane never finished becomes a patrol-free route. |
+| 8 | **The Impact Gala** | post-MVP | Attend the foundation's gala as a donor. |
+| 9 | **The Helpline** | post-MVP | Recover a document through an outsourced phone tree. |
+| 10 | **The Fixed Bout** | post-MVP | Underground fights where the outcome can be bought. |
 
 ## 10. Satire-linked random events (full list in RANDOM_EVENTS.md)
-1. **RE-01 Dia sem Carros Inclusivo** — closed avenues, rerouted patrols.
-2. **RE-02 Workshop Obrigatório** — PMP patrols attend a bias workshop; patrol gap.
-3. **RE-03 Dia do Cheque da Juventude** — Os Ferrugem receive a grant and over-expand.
-4. **RE-04 Inauguração** — ribbon cutting draws crowds and police.
-5. **RE-06 Painel de Debate** — a debate blocks the Square: witnesses, orders and noise.
-6. **RE-12 Prémio Herói da Inclusão** — buy a plaque; Exposure down (existing donation rule).
-7. **RE-13 Auditoria de Selos** — buy a seal for fronts.
+1. **RE-01 No-Cars Inclusion Day** — closed avenues, rerouted patrols.
+2. **RE-02 Mandatory Workshop** — HPD patrols attend a bias workshop.
+3. **RE-03 Youth Cheque Day** — The Rust Crew receive a grant and over-expand.
+4. **RE-04 Ribbon-Cutting** — a 40 m bike lane ending at a wall.
+5. **RE-06 Debate Panel** — a debate blocks the Square.
+6. **RE-12 Hero of Inclusion Award** — buy a plaque; Exposure down (existing donation rule).
+7. **RE-13 Seal Audit** — buy a seal for fronts.
+8. **RE-21 The Audit Finds No Purpose** — an auditor is satisfied because nobody has one.
+9. **RE-22 The Pluralism Score** — the Official Truth Regulator rates a story.
 
 ---
 
-## 11. Open questions for Homolander
-- **Q1 Tone:** A deadpan noir, B absurdist cartoon, C dark cynical drama (see §2.4).
-- **Q2 Twist:** is Cecília Montenegro-Lage a villain to defeat, or a boss to replace (Vasco becomes her successor)?
-- **Q3 The word "woke":** keep it only as the currency name, or let characters use it?
-- **Q4 Tio Brito:** loyal partner, tragic victim of Vasco's rise, or final-act betrayer?
+## 11. Trends-derived systems and content (briefing of 13 Dec; all in Tone B)
+
+**Rule:** real news is inspiration only. Everything is a fictional parody with invented names; no allegations about real people.
+
+| # | Idea (trend) | In Port Mizzle | Scope | Where |
+| :-: | --- | --- | :---: | --- |
+| T1 | **Rubber stamp clerk** (trend 2) | **Ethel Stampwell**'s stamp outranks the Mayor. 8 months officially, 8 minutes "with a coffee". The queue was built to make shortcuts profitable. Target: the stamp, never applicants. | MVP quest | QUESTS SQ-M3 |
+| T2 | **Conflict of Interest Commission** (trend 1) | A commission that is "being installed" (scaffolding, plastic plant); each in-game week it asks for a new form and never opens. | post-MVP | QUESTS A2-9, RE-23 |
+| T3 | **Grant by page count + Impact Director** (trend 3) | The **Fund for Innovation in Boats That Do Not Float** pays by PDF pages. Gary Stakeholder measures impact in Impact Reports. | post-MVP | QUESTS A2-4, RE-21 |
+| T4 | **Paperwork vs Fraud** (trends 2 + 8, US-1, US-2) | **System proposal:** honest citizens drown in stamps; grifters exploit automatic payouts (ghost subscribers paid per form; real payslips rejected while a street notary's declaration is accepted). | post-MVP system | QUESTS §6 P-17, A2-10, A2-11 |
+| T5 | **Emergency Logistics** (trend 5) | A route using disguised "ambulances" (cartoon vans painted as mascots) that ignores traffic and checkpoints; every siren use raises the Hospital Waiting List and the Courier blames the player. | post-MVP | QUESTS A3-9, RE-24 |
+| T6 | **Premium Pink** (trend 6) | A mystery product whose real effects are hidden until sold; customers rate by colour and label ("it's pink, it must be artisanal"). | post-MVP | QUESTS P-18, A2-12 |
+| T7 | Lighter extras | The **Pluralism Score** (trend 4), **Mizzle Oracle** chatbot (US-4), **The Helpline** (trend 8), **The Fixed Bout** (US-6), **Penthouse metadata** (trend 7), **Precursor reclassification** (US-3), **Shelter Fund** (US-5), **visible odds** and a **Mizzle-gram feed** (design trends) | post-MVP | QUESTS §5, RANDOM_EVENTS, QUESTS §6 |
 
 ---
 
-## 12. Change log
-- **v0 (2026-12-13):** first complete draft by Narrador. Nothing here overrides the GDD or SYSTEM_INFLUENCE; contradictions are listed in the Narrador report and in QUESTS.md §7.
+## 12. Rename table (old PT / GDD name → new EN name)
+
+> For the **Game Designer**: update the GDD, README and SYSTEM_INFLUENCE with these names. The "old name" column is the only place Portuguese names remain in docs/narrative/. **Proposal P-16 (Portuguese in-world names) is reversed**: everything is English now.
+
+| Type | Old name (PT / GDD) | New name (EN) |
+| --- | --- | --- |
+| Place | Porto-Bruma | **Port Mizzle** |
+| District | Docas Velhas | **Old Docks** |
+| District | Baixa | **Downtown** |
+| District | Cinzeira | **The Cinders** |
+| District | Colina da Assembleia | **Assembly Hill** |
+| District | Alto do Farol | **Beacon Heights** |
+| District | Quinta das Neblinas | **Misty Meadows** |
+| Faction | Os Ferrugem | **The Rust Crew** |
+| Faction | Os Correntes | **The Chains** |
+| Faction / company | Grupo Farol | **Beacon Group** |
+| Faction | Sindicato das Docas / Dock Syndicate (GDD) | **Dock Syndicate (unchanged)** |
+| Faction | Cartel da Baixa / Downtown Cartel (GDD) | **Downtown Cartel (unchanged)** |
+| Faction | Polícia Marítima Portuária (PMP, GDD: Harbor Police) | **Harbor Police (HPD)** |
+| Faction | Unidade Anticorrupção (ACU) | **Anti-Corruption Unit (ACU, unchanged)** |
+| Institution | AMEI (Agência Municipal para a Equidade e o Impacto) | **MOVE — Municipal Office for Virtue, Equity and Metrics** |
+| Programme | Plano Maré Justa | **Fair Tide Plan (FTP)** |
+| Term | A Indústria da Virtude | **The Virtue Industry** |
+| Term | Selo de Virtude | **Virtue Seal** |
+| Term | Subvenção de Impacto | **Impact Grant** |
+| Term | Painel Participativo | **Participatory Panel** |
+| Term | Relatório de Impacto | **Impact Report** |
+| Term | Escuta Ativa | **Active Listening** |
+| Term | Contribuição para a Inclusão | **Inclusion Contribution** |
+| Outlet | Correio da Bruma | **The Mizzle Courier** |
+| Outlet | Bruma Sem Filtro | **Mizzle Unfiltered** |
+| Outlet | Rádio Estuário FM | **Estuary FM** |
+| Outlet | BrumaTV | **MizzleTV** |
+| Show | Jornal da Noite | **The Night Bulletin** |
+| Show | Bom Dia, Estuário | **Good Morning, Estuary** |
+| Location | Taberna Âncora Torta (GDD: Crooked Anchor) | **The Crooked Anchor** |
+| Location | Armazém 4B (README) | **Warehouse 4B** |
+| Location | Fornecedor do Cais (README) | **Dock Supplier** |
+| Location | Praça / Bairro Operário | **the Square / Workers' Quarter** |
+| Location | Câmara Municipal | **City Hall** |
+| Location | Cozinha Solidária da Praça | **Square Soup Kitchen** |
+| Location | Cooperativa Portuária | **Port Cooperative** |
+| Group | Coletivo Ferrugem Criativa | **Creative Rust Collective** |
+| Front | Espuma Fina (laundromat) | **Fine Foam** |
+| Front | Chapa & Pintura (body shop) | **Panel & Paint** |
+| Front | Maré Alta (restaurant) | **High Tide** |
+| Company | Sequeira & Associados — Resiliência Estratégica | **Sleekman & Associates — Strategic Resilience** |
+| Company | Correntes Talento & Logística, Lda. | **Chain Link Talent & Logistics Ltd.** |
+| Organisation | Fundação Horizonte Plural | **Plural Horizons Foundation** |
+| Organisation | Instituto Mar de Possibilidades | **Sea of Possibilities Institute** |
+| Landmark | Cais Novo | **New Quay** |
+| Landmark | Torre AMEI / Torre Farol | **MOVE Tower / Beacon Tower** |
+| Landmark | Palácio da Assembleia | **Assembly Palace** |
+| Landmark | Ministério da Coesão, Equidade e Narrativa | **Ministry of Cohesion, Equity and Narrative** |
+| Meter | Condição do Bairro (my proposal P-05) | **Neighbourhood Condition** |
+| Character | Vasco "Mãos Limpas" Mendes (protagonist) | **Victor "Clean Hands" Washburn** |
+| Character | Tio Brito (Uncle Brito) | **Uncle Bertie Bonds** |
+| Character | Mestre Rui | **Foreman Rudy Rigg** |
+| Character | Rato | **Ratchet** |
+| Character | Dona Ilda | **Mrs. Ida Ladle** |
+| Character | Agente Sousa | **Officer Barry Blinkwell** |
+| Character | Dra. Matilde Carvalhais | **Dr. Mathilda Grantham** |
+| Character | Inês Valadares | **Iris Steadfast** |
+| Character | Dra. Cecília Montenegro-Lage | **Director Cecily Haloway** |
+| Character | Leopoldo Farol-Mendonça | **Lionel Beaconsfield** |
+| Character | Dr. Álvaro Sequeira | **Dr. Alistair Sleekman** |
+| Character | Comissário Anselmo Pires | **Commissioner Percy Pressley** |
+| Character | A Tesoureira | **The Treasurer** |
+| Character | Eurico Valente-Prata | **Eugene Silverlining** |
+| Character | Sónia Beirão | **Sonia Sealwright** |
+| Character | Dr. Gaspar Neves | **Gary Stakeholder** |
+| Character | Presidente da Câmara Hélder Cordeiro-Neves | **Mayor Hector Ribbonsnip** |
+| Character | Sebastião Gouveia | **Inspector Stanley Stampley** |
+| Character | Vereador Nuno Taveira | **Councillor Norman Cone** |
+| Character | Vereadora Sandra Pestana | **Councillor Sandra Safestreet** |
+| Character | Dr. Rodrigo Lobo-Tavares | **Dr. Roderick Lobb** |
+| Character | Lurdes Albuquerque | **MP Lorna Ballot** |
+| Character | Filipe Bastos | **MP Phil Backbench** |
+| Character | Fernando Castelo-Branco | **Minister Ferdinand Whitecastle** |
+| Character | Beatriz Serra | **Prime Minister Beatrice Summit** |
+| Character | Duarte Salgueiro | **Dudley Clickbait** |
+| Character | Armando Quaresma | **Arnold Quill** |
+| Character | Marta Vilar-Sousa | **Mandy Teleprompt** |
+| Character | Zé Lopes | **Joe Morningside** |
+| Character | Dona Ermelinda (trends briefing) | **Ethel Stampwell** |
+| Mission | Sete Dias / O Dealer / O Fixer / O Lobista / O Estado | **Seven Days / The Dealer / The Fixer / The Lobbyist / The State** |
+| Mission | Doze Carimbos | **The Stamp (SQ-M3)** |
+| Mission | O Envelope | **The Envelope** |
+| Proposal | P-16 (in-world Portuguese names for English-labelled entities) | **REVERSED: the rule is now English everywhere (see §12)** |
+
+The table above covers every Portuguese name found in the GDD, README and SYSTEM_INFLUENCE.
+
+---
+
+## 13. Open questions for Homolander
+- **Q1 Mascot intensity:** (a) light (a few signature mascots), (b) medium (mascot per institution, parades), (c) full theme-park overload.
+- **Q2 Paperwork vs Fraud scope:** (a) MVP-lite (only The Stamp in Old Docks), (b) full post-MVP system, (c) MVP-lite plus the "proof of employment" mini-system.
+- **Q3 Bertie's betrayal tone:** (a) tragic and sympathetic, (b) cold and corporate, (c) comic-pathetic (he apologises with a form).
+- **Q4 Premium Pink:** (a) post-MVP product, (b) a late MVP "mystery batch" quest, (c) cut.
+
+---
+
+## 14. Change log
+- **v0 (2026-12-13):** first draft.
+- **v0.2 (2026-12-13):** Tone B applied; Haloway's fate is a choice at the Public Hearing; the word "woke" only in Woke Coin; Bertie betrayal and foreshadowing; everything renamed to English with a rename table; trends integrated (§11).

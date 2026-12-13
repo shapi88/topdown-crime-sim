@@ -1,187 +1,261 @@
 # Random Events
 
-> **Status:** v0 draft — pending Homolander review  
-> **Owner:** Narrador (narrative) · **Date:** 2026-12-13  
-> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md)
-> **Language rule:** English text; proper names of places, factions and characters stay in Portuguese.
-> **Scope rule:** MVP = Docas Velhas only. Everything else is marked **post-MVP**. All numbers are placeholders for the Game Designer to tune.
+> **Status:** v0.2 draft — pending Homolander review  
+> **Owner:** Narrator (narrative) · **Date:** 2026-12-13  
+> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md)  
+> **Language rule (Homolander, 13 Dec 2026):** everything in docs/narrative/ is in English, including names of places, factions, characters and in-world terms. Old names appear only in the rename table (STORY_BIBLE §12). The currency stays **Woke Coin (WKC)**.  
+> **Scope rule:** MVP = Old Docks only. Everything else is marked **post-MVP**. All numbers are placeholders for the Game Designer to tune.
 
 ---
 
 ## 1. Overview
 
-- **20 events**: 10 for the MVP (Docas Velhas) and 10 post-MVP.
-- **Satire-linked events** (≥ 5 required): RE-01, RE-02, RE-03, RE-04, RE-05, RE-06, RE-07, RE-08, RE-09, RE-12, RE-13, RE-14, RE-15, RE-16, RE-18.
-- Every event that touches numbers (patrols, prices, orders, Exposure, Loyalty) is a **PROPOSAL — needs Game Designer approval**; values are placeholders. Events that reuse an existing rule say so explicitly.
-- Foundation needed for the MVP events: a small **city-event scheduler** (QUESTS §6 P-04) that applies temporary modifiers to patrols, prices and orders and shows a headline/banner.
-- Content rules: Os Correntes content (RE-20) is text-only, off-screen and never profitable; no event mocks any group of people; events target institutions, bureaucracy, jargon and hypocrisy.
+- **29 events**: 12 for the MVP (Old Docks) and 17 post-MVP.
+- **Satire-linked events:** RE-01, RE-02, RE-03, RE-04, RE-05, RE-06, RE-07, RE-08, RE-09, RE-12, RE-13, RE-14, RE-15, RE-16, RE-18, RE-21, RE-22, RE-23, RE-24, RE-25, RE-26, RE-27, RE-28, RE-29.
+- **Trend-derived events** (from the 13 Dec briefing, fictional parodies): RE-21 (grant audit), RE-22 and RE-28 (truth regulator), RE-23 (commission), RE-24 (ambulance consequence), RE-25 (record seizure), RE-26 (shelter fund), RE-27 (drug-checking campaign).
+- **Tone B:** events are loud and cartoonish (parades, mascots, ribbon-cuttings) with consequences that are real. The Chains (RE-20) is the only exception: serious, text-only.
+- Every event that touches numbers (patrols, prices, orders, Exposure, Loyalty) is a **PROPOSAL — needs Game Designer approval**; values are placeholders. Events that reuse an existing rule say so.
+- Foundation needed for the MVP events: a small **city-event scheduler** (QUESTS §6 P-04) that applies temporary modifiers to patrols, prices and orders and shows a banner/headline.
+- Content rules: no event mocks any group of people; no real people are named; no event involves trafficking except RE-20 (text only).
 
 ## 2. Event table
 
 | ID | Name | Scope | Satire-linked |
 | --- | --- | --- | :---: |
-| RE-01 | Dia sem Carros Inclusivo | MVP | yes |
-| RE-02 | Workshop Obrigatório | MVP | yes |
-| RE-03 | Dia do Cheque da Juventude | MVP | yes |
-| RE-04 | Inauguração da Ciclovia | MVP | yes |
-| RE-05 | Formulário 27-B | MVP | yes |
-| RE-06 | Painel de Debate na Praça | MVP | yes |
-| RE-07 | Linha Verde da Consciência | MVP | yes |
-| RE-08 | Apagão Artístico | MVP | yes |
-| RE-09 | Obra Fantasma no Cais | MVP | yes |
-| RE-10 | Auditor de Conformidade | MVP | no |
-| RE-11 | Fuga de Informação (Memo) | post-MVP (Exposure) | no |
-| RE-12 | Prémio Herói da Inclusão | post-MVP | yes |
-| RE-13 | Auditoria de Selos | post-MVP | yes |
-| RE-14 | Processo de Consulta Pública | post-MVP | yes |
-| RE-15 | Semana da Rebranding | post-MVP | yes |
-| RE-16 | Época de Campanha (cartazes) | post-MVP | yes |
-| RE-17 | Informante a Hesitar | post-MVP | no |
-| RE-18 | O Cais Novo Cede | post-MVP (consequence) | yes |
-| RE-19 | Relatório de Saúde do Bairro | post-MVP (consequence of drugs) | no |
-| RE-20 | Comunicado de Os Correntes (texto) | post-MVP (text only) | no |
+| RE-01 | No-Cars Inclusion Day | MVP | yes |
+| RE-02 | Mandatory Workshop | MVP | yes |
+| RE-03 | Youth Cheque Day | MVP | yes |
+| RE-04 | Ribbon-Cutting at the Wall | MVP | yes |
+| RE-05 | Form 27-B | MVP | yes |
+| RE-06 | Debate Panel in the Square | MVP | yes |
+| RE-07 | Conscience Hotline | MVP | yes |
+| RE-08 | Artistic Blackout | MVP | yes |
+| RE-09 | Phantom Roadworks | MVP | yes |
+| RE-10 | The Compliance Auditor | MVP | no |
+| RE-11 | Leaked Memo | post-MVP (Exposure) | no |
+| RE-12 | Hero of Inclusion Award | post-MVP | yes |
+| RE-13 | Seal Audit | post-MVP | yes |
+| RE-14 | Public Consultation Process | post-MVP | yes |
+| RE-15 | Rebranding Week | post-MVP | yes |
+| RE-16 | Campaign Posters | post-MVP | yes |
+| RE-17 | Informant Wavers | post-MVP | no |
+| RE-18 | New Quay Gives Way | post-MVP (consequence) | yes |
+| RE-19 | Neighbourhood Health Report | post-MVP (consequence of drugs) | no |
+| RE-20 | Statement from The Chains (text only) | post-MVP (text only) | no |
+| RE-21 | The Audit Finds No Purpose | post-MVP | yes |
+| RE-22 | The Pluralism Score | post-MVP | yes |
+| RE-23 | Commission Opening Day (Postponed) | post-MVP | yes |
+| RE-24 | Siren Day Headlines | post-MVP (consequence) | yes |
+| RE-25 | Record Seizure Press Conference | MVP | yes |
+| RE-26 | The Shelter Fund Audit | post-MVP | yes |
+| RE-27 | Drug-Checking Awareness Campaign | post-MVP | yes |
+| RE-28 | Complaint to the Truth Regulator | post-MVP | yes |
+| RE-29 | Parade of Pilots | MVP | yes |
 
 ---
 
 ## 3. Details
 
-### RE-01 — Dia sem Carros Inclusivo
+### RE-01 — No-Cars Inclusion Day
 - **Scope:** MVP · **satire-linked**
-- **Trigger:** Once per in-game week, daytime; 20% chance when the player is in Docas Velhas.
-- **Effect on systems:** Station Avenue is closed to cars for one in-game day; PMP patrols reroute to Rua Central and the Roundabout; pedestrian orders in the Square rise.
-- **Flavour line (in-game):** Banner: "Hoje a rua é de todos. Excepto dos carros. E das ambulâncias. Em estudo."
-- **Notes / PROPOSAL:** PROPOSAL — patrol rerouting and order modifiers need the event scheduler (QUESTS §6 P-04). Placeholder: +15% orders at the Square, +25% patrols on Rua Central.
+- **Trigger:** Once per in-game week, daytime; 20% chance when the player is in Old Docks.
+- **Effect on systems:** Station Avenue is closed to cars for one in-game day and filled with a parade of giant pedestrians (mascots); HPD patrols reroute to Central Street and the Roundabout; pedestrian orders in the Square rise.
+- **Flavour line (in-game):** Banner under Lumi the Lighthouse: "Today the street belongs to everyone. Except cars. And ambulances. Under review."
+- **Notes / PROPOSAL:** PROPOSAL — patrol rerouting and order modifiers need the event scheduler (QUESTS §6 P-04). Placeholder: +15% orders at the Square, +25% patrols on Central Street.
 
-### RE-02 — Workshop Obrigatório
+### RE-02 — Mandatory Workshop
 - **Scope:** MVP · **satire-linked**
 - **Trigger:** Morning of a random in-game day (10% chance per day).
-- **Effect on systems:** PMP patrols attend a bias workshop: 3 hours with half the patrol count. The player gets a quiet window; afterwards Comissário Pires holds a press conference and patrols return doubled for 1 hour.
-- **Flavour line (in-game):** Poster: "A formação é o novo patrulhamento."
+- **Effect on systems:** HPD patrols attend a bias workshop led by Clipboard Carl: 3 hours with half the patrol count. The player gets a quiet window; afterwards Commissioner Pressley holds a press conference and patrols return doubled for 1 hour.
+- **Flavour line (in-game):** Poster: "Training Is the New Patrolling."
 - **Notes / PROPOSAL:** PROPOSAL — needs Game Designer approval (patrol density modifier). Placeholder: −50% patrols for 90 s, +30% for the next 60 s.
 
-### RE-03 — Dia do Cheque da Juventude
+### RE-03 — Youth Cheque Day
 - **Scope:** MVP · **satire-linked**
 - **Trigger:** When the player sells a lot in the north (Heat or order count above a threshold) or after a random timer.
-- **Effect on systems:** Os Ferrugem receive a Youth Grant and flood the Bairro Operário with new bikes and a mural. Their interference on north deliveries rises for one in-game day, then falls when the grant "audit" arrives.
-- **Flavour line (in-game):** Rato's receipt: "Subvenção: 12.000 WKC. Resultados: murais. Fase 1/3."
-- **Notes / PROPOSAL:** PROPOSAL — extra Os Ferrugem spawns tied to the existing faction behaviour (GDD §5.2). Placeholder: +50% rival bikes for one in-game day.
+- **Effect on systems:** The Rust Crew receive a Youth Grant and flood the Workers' Quarter with new bikes and a mural. Their interference on north deliveries rises for one in-game day, then falls when the grant "audit" arrives.
+- **Flavour line (in-game):** Ratchet's receipt: "Grant: 12,000 WKC. Results: murals. Phase 1 of 3."
+- **Notes / PROPOSAL:** PROPOSAL — extra Rust Crew spawns tied to the existing faction behaviour (GDD §5.2). Placeholder: +50% rival bikes for one in-game day.
 
-### RE-04 — Inauguração da Ciclovia
+### RE-04 — Ribbon-Cutting at the Wall
 - **Scope:** MVP · **satire-linked**
 - **Trigger:** Random daytime event on Station Avenue (once per in-game day max).
-- **Effect on systems:** A councillor cuts a ribbon on a 40 m bike lane that ends at a wall. Crowds and extra patrols near the PMP station; customers cluster in the Square.
-- **Flavour line (in-game):** Councillor: "Esta ciclovia liga o nada ao coisa nenhuma, em segurança."
+- **Effect on systems:** Mayor Hector Ribbonsnip cuts a ribbon on a 40 m bike lane that ends at a wall, with giant scissors and a marching band of inflatables. Crowds and extra patrols near the HPD Station; customers cluster in the Square.
+- **Flavour line (in-game):** Mayor: "This bike lane connects nothing to nowhere, safely."
 - **Notes / PROPOSAL:** PROPOSAL — crowd density and patrol modifiers; placeholder +20% civilians near the station.
 
-### RE-05 — Formulário 27-B
+### RE-05 — Form 27-B
 - **Scope:** MVP · **satire-linked**
 - **Trigger:** Random morning; 10% chance per day.
-- **Effect on systems:** The Fornecedor do Cais closes for half a day because "Form 27-B has not been countersigned". Raw material price rises at the Syndicate in the meantime.
-- **Flavour line (in-game):** Sign on the Supplier's door: "Reabrimos assim que o formulário reabrir."
+- **Effect on systems:** The Dock Supplier closes for half a day because "Form 27-B has not been countersigned". Raw material price rises at the Syndicate in the meantime.
+- **Flavour line (in-game):** Sign on the Supplier's door: "We will reopen as soon as the form reopens."
 - **Notes / PROPOSAL:** PROPOSAL — temporary raw-material price modifier. Placeholder +15% for 1 in-game day.
 
-### RE-06 — Painel de Debate na Praça
+### RE-06 — Debate Panel in the Square
 - **Scope:** MVP · **satire-linked**
 - **Trigger:** Random midday; once per in-game week.
-- **Effect on systems:** A panel "Futuro das Docas" blocks the Square with chairs and a stage. Many witnesses: sales in the Square add extra Heat, but orders there increase; Dona Ilda's cart is pushed off to the side.
-- **Flavour line (in-game):** Facilitator: "Vamos todos concordar em discordar, por escrito."
+- **Effect on systems:** A panel "Future of the Docks" blocks the Square with chairs, a stage and a giant Suggestion Box float. Many witnesses: sales in the Square add extra Heat, but orders there increase; Mrs. Ladle's cart is pushed off to the side.
+- **Flavour line (in-game):** Facilitator: "Let us all agree to disagree, in writing."
 - **Notes / PROPOSAL:** PROPOSAL — witness Heat modifier on one POI; placeholder +10 Heat per sale in the Square, +25% orders.
 
-### RE-07 — Linha Verde da Consciência
+### RE-07 — Conscience Hotline
 - **Scope:** MVP · **satire-linked**
 - **Trigger:** Each time a sale is seen by a civilian (not an officer) in a crowded zone.
-- **Effect on systems:** 5% chance a civilian calls the PMP tip line: Level 1 only if a patrol is within range; otherwise a small Heat bump.
-- **Flavour line (in-game):** Poster: "Se vir algo, sinta algo, e diga algo."
+- **Effect on systems:** 5% chance a civilian calls the HPD tip line: Level 1 only if a patrol is within range; otherwise a small Heat bump.
+- **Flavour line (in-game):** Poster with Officer Wagsworth: "If you see something, feel something, and say something."
 - **Notes / PROPOSAL:** PROPOSAL — civilian witness check; placeholder 5% and +10 Heat.
 
-### RE-08 — Apagão Artístico
+### RE-08 — Artistic Blackout
 - **Scope:** MVP · **satire-linked**
 - **Trigger:** Random night; 10% chance.
-- **Effect on systems:** The Câmara cuts street lighting to fund a "light-art installation". The district is darker; police see less far and patrols slow down; the player's lights show more.
-- **Flavour line (in-game):** Banner: "Escuridão Criativa — Fase 2/9."
+- **Effect on systems:** City Hall cuts street lighting to fund a "light-art installation" (a single flashlight on a stand). The district is darker; police see less far and patrols slow down; the player's lights show more.
+- **Flavour line (in-game):** Banner: "Creative Darkness — Phase 2 of 9."
 - **Notes / PROPOSAL:** PROPOSAL — vision radius and patrol speed modifiers; placeholder −30% police vision, −10% speed.
 
-### RE-09 — Obra Fantasma no Cais
+### RE-09 — Phantom Roadworks
 - **Scope:** MVP · **satire-linked**
-- **Trigger:** Random event on a road with an AMEI banner.
-- **Effect on systems:** A cone and a banner close the road for "requalification". No workers appear. The player has to re-route; alleys become more valuable.
-- **Flavour line (in-game):** Banner: "Trabalhos em curso (a iniciar)."
+- **Trigger:** Random event on a road with a MOVE banner.
+- **Effect on systems:** A cone and a banner close the road for "requalification". No workers appear (one mascot cone watches). The player has to re-route; alleys become more valuable.
+- **Flavour line (in-game):** Banner: "Works in progress (to begin)."
 - **Notes / PROPOSAL:** PROPOSAL — temporary road blocking; placeholder one road for 2 in-game days.
 
-### RE-10 — Auditor de Conformidade
+### RE-10 — The Compliance Auditor
 - **Scope:** MVP
-- **Trigger:** Random morning near Armazém 4B; once per week.
-- **Effect on systems:** An AMEI auditor visits the street with a clipboard. The player must not enter or leave 4B for 60 seconds, or stock is checked and the auditor writes a (comic) fine.
-- **Flavour line (in-game):** Auditor: "Isto é uma auditoria de proximidade. Voltamos em 2031."
+- **Trigger:** Random morning near Warehouse 4B; once per week.
+- **Effect on systems:** A MOVE auditor with Clipboard Carl visits the street. The player must not enter or leave 4B for 60 seconds, or stock is checked and the auditor writes a (comic) fine.
+- **Flavour line (in-game):** Auditor: "This is a proximity audit. We will return in 2031."
 - **Notes / PROPOSAL:** PROPOSAL — placeholder fine 100 WKC or +10 Heat if caught carrying stock; interacts with hideout safety rules (GDD §4.3).
 
-### RE-11 — Fuga de Informação (Memo)
+### RE-11 — Leaked Memo
 - **Scope:** post-MVP (Exposure)
 - **Trigger:** Exposure ≥ 20 (Rumours) with a bought contact; random scandal (+10 to +25) per SYSTEM_INFLUENCE §4.1.
-- **Effect on systems:** The Correio da Bruma publishes a memo linking the player's contact to a front. Exposure rises. The player can bury the story with a bought outlet (cooldowns apply).
-- **Flavour line (in-game):** Headline: "Nota interna sobre 'parceria estratégica' levanta questões."
+- **Effect on systems:** The Mizzle Courier publishes a memo linking the player's contact to a front. Exposure rises. The player can bury the story with a bought outlet (cooldowns apply).
+- **Flavour line (in-game):** Headline: "Internal Note on 'Strategic Partnership' Raises Questions."
 - **Notes / PROPOSAL:** Uses existing Exposure rules; the specific headline set is flavour.
 
-### RE-12 — Prémio Herói da Inclusão
+### RE-12 — Hero of Inclusion Award
 - **Scope:** post-MVP · **satire-linked**
 - **Trigger:** Exposure ≥ 20 and at least one front or benefactor front.
-- **Effect on systems:** Grupo Farol offers the player a plaque for a donation. Existing rule: donation of 10,000 WKC = −5 Exposure (SYSTEM_INFLUENCE §4.1). Gala appearance adds Public Reputation.
-- **Flavour line (in-game):** Invite: "Venha receber um prémio que já pagou."
+- **Effect on systems:** Beacon Group offers the player a plaque for a donation, presented by Sally the Seal. Existing rule: donation of 10,000 WKC = −5 Exposure (SYSTEM_INFLUENCE §4.1). Gala appearance adds Public Reputation.
+- **Flavour line (in-game):** Invitation: "Come and receive an award you have already paid for."
 - **Notes / PROPOSAL:** Uses existing donation rule; only the event wrapper is new.
 
-### RE-13 — Auditoria de Selos
+### RE-13 — Seal Audit
 - **Scope:** post-MVP · **satire-linked**
 - **Trigger:** After the first front is opened; random weekly.
-- **Effect on systems:** The Instituto Mar de Possibilidades offers a Virtue Seal for the front: pay a fee and skip random inspections for 3 days.
-- **Flavour line (in-game):** "Tudo certificado, excepto aquilo que importa."
+- **Effect on systems:** The Sea of Possibilities Institute offers a Virtue Seal for the front: pay a fee and skip random inspections for 3 days.
+- **Flavour line (in-game):** "Everything certified, except the things that matter."
 - **Notes / PROPOSAL:** PROPOSAL — Virtue Seal (QUESTS §6 P-07). Placeholder fee 5,000 WKC.
 
-### RE-14 — Processo de Consulta Pública
+### RE-14 — Public Consultation Process
 - **Scope:** post-MVP · **satire-linked**
 - **Trigger:** A law is submitted for votes.
 - **Effect on systems:** The law is delayed by an extra in-game day for "public consultation"; fast-track for a fee.
-- **Flavour line (in-game):** Notice: "A decisão já está tomada. A consulta serve para a validar."
+- **Flavour line (in-game):** Notice: "The decision has already been taken. The consultation is here to validate it."
 - **Notes / PROPOSAL:** PROPOSAL — law delay (QUESTS §6 P-08). Placeholder +1 day, fast-track 10% of passage cost.
 
-### RE-15 — Semana da Rebranding
+### RE-15 — Rebranding Week
 - **Scope:** post-MVP · **satire-linked**
-- **Trigger:** Random event in Baixa; once per in-game month.
-- **Effect on systems:** The Câmara renames streets and departments. Public offices close for a day: contact payments cannot be processed that day, so Loyalty is not penalised for a missed payment on the closure day.
-- **Flavour line (in-game):** New sign: "Avenida da Escuta Ativa (ex-Avenida da Estação)."
+- **Trigger:** Random event in Downtown; once per in-game month.
+- **Effect on systems:** City Hall renames streets and departments, with a parade of new logos. Public offices close for a day: contact payments cannot be processed that day, so Loyalty is not penalised for a missed payment on the closure day.
+- **Flavour line (in-game):** New sign: "Active Listening Avenue (formerly Station Avenue)."
 - **Notes / PROPOSAL:** PROPOSAL — grace rule for payments; placeholder one day per month.
 
-### RE-16 — Época de Campanha (cartazes)
+### RE-16 — Campaign Posters
 - **Scope:** post-MVP · **satire-linked**
 - **Trigger:** Election cycle (Tier 3).
 - **Effect on systems:** Campaign funding window opens (50,000–200,000 WKC); posters change the city's look. MPs without funding may lose their seat.
-- **Flavour line (in-game):** Poster: "Mudança! (com os mesmos)."
+- **Flavour line (in-game):** Poster: "Change! (With the same people.)"
 - **Notes / PROPOSAL:** Uses existing Campaign Funding rule (SYSTEM_INFLUENCE §3.3).
 
-### RE-17 — Cabelos em Pé: Informante a Hesitar
+### RE-17 — Informant Wavers
 - **Scope:** post-MVP
 - **Trigger:** A contact has Loyalty 20–39 (Suspicious).
 - **Effect on systems:** 10%/day chance the contact demands an extra payment under threat (existing rule §4.2); a short narrative scene gives the choice: pay, threaten (+20 immediately, −2/day) or cut ties.
-- **Flavour line (in-game):** Message: "Preciso de ajuda com uma coisa. Urgente. Parceria."
+- **Flavour line (in-game):** Message: "I need help with something. Urgent. Partnership."
 - **Notes / PROPOSAL:** Uses existing Loyalty rules; only the scene is new.
 
-### RE-18 — O Cais Novo Cede
+### RE-18 — New Quay Gives Way
 - **Scope:** post-MVP (consequence) · **satire-linked**
 - **Trigger:** The rigged harbour-works contract (A4-2) was taken and some in-game days have passed.
-- **Effect on systems:** Part of the new quay in Cinzeira and the Docas Velhas waterfront collapses on a rainy night: roads closed, Exposure rises, headlines hit. Docas Velhas changes visually.
-- **Flavour line (in-game):** Headline: "Obra Premiada Cede em Menos de Um Ano."
+- **Effect on systems:** Part of the New Quay in The Cinders and the Old Docks waterfront collapses on a rainy night, during the third inauguration ceremony: roads closed, Exposure rises, headlines hit. Old Docks changes visually.
+- **Flavour line (in-game):** Headline: "Award-Winning Quay Gives Way in Under a Year."
 - **Notes / PROPOSAL:** PROPOSAL — Exposure +15 (placeholder), map variant for Art.
 
-### RE-19 — Relatório de Saúde do Bairro
+### RE-19 — Neighbourhood Health Report
 - **Scope:** post-MVP (consequence of drugs)
-- **Trigger:** Condição do Bairro (P-05) gets worse after sustained sales of Rust Dust or Harbor Ice in one district.
+- **Trigger:** Neighbourhood Condition (P-05) gets worse after sustained sales of Rust Dust or Harbor Ice in one district.
 - **Effect on systems:** A non-graphic report says the district's clinics and services are stretched; some customers vanish from the order list; Heat rises for a few days.
-- **Flavour line (in-game):** Headline: "Centro de Saúde do Bairro Operário: Fila Mais Longa do Ano."
+- **Flavour line (in-game):** Headline: "Workers' Quarter Health Centre: Longest Queue of the Year."
 - **Notes / PROPOSAL:** PROPOSAL — district condition meter (QUESTS §6 P-05); placeholders.
 
-### RE-20 — Comunicado de Os Correntes (texto)
+### RE-20 — Statement from The Chains (text only)
 - **Scope:** post-MVP (text only)
-- **Trigger:** Cinzeira is unlocked and the player has not dismantled the faction; weekly while ignored.
-- **Effect on systems:** Text-only: a newspaper item or message reporting official inaction. **No sprites, no scenes, no audio, no victims shown. Nothing to profit from.** Each ignored week the faction's "territory" marker grows on the map and Conscience falls (SYSTEM_INFLUENCE §6).
-- **Flavour line (in-game):** Short and serious: "Autoridades 'acompanham a situação'."
+- **Trigger:** The Cinders is unlocked and the player has not dismantled the faction; weekly while ignored.
+- **Effect on systems:** Text-only: a newspaper item or message reporting official inaction. **No sprites, no scenes, no audio, no victims shown, no mascots or jokes. Nothing to profit from.** Each ignored week the faction's "territory" marker grows on the map and Conscience falls (SYSTEM_INFLUENCE §6).
+- **Flavour line (in-game):** Short and serious: "Authorities 'monitoring the situation'."
 - **Notes / PROPOSAL:** Uses existing §6 rule (Ignore → faction grows, Conscience −20).
+
+### RE-21 — The Audit Finds No Purpose
+- **Scope:** post-MVP · **satire-linked**
+- **Trigger:** The player has received an Impact Grant (A2-4); 15% chance per in-game week.
+- **Effect on systems:** An auditor arrives and finds "no explicit purpose" for the player's grant. The auditor is satisfied, because neither does anyone else's. The player can pay a "review fee" to close the file; otherwise Exposure rises slightly.
+- **Flavour line (in-game):** Auditor: "No explicit purpose. Perfect. Consistent with the rest of the portfolio."
+- **Notes / PROPOSAL:** PROPOSAL — placeholder fee 1,000 WKC or Exposure +4.
+
+### RE-22 — The Pluralism Score
+- **Scope:** post-MVP · **satire-linked**
+- **Trigger:** A newspaper story about the player is published (M2 or higher outlet in the city).
+- **Effect on systems:** The Official Truth Regulator (OTR) rates the article with a smiley face and a "pluralism score". Bribes or favours can move the score: higher score = story spreads less (lower Exposure); lower score = more Heat.
+- **Flavour line (in-game):** Headline: "Regulator of Truth Investigated for Running a Side Business in Truth."
+- **Notes / PROPOSAL:** PROPOSAL — pluralism score on stories (QUESTS §6 P-19); placeholder ±5 Exposure.
+
+### RE-23 — Commission Opening Day (Postponed)
+- **Scope:** post-MVP · **satire-linked**
+- **Trigger:** The Conflict of Interest Commission has been "being installed" for 30 in-game days.
+- **Effect on systems:** The Commission announces it will open next month. A new form is required. The player's "installation fee" is renewed. No investigation occurs.
+- **Flavour line (in-game):** Sign on the scaffolding: "Opening Soon (Phase 1 of 11)."
+- **Notes / PROPOSAL:** Uses P-22 (installation fee); numbers placeholders.
+
+### RE-24 — Siren Day Headlines
+- **Scope:** post-MVP (consequence) · **satire-linked**
+- **Trigger:** Hospital Waiting List ≥ 10 (Emergency Logistics, A3-9).
+- **Effect on systems:** The Courier blames the player's operation; Exposure +10; a rival councillor demands an inquiry; waiting-list banner appears over St. Gullible's General.
+- **Flavour line (in-game):** Headline: "Waiting List for Ambulance Is 6 Hours; for the Shipment, 20 Minutes."
+- **Notes / PROPOSAL:** PROPOSAL — Hospital Waiting List counter (QUESTS §6 P-20).
+
+### RE-25 — Record Seizure Press Conference
+- **Scope:** MVP · **satire-linked**
+- **Trigger:** Random midday near the HPD Station, once per in-game week.
+- **Effect on systems:** Officials pose in front of seized sacks and announce a "record". Street prices rise for the day, so the player's stock is worth more; patrols cluster near the station for the photo.
+- **Flavour line (in-game):** Headline: "Authorities Seize Record Amount of Chemicals; Street Prices Rise to Celebrate."
+- **Notes / PROPOSAL:** PROPOSAL — +10% sale price for one in-game day, +20% patrols near the station.
+
+### RE-26 — The Shelter Fund Audit
+- **Scope:** post-MVP · **satire-linked**
+- **Trigger:** Random event in Downtown once per in-game month.
+- **Effect on systems:** City Hall's flagship **Shelter Fund** (renamed every year; run by a consultancy that bills for dashboards) is audited. The auditor asks for outcome data and is offered a veto. Exposure for the player is unaffected; headlines run for a day.
+- **Flavour line (in-game):** Headline: "City Spends Record on Plan; Refuses Audit Because 'Similar Measures Already Exist'."
+- **Notes / PROPOSAL:** Flavour; needs only the headline set.
+
+### RE-27 — Drug-Checking Awareness Campaign
+- **Scope:** post-MVP · **satire-linked**
+- **Trigger:** Premium Pink sold (A2-12) and a benefactor front exists.
+- **Effect on systems:** An NGO runs a drug-checking awareness campaign funded by the player's own front company. Existing donation rule applies (10,000 WKC = −5 Exposure) but customers distrust the product for 2 days.
+- **Flavour line (in-game):** Poster: "Know what you take: pink is not a flavour."
+- **Notes / PROPOSAL:** PROPOSAL — customer distrust modifier; placeholder −20% demand for 2 days.
+
+### RE-28 — Complaint to the Truth Regulator
+- **Scope:** post-MVP · **satire-linked**
+- **Trigger:** The player owns a TV outlet (M4) and a rival owns another.
+- **Effect on systems:** The rival channel files a complaint about "excessive airtime" for the player. The OTR opens a review; Exposure +5 unless the player pays a "pluralism correction fee".
+- **Flavour line (in-game):** Complaint: "Too much airtime, in a city with too much airtime."
+- **Notes / PROPOSAL:** PROPOSAL — placeholder fee 15,000 WKC or Exposure +5.
+
+### RE-29 — Parade of Pilots
+- **Scope:** MVP · **satire-linked**
+- **Trigger:** Random daytime; once per in-game week on Station Avenue.
+- **Effect on systems:** A parade of floats (Giant Suggestion Box, Inflatable Bike Lane, Eleven Phases Float) crosses Station Avenue slowly. Floats block the road but provide cover from patrol line of sight; patrols have to reroute.
+- **Flavour line (in-game):** Float sign: "Pilot Programme No. 112 — Launch Postponed."
+- **Notes / PROPOSAL:** PROPOSAL — floats as moving obstacles and cover (needs the event scheduler P-04 and Art).
 
