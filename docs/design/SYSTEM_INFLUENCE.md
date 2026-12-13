@@ -24,12 +24,12 @@ A **Rede de Influência** é o "segundo império" do jogador: depois de dominar 
 
 | Nível | Nome | Desbloqueio | Investimento Inicial | Custo Recorrente (por dia in-game) | Ganho Principal | Exposição Base / Contacto |
 | :---: | --- | --- | ---: | ---: | --- | :---: |
-| **1** | **Rua** | Fim do MVP (Dono das Docas) | 500 € / agente | 75 € / agente | −Heat, avisos de rusga | +2 / dia |
-| **2** | **Câmara Municipal** | 3 agentes comprados + 25.000 € capital | 8.000 € / contacto | 600 € / contacto | Lavagem via negócios de fachada, −patrulhas por zona | +5 / dia |
-| **3** | **Parlamento** | 2 contactos na Câmara + 1 fachada ativa + 150.000 € lavados | 60.000 € / deputado ou lobista | 4.000 € / contacto | Leis que alteram a economia, esquema de documentos falsos | +10 / dia |
-| **4** | **Governo** | 3 leis aprovadas + Exposição < 40 | 400.000 € (ministro) | 25.000 € | Imunidade temporária, contratos viciados, operações contra rivais | +18 / dia |
+| **1** | **Rua** | Fim do MVP (Dono das Docas) | 500 WKC / agente | 75 WKC / agente | −Heat, avisos de rusga | +2 / dia |
+| **2** | **Câmara Municipal** | 3 agentes comprados + 25.000 WKC capital | 8.000 WKC / contacto | 600 WKC / contacto | Lavagem via negócios de fachada, −patrulhas por zona | +5 / dia |
+| **3** | **Parlamento** | 2 contactos na Câmara + 1 fachada ativa + 150.000 WKC lavados | 60.000 WKC / deputado ou lobista | 4.000 WKC / contacto | Leis que alteram a economia, esquema de documentos falsos | +10 / dia |
+| **4** | **Governo** | 3 leis aprovadas + Exposição < 40 | 400.000 WKC (ministro) | 25.000 WKC | Imunidade temporária, contratos viciados, operações contra rivais | +18 / dia |
 
-> **Nota de escala:** 1 dia in-game = 8 min reais (GDD §2). Os valores pressupõem que, na Fase 4, o jogador fatura 5.000–20.000 €/dia nos bairros 2–4. Os números são alvos iniciais para afinar com o QA.
+> **Nota de escala:** 1 dia in-game = 8 min reais (GDD §2). Os valores pressupõem que, na Fase 4, o jogador fatura 5.000–20.000 WKC/dia nos bairros 2–4. Os números são alvos iniciais para afinar com o QA.
 
 ---
 
@@ -41,8 +41,8 @@ A **Rede de Influência** é o "segundo império" do jogador: depois de dominar 
 
 | Ação | Custo | Efeito |
 | --- | ---: | --- |
-| Comprar agente de patrulha (até 5 por bairro) | 500 € + 75 €/dia | A patrulha dele ignora vendas a nível 0; o Heat ganho na sua rota é reduzido em **−30%** |
-| Suborno de emergência (durante perseguição Nv. 1) | 200 € | Limpa o Nível 1 instantaneamente se o agente comprado estiver perto |
+| Comprar agente de patrulha (até 5 por bairro) | 500 WKC + 75 WKC/dia | A patrulha dele ignora vendas a nível 0; o Heat ganho na sua rota é reduzido em **−30%** |
+| Suborno de emergência (durante perseguição Nv. 1) | 200 WKC | Limpa o Nível 1 instantaneamente se o agente comprado estiver perto |
 | Aviso de rusga | Incluído | Mensagem no telemóvel 60 s antes de uma rusga ao esconderijo; dá tempo para mudar o stock |
 
 - **Ganho estimado:** −25 a −40% no Heat médio diário e quase zero confiscos por rusga.
@@ -54,19 +54,19 @@ A **Rede de Influência** é o "segundo império" do jogador: depois de dominar 
 
 | Contacto | Custo | Efeito |
 | --- | ---: | --- |
-| **Fiscal de Licenciamento** | 8.000 € + 600 €/dia | Permite abrir **negócios de fachada** sem inspeções aleatórias |
-| **Vereador do Urbanismo** | 12.000 € + 900 €/dia | Escolhe 1 zona do bairro com **−40% de patrulhas** (obras, "reordenamento de trânsito") |
-| **Vereador da Segurança** | 15.000 € + 1.100 €/dia | Atrasa as rusgas em +1 dia; reduz o Nível 3 de procura para 2 dentro do bairro |
+| **Fiscal de Licenciamento** | 8.000 WKC + 600 WKC/dia | Permite abrir **negócios de fachada** sem inspeções aleatórias |
+| **Vereador do Urbanismo** | 12.000 WKC + 900 WKC/dia | Escolhe 1 zona do bairro com **−40% de patrulhas** (obras, "reordenamento de trânsito") |
+| **Vereador da Segurança** | 15.000 WKC + 1.100 WKC/dia | Atrasa as rusgas em +1 dia; reduz o Nível 3 de procura para 2 dentro do bairro |
 
 **Negócios de Fachada (lavagem de dinheiro):**
 
 | Fachada | Compra | Capacidade de Lavagem / dia | Taxa de "Limpeza" | Exposição extra |
 | --- | ---: | ---: | :---: | :---: |
-| Lavandaria "Espuma Fina" | 20.000 € | 3.000 € | 85% | +1/dia |
-| Oficina "Chapa & Pintura" | 35.000 € | 6.000 € | 80% | +2/dia |
-| Restaurante "Maré Alta" | 60.000 € | 12.000 € | 75% | +3/dia |
+| Lavandaria "Espuma Fina" | 20.000 WKC | 3.000 WKC | 85% | +1/dia |
+| Oficina "Chapa & Pintura" | 35.000 WKC | 6.000 WKC | 80% | +2/dia |
+| Restaurante "Maré Alta" | 60.000 WKC | 12.000 WKC | 75% | +3/dia |
 
-- O dinheiro sujo acima de **50.000 € não lavado** dá **+1 Exposição por cada 10.000 €** por dia ("estilo de vida suspeito").
+- O dinheiro sujo acima de **50.000 WKC não lavado** dá **+1 Exposição por cada 10.000 WKC** por dia ("estilo de vida suspeito").
 - Dinheiro lavado é exigido para comprar contactos do Nível 3 e 4 (políticos não aceitam malas de notas).
 
 ### 3.3 Nível 3 — Parlamento (Deputados & Lobistas)
@@ -75,22 +75,22 @@ A **Rede de Influência** é o "segundo império" do jogador: depois de dominar 
 
 | Contacto | Custo | Efeito |
 | --- | ---: | --- |
-| **Lobista** | 60.000 € + 4.000 €/dia | +25% de hipótese de aprovação de leis; desbloqueia o esquema de documentos |
-| **Deputado da Bancada** | 90.000 € + 6.000 €/dia | Cada deputado dá 1 "voto" para aprovar leis |
-| **Financiamento de Campanha** (evento eleitoral) | 50.000–200.000 € | Mantém os deputados no cargo após uma eleição |
+| **Lobista** | 60.000 WKC + 4.000 WKC/dia | +25% de hipótese de aprovação de leis; desbloqueia o esquema de documentos |
+| **Deputado da Bancada** | 90.000 WKC + 6.000 WKC/dia | Cada deputado dá 1 "voto" para aprovar leis |
+| **Financiamento de Campanha** (evento eleitoral) | 50.000–200.000 WKC | Mantém os deputados no cargo após uma eleição |
 
 **Leis Compráveis** (cada uma precisa de 2–3 votos e de um custo de aprovação):
 
 | Lei | Custo de aprovação | Efeito no Jogo | Exposição ao aprovar |
 | --- | ---: | --- | :---: |
-| *Redução do Orçamento Policial* | 120.000 € | −20% de patrulhas em toda a cidade; Nível 3 chega 25% mais tarde | +15 |
-| *Despenalização Parcial* | 150.000 € | Multa de detenção desce de 20% para 10%; confisco reduzido a 50% | +20 |
-| *Benefício Fiscal Portuário* | 100.000 € | −25% no custo das matérias-primas compradas no Cais | +10 |
-| *Lei das Concessões* | 180.000 € | Fachadas lavam +50% por dia | +18 |
+| *Redução do Orçamento Policial* | 120.000 WKC | −20% de patrulhas em toda a cidade; Nível 3 chega 25% mais tarde | +15 |
+| *Despenalização Parcial* | 150.000 WKC | Multa de detenção desce de 20% para 10%; confisco reduzido a 50% | +20 |
+| *Benefício Fiscal Portuário* | 100.000 WKC | −25% no custo das matérias-primas compradas no Cais | +10 |
+| *Lei das Concessões* | 180.000 WKC | Fachadas lavam +50% por dia | +18 |
 
 **Esquema de Vistos & Documentos Falsos** (alto lucro, alto risco):
 - **Requisito:** Lobista ativo + contacto num gabinete (evento de história).
-- **Loop:** comprar "pacotes de documentação" (10.000 €) → processar via contacto (1 dia) → vender a redes de clientes empresariais por 25.000–40.000 €.
+- **Loop:** comprar "pacotes de documentação" (10.000 WKC) → processar via contacto (1 dia) → vender a redes de clientes empresariais por 25.000–40.000 WKC.
 - **Risco:** cada lote dá **+8 Exposição** e tem **10% de hipótese** de despoletar uma investigação da Unidade Anticorrupção (UAC).
 - **Restrição de conteúdo:** os documentos são vendidos a empresas de fachada, evasores fiscais e figuras do crime organizado (estilo "passaportes dourados"). **Nunca** envolvem a exploração ou o transporte de pessoas. Ver §6.
 
@@ -100,12 +100,12 @@ A **Rede de Influência** é o "segundo império" do jogador: depois de dominar 
 
 | Benefício | Custo de Uso | Cooldown | Efeito |
 | --- | ---: | :---: | --- |
-| **Imunidade Temporária** | 50.000 € | 3 dias | O Nível de Procura fica bloqueado em 0 durante 1 dia in-game (8 min reais) |
-| **Contrato Público Viciado** | 30.000 € de "comissão" | 2 dias | Rende 120.000–200.000 € lavados (obras no porto, frotas, segurança privada) |
-| **Operação contra Rival** | 80.000 € | 5 dias | A polícia faz uma rusga a um território de facção rival; o território fica disputável |
-| **Arquivamento de Processo** | 100.000 € | 1 por campanha | Remove uma investigação ativa da UAC e −30 de Exposição |
+| **Imunidade Temporária** | 50.000 WKC | 3 dias | O Nível de Procura fica bloqueado em 0 durante 1 dia in-game (8 min reais) |
+| **Contrato Público Viciado** | 30.000 WKC de "comissão" | 2 dias | Rende 120.000–200.000 WKC lavados (obras no porto, frotas, segurança privada) |
+| **Operação contra Rival** | 80.000 WKC | 5 dias | A polícia faz uma rusga a um território de facção rival; o território fica disputável |
+| **Arquivamento de Processo** | 100.000 WKC | 1 por campanha | Remove uma investigação ativa da UAC e −30 de Exposição |
 
-- **Custo recorrente:** 25.000 €/dia. Atrasar 2 dias seguidos põe o ministro em **modo "Desconfiado"**.
+- **Custo recorrente:** 25.000 WKC/dia. Atrasar 2 dias seguidos põe o ministro em **modo "Desconfiado"**.
 - **Fim de jogo:** chegar ao Nível 4 com Exposição < 40 durante 7 dias desbloqueia o final **"O Estado Sou Eu"** (ver §5.3).
 
 ---
@@ -119,14 +119,14 @@ A Exposição é o "Heat político" e soma-se ao Heat de rua do GDD. Mede quanto
 **Fontes de Exposição:**
 - Custo base diário por contacto ativo (tabela §2).
 - Leis aprovadas, lotes de documentos, contratos viciados (valores acima).
-- Dinheiro sujo não lavado acima de 50.000 €.
+- Dinheiro sujo não lavado acima de 50.000 WKC.
 - Detenções do jogador ou de corredores (+5 cada).
 - Escândalos aleatórios (+10 a +25).
 
 **Redução de Exposição:**
 - Decaimento natural de **−3/dia** sem novas ações políticas.
-- Doações a causas públicas (fachada de benfeitor): 10.000 € = −5.
-- Comprar o silêncio de um jornalista: 15.000 € = −10 (mas risco de chantagem).
+- Doações a causas públicas (fachada de benfeitor): 10.000 WKC = −5.
+- Comprar o silêncio de um jornalista: 15.000 WKC = −10 (mas risco de chantagem).
 - Sacrificar um contacto (entregá-lo à UAC): −20, mas perde-se o contacto e a Lealdade de toda a rede cai −15.
 
 **Curva de Exposição & Consequências:**
@@ -175,10 +175,10 @@ Cada escolha mexe em **Reputação de Rua**, **Reputação Pública** e no **Fin
 
 | Situação | Opção A | Opção B | Opção C |
 | --- | --- | --- | --- |
-| Jornalista investiga a rede | **Subornar** (15.000 €, Exposição −10, Consciência 0) | **Intimidar** (Exposição −5, Consciência −15, risco de ela publicar tudo: +30) | **Dar-lhe uma pista sobre um rival** (Exposição −15, Consciência +5, facção rival hostil) |
+| Jornalista investiga a rede | **Subornar** (15.000 WKC, Exposição −10, Consciência 0) | **Intimidar** (Exposição −5, Consciência −15, risco de ela publicar tudo: +30) | **Dar-lhe uma pista sobre um rival** (Exposição −15, Consciência +5, facção rival hostil) |
 | Contacto passou a informador | **Recuperá-lo** (3× custo) | **Entregá-lo à UAC** (Exposição −20, Lealdade da rede −15) | **Fazê-lo desaparecer da cidade** (bilhete só de ida + nova identidade; Consciência −10) |
 | Rede rival de tráfico de pessoas descoberta (§6) | **Desmantelar** | **Denunciar à polícia** | **Ignorar** |
-| Contrato viciado num hospital | **Aceitar** (+200.000 €, Consciência −25) | **Recusar** (Lealdade do ministro −10) | **Desviar só metade** (+100.000 €, Consciência −10) |
+| Contrato viciado num hospital | **Aceitar** (+200.000 WKC, Consciência −25) | **Recusar** (Lealdade do ministro −10) | **Desviar só metade** (+100.000 WKC, Consciência −10) |
 
 > **Nota de tom:** sem violência gráfica nestas escolhas. A consequência é sobretudo mecânica e narrativa (diálogos, jornal, final).
 
@@ -266,11 +266,11 @@ Regras **obrigatórias** para todos os departamentos (narrativa, arte, áudio, c
 
 | Nível | Meio | Requisito político | Suborno em dinheiro (inicial + diário) | Promessa de cargo: custo inicial / prazo / nomeação | Enterrar notícia | Publicar escândalo |
 | :---: | --- | --- | --- | --- | --- | --- |
-| **M1** | **Blogue local** "Bruma Sem Filtro" | 1 contacto Câmara | 3.000 € + 150 €/dia | 500 € / 5 dias / cargo de assessor municipal: 4.000 € | −5 Exposição (cooldown 1 dia) | Rival local: −10 Lealdade num contacto rival ou −5 reputação de facção |
-| **M2** | **Jornal de bairro** "Correio da Bruma" | 1 contacto Câmara | 12.000 € + 600 €/dia | 2.000 € / 7 dias / cargo na junta: 15.000 € | −10 (cooldown 2 dias) | Vereador rival cai em 3 dias; facção perde 1 ponto de território |
-| **M3** | **Rádio** "Rádio Estuário FM" | 1 deputado (Nível 3) | 45.000 € + 2.500 €/dia | 8.000 € / 10 dias / cargo em empresa pública: 60.000 € | −18 (cooldown 3 dias) | Revoga 1 lei de um rival ou anula 1 voto parlamentar inimigo |
-| **M4** | **Canal de TV** "BrumaTV" | 2 deputados ou 1 lobista + 1 deputado | 150.000 € + 8.000 €/dia | 25.000 € / 14 dias / cargo de secretário de Estado: 200.000 € | −30 (cooldown 5 dias) | Derruba um político rival de qualquer nível; facção rival +Heat policial durante 3 dias |
-| **M5 (Endgame)** | **Compra do Grupo de Media** "Grupo Farol" | Ministro comprado (Nível 4) | Compra única: 1.500.000 € + custos operacionais 20.000 €/dia | Não aplicável | **−3 Exposição/dia passiva** + "Enterrar" sem cooldown (máx. 1 por dia, −20) | Escândalos ilimitados (1 por dia); jornalistas incorruptíveis deixam de ter onde publicar dentro da cidade |
+| **M1** | **Blogue local** "Bruma Sem Filtro" | 1 contacto Câmara | 3.000 WKC + 150 WKC/dia | 500 WKC / 5 dias / cargo de assessor municipal: 4.000 WKC | −5 Exposição (cooldown 1 dia) | Rival local: −10 Lealdade num contacto rival ou −5 reputação de facção |
+| **M2** | **Jornal de bairro** "Correio da Bruma" | 1 contacto Câmara | 12.000 WKC + 600 WKC/dia | 2.000 WKC / 7 dias / cargo na junta: 15.000 WKC | −10 (cooldown 2 dias) | Vereador rival cai em 3 dias; facção perde 1 ponto de território |
+| **M3** | **Rádio** "Rádio Estuário FM" | 1 deputado (Nível 3) | 45.000 WKC + 2.500 WKC/dia | 8.000 WKC / 10 dias / cargo em empresa pública: 60.000 WKC | −18 (cooldown 3 dias) | Revoga 1 lei de um rival ou anula 1 voto parlamentar inimigo |
+| **M4** | **Canal de TV** "BrumaTV" | 2 deputados ou 1 lobista + 1 deputado | 150.000 WKC + 8.000 WKC/dia | 25.000 WKC / 14 dias / cargo de secretário de Estado: 200.000 WKC | −30 (cooldown 5 dias) | Derruba um político rival de qualquer nível; facção rival +Heat policial durante 3 dias |
+| **M5 (Endgame)** | **Compra do Grupo de Media** "Grupo Farol" | Ministro comprado (Nível 4) | Compra única: 1.500.000 WKC + custos operacionais 20.000 WKC/dia | Não aplicável | **−3 Exposição/dia passiva** + "Enterrar" sem cooldown (máx. 1 por dia, −20) | Escândalos ilimitados (1 por dia); jornalistas incorruptíveis deixam de ter onde publicar dentro da cidade |
 
 **Exposição gerada pelo próprio controlo dos media** (soma à base diária de §4.1):
 
