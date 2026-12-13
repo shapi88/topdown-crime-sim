@@ -2,7 +2,9 @@ name: Build macOS & Windows Executables
 
 on:
   push:
-    branches: [main]
+    # Feature/fix branches also build so CI is green before a PR is opened.
+    # Release publishing stays gated to tags / releases (see the release job).
+    branches: [main, "feat/**", "fix/**"]
     tags: ["v*"]
     paths:
       - "game/**"
