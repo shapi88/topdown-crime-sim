@@ -1,0 +1,379 @@
+extends CharacterBody2D
+## Veículo com condução arcade estilo GTA 2: aceleração, travão/marcha-atrás, direção dependente da velocidade,
+## decomposição de velocidade frontal/lateral com aderência, drift com travão de mão, marcas de pneus,
+## colisões com ressalto e dano. Só é conduzido quando está ocupado.
+## HOOK ARTE: substituir Visual por Sprite2D (res://assets/art/vehicles/<id>.png) com frames de dano.
+## HOOK ÁUDIO: motor em loop (res://assets/audio/sfx/engine_loop.ogg, pitch ~ velocidade), derrapagem e colisão.
+
+const PIXELS_PER_METER := 16.0
+const SKID_LATERAL_THRESHOLD := 95.0
+const SKID_POINT_SPACING := 8.0
+const SKID_MAX_POINTS := 48
+const SKID_FADE_TIME := 5.0
+const SKID_MAX_LINES := 160
+const IMPACT_MIN_SPEED := 70.0
+const RESET_COOLDOWN := 1.5
+const MAP_SIZE := Vector2(2048, 1536)
+
+@export var vehicle_name: String = "Sedan \"Sucata\""
+@export var body_color: Color = Color(0.58, 0.22, 0.18)
+@export var body_size: Vector2 = Vector2(56, 28)
+@export var max_speed: float = 520.0
+@export var max_reverse_speed: float = 170.0
+@export var acceleration: float = 380.0
+@export var brake_force: float = 950.0
+@export var reverse_acceleration: float = 260.0
+@export var rolling_resistance: float = 70.0
+@export var air_drag: float = 0.35
+@export var handbrake_decel: float = 240.0
+@export var steer_speed: float = 3.1
+@export var grip: float = 8.5
+@export var drift_grip: float = 1.4
+@export var max_hp: float = 100.0
+@export var mass_factor: float = 1.0
+@export var restitution: float = 0.35
+
+var hp: float = 100.0
+var occupied: bool = false
+var driver: Node2D = null
+
+var _forward_speed: float = 0.0
+var _lateral_speed: float = 0.0
+var _braking: bool = false
+var _skid_lines: Array = [null, null] # Line2D ativas (roda traseira esq./dir.)
+var _skid_container: Node2D = null
+var _reset_timer: float = 0.0
+var _smoke_timer: float = 0.0
+var _body_poly: Polygon2D
+var _brake_lights: Array[Polygon2D] = []
+var _headlight_cone: Polygon2D
+var _shape: RectangleShape2D
+
+
+func _ready() -> void:
+	hp = max_hp
+	_shape = RectangleShape2D.new()
+	_shape.size = body_size
+	($CollisionShape2D as CollisionShape2D).shape = _shape
+	_build_visual()
+	_update_damage_visual()
+
+
+func set_occupied(value: bool, new_driver: Node2D) -> void:
+	occupied = value
+	driver = new_driver
+
+
+func get_speed_kmh() -> float:
+	return absf(_forward_speed) / PIXELS_PER_METER * 3.6
+
+
+func is_destroyed() -> bool:
+	return hp <= 0.0
+
+
+func _physics_process(delta: float) -> void:
+	_reset_timer = maxf(_reset_timer - delta, 0.0)
+	var throttle := 0.0
+	var brake := 0.0
+	var steer := 0.0
+	var handbrake := false
+	if occupied:
+		throttle = Input.get_action_strength("accelerate")
+		brake = Input.get_action_strength("brake")
+		steer = Input.get_axis("move_left", "move_right")
+		handbrake = Input.is_action_pressed("handbrake")
+	if is_destroyed():
+		throttle = 0.0
+
+	# Direção: nula parado, máxima a velocidade média, reduzida a alta velocidade.
+	var fwd_speed := velocity.dot(Vector2.from_angle(rotation))
+	var speed_ratio := clampf(absf(fwd_speed) / max_speed, 0.0, 1.0)
+	var steer_factor := clampf(absf(fwd_speed) / 120.0, 0.0, 1.0) * lerpf(1.0, 0.55, speed_ratio)
+	if handbrake:
+		steer_factor *= 1.4
+	var direction_sign := 1.0 if fwd_speed >= 0.0 else -1.0
+	rotation += steer * steer_speed * steer_factor * direction_sign * delta
+
+	# Decomposição na nova orientação.
+	var forward := Vector2.from_angle(rotation)
+	var right := Vector2(-forward.y, forward.x)
+	fwd_speed = velocity.dot(forward)
+	var lat_speed := velocity.dot(right)
+
+	if throttle > 0.0:
+		if fwd_speed < -5.0:
+			fwd_speed += brake_force * throttle * delta
+		else:
+			fwd_speed += acceleration * throttle * delta
+	if brake > 0.0:
+		if fwd_speed > 5.0:
+			fwd_speed -= brake_force * brake * delta
+		else:
+			fwd_speed -= reverse_acceleration * brake * delta
+	if throttle <= 0.01 and brake <= 0.01:
+		fwd_speed = move_toward(fwd_speed, 0.0, rolling_resistance * delta)
+	fwd_speed -= fwd_speed * air_drag * delta
+	if handbrake:
+		fwd_speed = move_toward(fwd_speed, 0.0, handbrake_decel * delta)
+	if not occupied:
+		fwd_speed = move_toward(fwd_speed, 0.0, 400.0 * delta)
+	fwd_speed = clampf(fwd_speed, -max_reverse_speed, max_speed)
+
+	# Aderência lateral: alta normalmente, baixa com travão de mão (drift).
+	var g := drift_grip if handbrake else grip
+	if not occupied:
+		g = grip * 1.5
+	lat_speed = lerpf(lat_speed, 0.0, clampf(g * delta, 0.0, 1.0))
+
+	_forward_speed = fwd_speed
+	_lateral_speed = lat_speed
+	_braking = (brake > 0.1 and fwd_speed > 5.0) or handbrake
+	velocity = forward * fwd_speed + right * lat_speed
+	var pre_velocity := velocity
+	move_and_slide()
+	_handle_collisions(pre_velocity)
+	_update_skids(handbrake)
+	_update_lights(delta)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if occupied and event.is_action_pressed("reset_vehicle"):
+		reset_vehicle()
+		get_viewport().set_input_as_handled()
+
+
+# --- Colisões e dano ------------------------------------------------------
+
+func _handle_collisions(pre_velocity: Vector2) -> void:
+	var count := get_slide_collision_count()
+	if count == 0:
+		return
+	var strongest := 0.0
+	var normal := Vector2.ZERO
+	var other: Object = null
+	for i in count:
+		var col := get_slide_collision(i)
+		var n := col.get_normal()
+		var impact := -pre_velocity.dot(n)
+		if impact > strongest:
+			strongest = impact
+			normal = n
+			other = col.get_collider()
+	if strongest < IMPACT_MIN_SPEED:
+		return
+	# Ressalto: componente normal invertida e amortecida, tangencial travada.
+	var tangent := pre_velocity - normal * pre_velocity.dot(normal)
+	velocity = tangent * 0.7 + normal * strongest * restitution
+	apply_damage((strongest - IMPACT_MIN_SPEED) * 0.09 / mass_factor)
+	if other != null and other.has_method("receive_impact"):
+		other.call("receive_impact", -normal * strongest * 0.6 * mass_factor)
+	if occupied:
+		get_tree().call_group("game_camera", "shake", strongest / 60.0)
+	# HOOK ÁUDIO: res://assets/audio/sfx/crash_*.wav com volume proporcional a "strongest"
+
+
+func receive_impact(impulse: Vector2) -> void:
+	velocity += impulse / mass_factor
+	apply_damage(impulse.length() * 0.03 / mass_factor)
+
+
+func apply_damage(amount: float) -> void:
+	if amount <= 0.0 or hp <= 0.0:
+		return
+	hp = maxf(hp - amount, 0.0)
+	_update_damage_visual()
+	if hp <= 0.0 and occupied:
+		GameState.push_notification("O %s ficou desfeito! Sai e arranja outro carro." % vehicle_name, "warning")
+
+
+func repair_full() -> void:
+	hp = max_hp
+	_update_damage_visual()
+
+
+## R: repõe o carro (desencalha) num ponto livre próximo, alinhado a 90°.
+func reset_vehicle() -> void:
+	if _reset_timer > 0.0:
+		return
+	_reset_timer = RESET_COOLDOWN
+	velocity = Vector2.ZERO
+	_forward_speed = 0.0
+	_lateral_speed = 0.0
+	var snapped_rot := snappedf(rotation, PI / 2.0)
+	var space := get_world_2d().direct_space_state
+	var params := PhysicsShapeQueryParameters2D.new()
+	params.shape = _shape
+	params.collision_mask = 1 | 4 | 16
+	params.exclude = [get_rid()]
+	var candidates: Array[Vector2] = [Vector2.ZERO]
+	for radius: float in [40.0, 80.0, 120.0]:
+		for i in 8:
+			candidates.append(Vector2.from_angle(TAU * float(i) / 8.0) * radius)
+	for off in candidates:
+		var p := global_position + off
+		if p.x < 40.0 or p.y < 40.0 or p.x > MAP_SIZE.x - 40.0 or p.y > MAP_SIZE.y - 40.0:
+			continue
+		params.transform = Transform2D(snapped_rot, p)
+		if space.intersect_shape(params, 1).is_empty():
+			global_position = p
+			rotation = snapped_rot
+			GameState.push_notification("Carro reposto.", "info")
+			return
+	GameState.push_notification("Não há espaço para repor o carro aqui.", "warning")
+
+
+# --- Marcas de pneus e fumo ----------------------------------------------
+
+func _get_skid_container() -> Node2D:
+	if _skid_container == null or not is_instance_valid(_skid_container):
+		_skid_container = get_tree().get_first_node_in_group("skid_container") as Node2D
+	return _skid_container
+
+
+func _update_skids(handbrake: bool) -> void:
+	var speed := velocity.length()
+	var skidding := speed > 80.0 and (absf(_lateral_speed) > SKID_LATERAL_THRESHOLD or (handbrake and speed > 140.0) or (_braking and speed > 260.0))
+	if not skidding:
+		for i in 2:
+			var old_line := _valid_line(i)
+			if old_line != null:
+				_fade_line(old_line)
+			_skid_lines[i] = null
+		return
+	var container := _get_skid_container()
+	if container == null:
+		return
+	var hx := body_size.x * 0.5 - 6.0
+	var hy := body_size.y * 0.5 - 4.0
+	var wheels: Array[Vector2] = [to_global(Vector2(-hx, -hy)), to_global(Vector2(-hx, hy))]
+	for i in 2:
+		var line := _valid_line(i)
+		var point := container.to_local(wheels[i])
+		if line == null or line.get_point_count() >= SKID_MAX_POINTS:
+			var last := point
+			if line != null:
+				last = line.get_point_position(line.get_point_count() - 1)
+				_fade_line(line)
+			line = Line2D.new()
+			line.width = 5.0
+			line.default_color = Color(0.05, 0.05, 0.05, 0.55)
+			line.joint_mode = Line2D.LINE_JOINT_ROUND
+			line.add_point(last)
+			container.add_child(line)
+			_skid_lines[i] = line
+			if container.get_child_count() > SKID_MAX_LINES:
+				container.get_child(0).queue_free()
+		if line.get_point_position(line.get_point_count() - 1).distance_to(point) >= SKID_POINT_SPACING:
+			line.add_point(point)
+	# HOOK ÁUDIO: loop de derrapagem (res://assets/audio/sfx/skid_loop.ogg)
+
+
+func _valid_line(i: int) -> Line2D:
+	var raw: Variant = _skid_lines[i]
+	if raw == null or not is_instance_valid(raw):
+		return null
+	return raw as Line2D
+
+
+func _fade_line(line: Line2D) -> void:
+	if not is_instance_valid(line):
+		return
+	var tw := line.create_tween()
+	tw.tween_interval(SKID_FADE_TIME * 0.5)
+	tw.tween_property(line, "modulate:a", 0.0, SKID_FADE_TIME * 0.5)
+	tw.tween_callback(line.queue_free)
+
+
+func _spawn_smoke() -> void:
+	var container := _get_skid_container()
+	if container == null:
+		return
+	var puff := Polygon2D.new()
+	puff.polygon = _circle_poly(6.0, 10)
+	puff.color = Color(0.25, 0.25, 0.25, 0.6)
+	puff.position = container.to_local(to_global(Vector2(body_size.x * 0.35, 0)))
+	container.add_child(puff)
+	var tw := puff.create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(puff, "scale", Vector2(2.5, 2.5), 1.2)
+	tw.tween_property(puff, "modulate:a", 0.0, 1.2)
+	tw.tween_property(puff, "position", puff.position + Vector2(randf_range(-12, 12), -24), 1.2)
+	tw.chain().tween_callback(puff.queue_free)
+
+
+# --- Visual procedural ----------------------------------------------------
+
+static func _circle_poly(radius: float, points: int) -> PackedVector2Array:
+	var poly := PackedVector2Array()
+	for i in points:
+		var a := TAU * float(i) / float(points)
+		poly.append(Vector2(cos(a), sin(a)) * radius)
+	return poly
+
+
+func _rect_poly(x0: float, y0: float, x1: float, y1: float) -> PackedVector2Array:
+	return PackedVector2Array([Vector2(x0, y0), Vector2(x1, y0), Vector2(x1, y1), Vector2(x0, y1)])
+
+
+func _build_visual() -> void:
+	var v: Node2D = $Visual
+	var hx := body_size.x * 0.5
+	var hy := body_size.y * 0.5
+	_headlight_cone = Polygon2D.new()
+	_headlight_cone.polygon = PackedVector2Array([Vector2(hx, -hy + 3), Vector2(hx + 150, -hy - 40), Vector2(hx + 150, hy + 40), Vector2(hx, hy - 3)])
+	_headlight_cone.color = Color(1, 0.95, 0.7, 0.16)
+	_headlight_cone.visible = false
+	v.add_child(_headlight_cone)
+	var shadow := Polygon2D.new()
+	shadow.polygon = _rect_poly(-hx, -hy, hx, hy)
+	shadow.color = Color(0, 0, 0, 0.35)
+	shadow.position = Vector2(3, 4)
+	v.add_child(shadow)
+	_body_poly = Polygon2D.new()
+	_body_poly.polygon = PackedVector2Array([
+		Vector2(-hx + 4, -hy), Vector2(hx - 6, -hy), Vector2(hx, -hy + 5), Vector2(hx, hy - 5),
+		Vector2(hx - 6, hy), Vector2(-hx + 4, hy), Vector2(-hx, hy - 4), Vector2(-hx, -hy + 4),
+	])
+	v.add_child(_body_poly)
+	var cabin := Polygon2D.new()
+	cabin.polygon = _rect_poly(-hx * 0.4, -hy + 4, hx * 0.3, hy - 4)
+	cabin.color = Color(0, 0, 0, 0.25)
+	v.add_child(cabin)
+	var windscreen := Polygon2D.new()
+	windscreen.polygon = PackedVector2Array([Vector2(hx * 0.3, -hy + 4), Vector2(hx * 0.52, -hy + 6), Vector2(hx * 0.52, hy - 6), Vector2(hx * 0.3, hy - 4)])
+	windscreen.color = Color(0.55, 0.75, 0.9, 0.9)
+	v.add_child(windscreen)
+	var rear_window := Polygon2D.new()
+	rear_window.polygon = _rect_poly(-hx * 0.62, -hy + 6, -hx * 0.45, hy - 6)
+	rear_window.color = Color(0.45, 0.6, 0.75, 0.9)
+	v.add_child(rear_window)
+	for sy: float in [-1.0, 1.0]:
+		var head := Polygon2D.new()
+		head.polygon = _rect_poly(hx - 4, sy * (hy - 3) - 3, hx, sy * (hy - 3) + 3)
+		head.color = Color(1, 0.95, 0.65)
+		v.add_child(head)
+		var tail := Polygon2D.new()
+		tail.polygon = _rect_poly(-hx, sy * (hy - 3) - 3, -hx + 3, sy * (hy - 3) + 3)
+		tail.color = Color(0.5, 0.05, 0.05)
+		v.add_child(tail)
+		_brake_lights.append(tail)
+
+
+func _update_damage_visual() -> void:
+	if _body_poly == null:
+		return
+	var ratio := clampf(hp / max_hp, 0.0, 1.0)
+	_body_poly.color = body_color.lerp(Color(0.16, 0.14, 0.13), (1.0 - ratio) * 0.8)
+
+
+func _update_lights(delta: float) -> void:
+	var brake_col := Color(1, 0.15, 0.1) if _braking else Color(0.5, 0.05, 0.05)
+	for l in _brake_lights:
+		l.color = brake_col
+	_headlight_cone.visible = GameState.is_night() and not is_destroyed()
+	if hp < max_hp * 0.3:
+		_smoke_timer -= delta
+		if _smoke_timer <= 0.0:
+			_smoke_timer = 0.12 if is_destroyed() else 0.3
+			_spawn_smoke()

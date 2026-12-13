@@ -1,0 +1,435 @@
+extends Node
+## Estado global (autoload "GameState"): economia, inventário, procura policial (Heat 0–100 + níveis 0–3),
+## ciclo dia/noite, mapa de controlos e save/load em JSON.
+## Números alinhados com docs/design/GDD_MVP.md (§2 ciclo dia/noite, §3 economia, §4 procura).
+
+const ProductDB := preload("res://scripts/data/product_db.gd")
+
+signal money_changed(amount: int)
+signal inventory_changed
+signal wanted_level_changed(level: int)
+signal heat_changed(value: float)
+signal notification_pushed(text: String, kind: String)
+signal interaction_prompt_changed(text: String)
+signal vehicle_changed(vehicle: Node2D)
+signal day_phase_changed(night: bool)
+signal game_loaded
+
+const SAVE_PATH := "user://savegame.json"
+const SAVE_VERSION := 1
+const STARTING_MONEY := 150
+const DEBT_TARGET := 2500 # dívida ao Tio Brito (GDD §3.4 / §5.3)
+const BASE_CARRY_CAPACITY := 6 # mochila a pé (upg_mochila_1 -> 12)
+const HEAT_MAX := 100.0
+# Limiares de Heat para cada nível (o GDD não fixa valores; ver relatório do Sprint 1).
+const WANTED_THRESHOLDS := [0.0, 35.0, 65.0, 90.0]
+# Tempo de arrefecimento por nível em segundos (GDD §4.2).
+const WANTED_COOLDOWNS := [0.0, 15.0, 30.0, 45.0]
+const WANTED_TITLES := ["Limpo", "Suspeito", "Procurado", "Operação Relâmpago"]
+const PASSIVE_DECAY_DELAY := 5.0
+const PASSIVE_DECAY_RATE := 0.5
+const DAY_LENGTH := 300.0 # 5 min de dia
+const NIGHT_LENGTH := 180.0 # 3 min de noite
+const DAY_NIGHT_RAMP := 20.0
+const NIGHT_SALE_BONUS := 0.2 # +20% à noite
+const KEY_LABELS := {
+	"interact": ["E", "X"],
+	"enter_exit_vehicle": ["F", "Y"],
+	"handbrake": ["Espaço", "RB"],
+	"reset_vehicle": ["R", "Select"],
+	"pause": ["Esc", "Start"],
+}
+
+var money: int = STARTING_MONEY
+var raw_materials: Dictionary = {}
+var product_stock: Dictionary = {}
+var carry_capacity: int = BASE_CARRY_CAPACITY
+var heat: float = 0.0
+var wanted_level: int = 0
+var in_vehicle: bool = false
+var active_vehicle: Node2D = null
+var current_district: String = "Docas Velhas"
+var day_count: int = 1
+var day_time: float = 30.0
+var using_gamepad: bool = false
+
+var _time_since_heat: float = 999.0
+var _was_night: bool = false
+var _prompt_text: String = ""
+
+
+func _ready() -> void:
+	_register_input_actions()
+	reset_state()
+
+
+func reset_state() -> void:
+	money = STARTING_MONEY
+	raw_materials = ProductDB.empty_material_dict()
+	product_stock = ProductDB.empty_product_dict()
+	carry_capacity = BASE_CARRY_CAPACITY
+	heat = 0.0
+	wanted_level = 0
+	day_count = 1
+	day_time = 30.0
+	_time_since_heat = 999.0
+	_was_night = is_night()
+	money_changed.emit(money)
+	inventory_changed.emit()
+	heat_changed.emit(heat)
+	wanted_level_changed.emit(wanted_level)
+
+
+func _process(delta: float) -> void:
+	_update_day_night(delta)
+	_update_heat(delta)
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton:
+		using_gamepad = true
+	elif event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.5:
+		using_gamepad = true
+	elif event is InputEventKey or event is InputEventMouseButton:
+		using_gamepad = false
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("quick_save"):
+		save_game()
+	elif event.is_action_pressed("quick_load"):
+		load_game()
+
+
+# --- Dinheiro -------------------------------------------------------------
+
+func add_money(amount: int) -> void:
+	money = maxi(money + amount, 0)
+	money_changed.emit(money)
+
+
+func can_afford(amount: int) -> bool:
+	return money >= amount
+
+
+func spend_money(amount: int) -> bool:
+	if money < amount:
+		return false
+	money -= amount
+	money_changed.emit(money)
+	return true
+
+
+# --- Inventário -----------------------------------------------------------
+
+func get_product(id: String) -> int:
+	return int(product_stock.get(id, 0))
+
+
+func carried_total() -> int:
+	var total := 0
+	for id: String in product_stock.keys():
+		total += int(product_stock[id])
+	return total
+
+
+func free_carry_space() -> int:
+	return maxi(carry_capacity - carried_total(), 0)
+
+
+## Adiciona produto respeitando a capacidade; devolve quantas unidades entraram.
+func add_product(id: String, amount: int) -> int:
+	var added := mini(amount, free_carry_space())
+	if added <= 0:
+		return 0
+	product_stock[id] = get_product(id) + added
+	inventory_changed.emit()
+	return added
+
+
+func remove_product(id: String, amount: int) -> int:
+	var removed := mini(amount, get_product(id))
+	if removed <= 0:
+		return 0
+	product_stock[id] = get_product(id) - removed
+	inventory_changed.emit()
+	return removed
+
+
+func get_material(id: String) -> int:
+	return int(raw_materials.get(id, 0))
+
+
+func add_material(id: String, amount: int) -> void:
+	raw_materials[id] = get_material(id) + amount
+	inventory_changed.emit()
+
+
+func consume_material(id: String, amount: int) -> bool:
+	if get_material(id) < amount:
+		return false
+	raw_materials[id] = get_material(id) - amount
+	inventory_changed.emit()
+	return true
+
+
+# --- Procura policial (Heat + níveis) ------------------------------------
+
+func add_heat(amount: float, reason: String = "") -> void:
+	if amount <= 0.0:
+		return
+	heat = clampf(heat + amount, 0.0, HEAT_MAX)
+	_time_since_heat = 0.0
+	heat_changed.emit(heat)
+	_recompute_wanted_level(reason)
+
+
+## Garante um nível mínimo (ex.: zona restrita -> Nível 2 imediato, GDD §4.1).
+func force_min_wanted_level(level: int, reason: String = "") -> void:
+	var target := clampi(level, 0, 3)
+	_time_since_heat = 0.0
+	var threshold := float(WANTED_THRESHOLDS[target])
+	if heat < threshold:
+		heat = threshold
+		heat_changed.emit(heat)
+	_recompute_wanted_level(reason)
+
+
+func wanted_title(level: int) -> String:
+	return str(WANTED_TITLES[clampi(level, 0, 3)])
+
+
+func is_cooling_down() -> bool:
+	return wanted_level > 0 and _time_since_heat > 2.0
+
+
+func cooldown_remaining() -> float:
+	if wanted_level <= 0:
+		return 0.0
+	return maxf(float(WANTED_COOLDOWNS[wanted_level]) - _time_since_heat, 0.0)
+
+
+func _level_for_heat(value: float) -> int:
+	for i in range(WANTED_THRESHOLDS.size() - 1, 0, -1):
+		if value >= float(WANTED_THRESHOLDS[i]):
+			return i
+	return 0
+
+
+func _update_heat(delta: float) -> void:
+	_time_since_heat += delta
+	if wanted_level > 0:
+		# Sprint 1: ainda não há polícia com linha de visão, por isso o arrefecimento
+		# conta desde o último incidente. HOOK IA: pausar este temporizador quando uma patrulha vir o jogador.
+		if _time_since_heat >= float(WANTED_COOLDOWNS[wanted_level]):
+			var ceiling := float(WANTED_THRESHOLDS[wanted_level]) - 10.0
+			heat = maxf(minf(heat, ceiling), 0.0)
+			_time_since_heat = 0.0
+			heat_changed.emit(heat)
+			_recompute_wanted_level()
+	elif heat > 0.0 and _time_since_heat >= PASSIVE_DECAY_DELAY:
+		heat = maxf(heat - PASSIVE_DECAY_RATE * delta, 0.0)
+		heat_changed.emit(heat)
+
+
+func _recompute_wanted_level(reason: String = "") -> void:
+	var new_level := _level_for_heat(heat)
+	if new_level == wanted_level:
+		return
+	var went_up := new_level > wanted_level
+	wanted_level = new_level
+	wanted_level_changed.emit(wanted_level)
+	# HOOK ÁUDIO: sirene / stinger em res://assets/audio/sfx/wanted_up.wav
+	if went_up:
+		var msg := "Procura Nível %d — %s" % [wanted_level, wanted_title(wanted_level)]
+		if reason != "":
+			msg = reason + " " + msg
+		push_notification(msg, "police")
+	elif wanted_level == 0:
+		push_notification("Despistaste a polícia. Estás limpo.", "info")
+	else:
+		push_notification("A procura baixou: Nível %d — %s" % [wanted_level, wanted_title(wanted_level)], "info")
+
+
+# --- Dia / noite ----------------------------------------------------------
+
+func is_night() -> bool:
+	return day_time >= DAY_LENGTH
+
+
+func sale_multiplier() -> float:
+	return 1.0 + NIGHT_SALE_BONUS if is_night() else 1.0
+
+
+## 0 = dia pleno, 1 = noite plena (com transições suaves).
+func night_factor() -> float:
+	var t := day_time
+	if t < DAY_NIGHT_RAMP:
+		return 1.0 - t / DAY_NIGHT_RAMP
+	if t < DAY_LENGTH - DAY_NIGHT_RAMP:
+		return 0.0
+	if t < DAY_LENGTH:
+		return (t - (DAY_LENGTH - DAY_NIGHT_RAMP)) / DAY_NIGHT_RAMP
+	return 1.0
+
+
+func clock_string() -> String:
+	var minutes: float
+	if is_night():
+		minutes = 20.0 * 60.0 + (day_time - DAY_LENGTH) / NIGHT_LENGTH * 10.0 * 60.0
+	else:
+		minutes = 6.0 * 60.0 + day_time / DAY_LENGTH * 14.0 * 60.0
+	var m := int(minutes) % 1440
+	return "%02d:%02d" % [floori(m / 60.0), m % 60]
+
+
+func _update_day_night(delta: float) -> void:
+	day_time += delta
+	if day_time >= DAY_LENGTH + NIGHT_LENGTH:
+		day_time -= DAY_LENGTH + NIGHT_LENGTH
+		day_count += 1
+	var night := is_night()
+	if night != _was_night:
+		_was_night = night
+		day_phase_changed.emit(night)
+		if night:
+			push_notification("Caiu a noite: as vendas pagam +20%, mas a PMP está mais atenta.", "info")
+		else:
+			push_notification("Amanheceu nas Docas Velhas.", "info")
+
+
+# --- UI / estado do jogador ----------------------------------------------
+
+func set_interaction_prompt(text: String) -> void:
+	if text == _prompt_text:
+		return
+	_prompt_text = text
+	interaction_prompt_changed.emit(text)
+
+
+func push_notification(text: String, kind: String = "info") -> void:
+	notification_pushed.emit(text, kind)
+
+
+func set_active_vehicle(vehicle: Node2D) -> void:
+	active_vehicle = vehicle
+	in_vehicle = vehicle != null
+	vehicle_changed.emit(vehicle)
+
+
+func key_label(action: String) -> String:
+	if not KEY_LABELS.has(action):
+		return action
+	var pair: Array = KEY_LABELS[action]
+	return str(pair[1] if using_gamepad else pair[0])
+
+
+# --- Save / Load (esqueleto JSON) ----------------------------------------
+# HOOK STEAM: apontar SAVE_PATH para a pasta sincronizada pelo Steam Cloud (Auto-Cloud).
+
+func save_game() -> bool:
+	var data := {
+		"version": SAVE_VERSION,
+		"money": money,
+		"raw_materials": raw_materials,
+		"product_stock": product_stock,
+		"carry_capacity": carry_capacity,
+		"heat": heat,
+		"day_count": day_count,
+		"day_time": day_time,
+		"district": current_district,
+	}
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	if player != null and not in_vehicle:
+		data["player_position"] = [player.global_position.x, player.global_position.y]
+	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if file == null:
+		push_notification("Erro ao guardar o jogo (%s)." % error_string(FileAccess.get_open_error()), "warning")
+		return false
+	file.store_string(JSON.stringify(data, "\t"))
+	file.close()
+	push_notification("Jogo guardado.", "info")
+	return true
+
+
+func load_game() -> bool:
+	if not FileAccess.file_exists(SAVE_PATH):
+		push_notification("Não existe nenhum jogo guardado.", "warning")
+		return false
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	if typeof(parsed) != TYPE_DICTIONARY:
+		push_notification("O ficheiro de save está corrompido.", "warning")
+		return false
+	var data: Dictionary = parsed
+	money = int(data.get("money", STARTING_MONEY))
+	carry_capacity = int(data.get("carry_capacity", BASE_CARRY_CAPACITY))
+	raw_materials = ProductDB.empty_material_dict()
+	var mats: Variant = data.get("raw_materials", {})
+	if mats is Dictionary:
+		var mats_dict: Dictionary = mats
+		for id: String in mats_dict.keys():
+			raw_materials[id] = int(mats_dict[id])
+	product_stock = ProductDB.empty_product_dict()
+	var stock: Variant = data.get("product_stock", {})
+	if stock is Dictionary:
+		var stock_dict: Dictionary = stock
+		for id: String in stock_dict.keys():
+			product_stock[id] = int(stock_dict[id])
+	heat = clampf(float(data.get("heat", 0.0)), 0.0, HEAT_MAX)
+	day_count = int(data.get("day_count", 1))
+	day_time = float(data.get("day_time", 30.0))
+	_time_since_heat = 0.0
+	_was_night = is_night()
+	var pos: Variant = data.get("player_position", null)
+	if pos is Array and not in_vehicle:
+		var pos_arr: Array = pos
+		var player := get_tree().get_first_node_in_group("player") as Node2D
+		if player != null and pos_arr.size() == 2:
+			player.global_position = Vector2(float(pos_arr[0]), float(pos_arr[1]))
+	wanted_level = _level_for_heat(heat)
+	money_changed.emit(money)
+	inventory_changed.emit()
+	heat_changed.emit(heat)
+	wanted_level_changed.emit(wanted_level)
+	game_loaded.emit()
+	push_notification("Jogo carregado.", "info")
+	return true
+
+
+# --- Controlos (registados em runtime; teclado + comando) ----------------
+
+func _register_input_actions() -> void:
+	_add_action("move_up", [KEY_W, KEY_UP], [JOY_BUTTON_DPAD_UP], [[JOY_AXIS_LEFT_Y, -1.0]])
+	_add_action("move_down", [KEY_S, KEY_DOWN], [JOY_BUTTON_DPAD_DOWN], [[JOY_AXIS_LEFT_Y, 1.0]])
+	_add_action("move_left", [KEY_A, KEY_LEFT], [JOY_BUTTON_DPAD_LEFT], [[JOY_AXIS_LEFT_X, -1.0]])
+	_add_action("move_right", [KEY_D, KEY_RIGHT], [JOY_BUTTON_DPAD_RIGHT], [[JOY_AXIS_LEFT_X, 1.0]])
+	_add_action("accelerate", [KEY_W, KEY_UP], [JOY_BUTTON_A], [[JOY_AXIS_TRIGGER_RIGHT, 1.0]])
+	_add_action("brake", [KEY_S, KEY_DOWN], [JOY_BUTTON_B], [[JOY_AXIS_TRIGGER_LEFT, 1.0]])
+	_add_action("handbrake", [KEY_SPACE], [JOY_BUTTON_RIGHT_SHOULDER], [])
+	_add_action("interact", [KEY_E], [JOY_BUTTON_X], [])
+	_add_action("enter_exit_vehicle", [KEY_F], [JOY_BUTTON_Y], [])
+	_add_action("reset_vehicle", [KEY_R], [JOY_BUTTON_BACK], [])
+	_add_action("pause", [KEY_ESCAPE], [JOY_BUTTON_START], [])
+	_add_action("quick_save", [KEY_F5], [], [])
+	_add_action("quick_load", [KEY_F9], [], [])
+
+
+func _add_action(action: String, keys: Array, buttons: Array, axes: Array) -> void:
+	if InputMap.has_action(action):
+		return # respeita mapeamentos já definidos (project.godot / remapeamento futuro)
+	InputMap.add_action(action, 0.2)
+	for key: int in keys:
+		var ev := InputEventKey.new()
+		ev.physical_keycode = key as Key
+		InputMap.action_add_event(action, ev)
+	for button: int in buttons:
+		var jb := InputEventJoypadButton.new()
+		jb.device = -1
+		jb.button_index = button as JoyButton
+		InputMap.action_add_event(action, jb)
+	for axis_def: Array in axes:
+		var jm := InputEventJoypadMotion.new()
+		jm.device = -1
+		jm.axis = int(axis_def[0]) as JoyAxis
+		jm.axis_value = float(axis_def[1])
+		InputMap.action_add_event(action, jm)
