@@ -1,6 +1,7 @@
 # System: Influence Network (Corruption & Political Power)
 
-> **Version:** 0.2 (Design — Phase 4, outside Sprint 1) · English edition  
+> **Version:** 0.3 (Design — Phase 4; Sprint 2 uses only the Exposure meter, see SYSTEM_DEMOCRACY §7.3) · English edition  
+> **Changelog:** v0.3 (2026-12-13) — all names in English (STORY_BIBLE §12); a bought MP now controls a **bloc of 5–10 seats** in the 100-seat Assembly (laws need 51 seats, fixes C15) and Tier 3 costs rebalanced to the WKC curve (SYSTEM_DEMOCRACY §7.1); Tier 4 unlock made reachable (C9); Uncle Bertie Bonds's betrayal documented as a scripted exception to the informant rule (C14); The Mizzle Courier role clarified (C8); M4 TV can target MizzleTV or AlarmNews 24 (C16).  
 > **Owner:** Game Designer & Narrative  
 > **Linked to:** [`GDD_MVP.md`](./GDD_MVP.md) (Section 9) · Wanted System (Heat 0–100) · Economy · Factions  
 > **Status:** Approved by Homolander for Phase 4. Do not implement before the MVP is closed.  
@@ -10,7 +11,7 @@
 
 ## 1. Vision & Design Goal
 
-The **Influence Network** is the player's "second empire": after taking over the street through production and distribution, Vasco starts buying **people with power**. Dirty money no longer just pays for upgrades; it buys **the rules of the game** (fewer patrols, softer laws, temporary immunity).
+The **Influence Network** is the player's "second empire": after taking over the street through production and distribution, Victor starts buying **people with power**. Dirty money no longer just pays for upgrades; it buys **the rules of the game** (fewer patrols, softer laws, temporary immunity).
 
 **Pillars:**
 1. **Money → Power → Money:** every tier converts capital into systemic advantages that speed up the core loop.
@@ -26,8 +27,8 @@ The **Influence Network** is the player's "second empire": after taking over the
 | :---: | --- | --- | ---: | ---: | --- | :---: |
 | **1** | **Street** | End of MVP (Dockmaster) | 500 WKC / officer | 75 WKC / officer | −Heat, raid warnings | +2 / day |
 | **2** | **City Hall** | 3 officers bought + 25,000 WKC capital | 8,000 WKC / contact | 600 WKC / contact | Laundering through front businesses, −patrols per zone | +5 / day |
-| **3** | **Parliament** | 2 City Hall contacts + 1 active front + 150,000 WKC laundered | 60,000 WKC / MP or lobbyist | 4,000 WKC / contact | Laws that change the economy, fake documents scheme | +10 / day |
-| **4** | **Government** | 3 laws passed + Exposure < 40 | 400,000 WKC (minister) | 25,000 WKC | Temporary immunity, rigged contracts, operations against rivals | +18 / day |
+| **3** | **Parliament** | 2 City Hall contacts + 1 active front + 150,000 WKC laundered | 15,000 WKC (lobbyist) / 20,000 WKC (MP, 1 bloc) | 600–800 WKC / contact | Owned Assembly blocs, laws that change the economy, fake documents scheme | +10 / day |
+| **4** | **Government** | 3 laws passed + Exposure < 40 **at the moment of purchase** (see §3.4) | 400,000 WKC (minister) | 25,000 WKC | Temporary immunity, rigged contracts, operations against rivals, 1 decree per election cycle | +18 / day |
 
 > **Scale note:** 1 in-game day = 8 real minutes (GDD §2). Values assume that in Phase 4 the player earns 5,000–20,000 WKC/day across districts 2–4. Numbers are initial targets to tune with QA.
 
@@ -37,7 +38,7 @@ The **Influence Network** is the player's "second empire": after taking over the
 
 ### 3.1 Tier 1 — Street (Patrol Officers)
 
-**Fantasy:** "Officer Sousa looks the other way when you drive by."
+**Fantasy:** "Officer Barry Blinkwell looks the other way when you drive by."
 
 | Action | Cost | Effect |
 | --- | ---: | --- |
@@ -62,9 +63,9 @@ The **Influence Network** is the player's "second empire": after taking over the
 
 | Front | Purchase | Laundering Capacity / day | "Clean" Rate | Extra Exposure |
 | --- | ---: | ---: | :---: | :---: |
-| "Espuma Fina" Laundromat | 20,000 WKC | 3,000 WKC | 85% | +1/day |
-| "Chapa & Pintura" Body Shop | 35,000 WKC | 6,000 WKC | 80% | +2/day |
-| "Maré Alta" Restaurant | 60,000 WKC | 12,000 WKC | 75% | +3/day |
+| "Fine Foam" Laundromat | 20,000 WKC | 3,000 WKC | 85% | +1/day |
+| "Panel & Paint" Body Shop | 35,000 WKC | 6,000 WKC | 80% | +2/day |
+| "High Tide" Restaurant | 60,000 WKC | 12,000 WKC | 75% | +3/day |
 
 - Dirty money above **50,000 WKC unlaundered** adds **+1 Exposure per 10,000 WKC** per day ("suspicious lifestyle").
 - Laundered money is required to buy Tier 3 and 4 contacts (politicians don't take suitcases of cash).
@@ -75,18 +76,20 @@ The **Influence Network** is the player's "second empire": after taking over the
 
 | Contact | Cost | Effect |
 | --- | ---: | --- |
-| **Lobbyist** | 60,000 WKC + 4,000 WKC/day | +25% chance of passing laws; unlocks the documents scheme |
-| **Backbench MP** | 90,000 WKC + 6,000 WKC/day | Each MP provides 1 "vote" to pass laws |
-| **Campaign Funding** (election event) | 50,000–200,000 WKC | Keeps your MPs in office after an election |
+| **Lobbyist** | 15,000 WKC + 600 WKC/day | −25% on law sponsor fees and bloc rents; +1 free "bury in committee" per cycle; unlocks the documents scheme |
+| **Backbench MP** (bloc whip) | 20,000 WKC + 800 WKC/day | Controls **1 bloc of 5–10 seats** on every Assembly vote (no rent needed). Laws need **51 of 100 seats** (SYSTEM_DEMOCRACY §6.3) |
+| **Campaign Funding** (election event, later) | +2 poll per 5,000 WKC, max 25,000 WKC per cycle | Helps your MPs' party keep its seats; see SYSTEM_DEMOCRACY §7.2 |
 
-**Purchasable Laws** (each needs 2–3 votes and a passage cost):
+> **v0.3 rule (fixes C15):** the old "each MP = 1 vote, laws need 2–3 votes" is replaced by seats. The Assembly has 100 seats in blocs of 5–10; the player's owned or rented blocs are added to the seats parties vote on their own (favoured/opposed laws, capture, coalition agenda). Any player can also **rent** a bloc for a single vote without Tier 3 (SYSTEM_DEMOCRACY §7.2). The Chains are never a donor, client or vote.
 
-| Law | Passage Cost | In-Game Effect | Exposure on Passage |
+**Laws** (each needs **51 seats** in the Assembly plus a sponsor fee; full lifecycle and the Sprint 2 law list in SYSTEM_DEMOCRACY §6):
+
+| Law | Sponsor Fee | In-Game Effect | Exposure on Passage |
 | --- | ---: | --- | :---: |
-| *Police Budget Cut* | 120,000 WKC | −20% patrols city-wide; Level 3 arrives 25% later | +15 |
-| *Partial Decriminalisation* | 150,000 WKC | Arrest fine drops from 20% to 10%; confiscation reduced to 50% | +20 |
-| *Harbor Tax Break* | 100,000 WKC | −25% on raw materials bought at the Quay | +10 |
-| *Concessions Act* | 180,000 WKC | Fronts launder +50% per day | +18 |
+| *Police Budget Cut* | 6,000 WKC | −1 patrol car and −1 officer at Wanted 0; Level 3 reinforcements 25% later | +15 |
+| *Partial Decriminalisation* | 7,500 WKC | Arrest fine 300 → 150 WKC; 50% of carried product confiscated | +20 |
+| *Harbor Tax Break* | 5,000 WKC | −25% on materials in Old Docks shops | +10 |
+| *Concessions Act* (Phase 4) | 9,000 WKC | Fronts launder +50% per day | +18 |
 
 **Visas & Fake Documents Scheme** (high profit, high risk):
 - **Requirement:** Active Lobbyist + a contact in a government office (story event).
@@ -107,6 +110,8 @@ The **Influence Network** is the player's "second empire": after taking over the
 
 - **Recurring cost:** 25,000 WKC/day. Missing 2 days in a row puts the minister into **"Suspicious" mode**.
 - **Endgame:** reaching Tier 4 with Exposure < 40 for 7 days unlocks the **"I Am the State"** ending (see §5.3).
+
+**Reaching Tier 4 (v0.3, fixes C9):** the Exposure < 40 condition is checked **once, when buying the minister**, not continuously before it. Two Media Control tools make it reachable: (1) a law backed by an owned M2+ outlet adds **half** its Exposure on passage (SYSTEM_DEMOCRACY §8); (2) owning an M2+ outlet raises natural decay from −3 to **−5 per day**. *Worked example:* Police Budget Cut (+15), Harbor Tax Break (+10) and Partial Decriminalisation (+20) passed with Courier backing add 7.5 + 5 + 10 = 22.5 instead of 45. With a base of ~30 from contacts, the player sits at ~52; two "Bury a story" uses with M2 (−10 each) and 1 day of decay (−5) bring Exposure to ~27 → the minister can be bought.
 
 ---
 
@@ -169,6 +174,8 @@ Each politician or officer has their own Loyalty, shown in the **Contacts** app 
 - **20–39 Suspicious:** benefits at 50%; 10%/day chance of demanding an extra payment under threat.
 - **< 20 Informant:** starts cooperating with the ACU. **+25 Exposure immediately**, and the next day a front or the associated hideout is raided. The player can try to win them back with a payment of 3× the upfront cost, or "cut ties" (moral choice, §4.3).
 
+**Exception — Uncle Bertie Bonds's betrayal (fixes C14):** Bertie's betrayal of Victor in Act 4 is a **scripted story beat** (STORY_BIBLE §7.5, QUESTS A4-6), driven by a hidden story flag, **not** by Loyalty. It happens whatever his Loyalty value is, and it does not count as an informant event for the rules above (no automatic +25 Exposure or raid; its consequences are defined by the mission). Foreshadowing clues are optional; the "Confront Bertie" branch (A3-10) changes how the betrayal plays out, not whether it happens.
+
 ### 4.3 Moral Choices
 
 Each choice affects **Street Reputation**, **Public Reputation** and the **Ending** (internal Conscience counter: −100 to +100).
@@ -193,12 +200,12 @@ Each choice affects **Street Reputation**, **Public Reputation** and the **Endin
 ### 5.2 Interface (for 2D Art & the Engineer)
 - **"Contacts" phone app:** list of contacts with portrait, tier, Loyalty (bar), next payment and *Pay / Bonus / Ask a favour* buttons.
 - **Exposure meter:** thin bar in the HUD below the wanted stars, only visible from Network Tier 1 onwards.
-- **"Correio da Bruma" newspaper:** daily headline screen that communicates scandals, passed laws and elections.
+- **"The Mizzle Courier" newspaper:** daily headline screen that communicates scandals, passed laws and elections. It is the city paper from day 1 (neutral headlines, Narrator P-01); buying it at M2 (§8.3) buys its editorial line, not its existence (fixes C8).
 
 ### 5.3 Endings (Influenced by the Network)
-1. **"I Am the State":** Tier 4, Exposure < 40 for 7 days. Vasco rules the city from the shadows (Conscience ≤ 0).
-2. **"Benefactor Godfather":** Tier 4 + Conscience ≥ 50 + rival trafficking network dismantled. Vasco uses his power to "clean up" the city his own way.
-3. **"Dirty Hands":** Exposure hits 100 with Tier 3 or 4 active. Vasco is tried in a mega-trial; epilogue in prison or on the run.
+1. **"I Am the State":** Tier 4, Exposure < 40 for 7 days. Victor rules the city from the shadows (Conscience ≤ 0).
+2. **"Benefactor Godfather":** Tier 4 + Conscience ≥ 50 + rival trafficking network dismantled. Victor uses his power to "clean up" the city his own way.
+3. **"Dirty Hands":** Exposure hits 100 with Tier 3 or 4 active. Victor is tried in a mega-trial; epilogue in prison or on the run.
 4. **"Clean Exit":** at any point after Tier 2, the player can sell off the network and flee with the laundered money (score based on total laundered).
 
 ### 5.4 Data for the Engineer
@@ -217,15 +224,17 @@ Store under `game/data/influence/` as `Resource` (`.tres`) or JSON:
 **Mandatory** rules for every department (narrative, art, audio, code):
 
 1. **The player never profits from human trafficking.** There is no product, contract, mission or upgrade that earns them money from the exploitation or transport of people.
-2. **Human trafficking exists only as an activity of the rival faction "Os Correntes"** (District 3, post-MVP), always presented as reprehensible.
+2. **Human trafficking exists only as an activity of the rival faction "The Chains"** (The Cinders, District 3, post-MVP), always presented as reprehensible.
 3. **The player can dismantle or ignore that network:**
-   - **Dismantle** (mission arc: investigate → sabotage → free people and hand over evidence): Public Reputation +25, Conscience +30, "Os Correntes" disappears and it is a condition for the "Benefactor Godfather" ending.
+   - **Dismantle** (mission arc: investigate → sabotage → free people and hand over evidence): Public Reputation +25, Conscience +30, "The Chains" disappears and it is a condition for the "Benefactor Godfather" ending.
    - **Report to the police:** Public Reputation +10, Conscience +15, but exposes the player (+10 Exposure).
    - **Ignore:** the faction grows and controls more territory; Conscience −20; locks out the "Benefactor Godfather" ending.
-4. **Always off-screen.** Human trafficking is conveyed only through text (reports, messages, "Correio da Bruma" headlines, dialogue) and through consequences in the world. **No playable victims, no victims as interactive NPCs, no scenes, cutscenes, sprites or audio depicting the act or the abuse.** The "Dismantle" arc takes place in empty locations (offices, document warehouses) and ends with the handover of evidence, never with explicit rescue scenes.
-5. **The fake documents scheme is clearly fictional:** investment visas, licences and identities of the fictional republic of Porto-Bruma, with invented names, seals and formats. Real documents, institutions or formats are never used, and the scheme is always administrative and financial fraud, never linked to the exploitation of people.
+4. **Always off-screen.** Human trafficking is conveyed only through text (reports, messages, "The Mizzle Courier" headlines, dialogue) and through consequences in the world. **No playable victims, no victims as interactive NPCs, no scenes, cutscenes, sprites or audio depicting the act or the abuse.** The "Dismantle" arc takes place in empty locations (offices, document warehouses) and ends with the handover of evidence, never with explicit rescue scenes.
+5. **The fake documents scheme is clearly fictional:** investment visas, licences and identities of the fictional republic of Port Mizzle, with invented names, seals and formats. Real documents, institutions or formats are never used, and the scheme is always administrative and financial fraud, never linked to the exploitation of people.
 6. **Content declaration:** the theme must be declared in the Steam content survey and taken into account for PEGI/ESRB ratings (managed by QA in the launch checklist).
-7. Corruption, political figures and the media are **fictional and satirical** (fictional city of Porto-Bruma). No real parties, politicians, journalists, media outlets or institutions.
+7. **The Chains are never a donor, client or vote** in any political or democratic mechanic (SYSTEM_DEMOCRACY).
+8. Satire targets institutions, hypocrisy and power (politicians, media, corporations), never groups of people for who they are.
+9. Corruption, political figures and the media are **fictional and satirical** (fictional city of Port Mizzle). No real parties, politicians, journalists, media outlets or institutions.
 
 ---
 
@@ -235,8 +244,8 @@ Store under `game/data/influence/` as `Resource` (`.tres`) or JSON:
 | --- | --- | --- |
 | 4.1 | Tier 1 (Street) + Exposure meter + Contacts app | Stable Wanted System (MVP) |
 | 4.2 | Tier 2 (City Hall) + front businesses + dirty vs. laundered money | District 2 (Downtown) |
-| 4.3 | Tier 3 (Parliament) + laws + documents scheme + elections | "Correio da Bruma" newspaper |
-| 4.4 | Tier 4 (Government) + endings + full moral choices | "Os Correntes" faction story arc |
+| 4.3 | Tier 3 (Parliament): owned blocs, lobbyist, documents scheme (laws and elections arrive earlier with SYSTEM_DEMOCRACY's Sprint 2 slice) | "The Mizzle Courier" newspaper |
+| 4.4 | Tier 4 (Government) + endings + full moral choices | "The Chains" faction story arc |
 
 **Balancing metrics for QA:**
 - Average time to reach Tier 4: **8–12 hours** of play.
@@ -266,11 +275,11 @@ Store under `game/data/influence/` as `Resource` (`.tres`) or JSON:
 
 | Tier | Outlet | Political Requirement | Cash Bribe (upfront + daily) | Promise of a Post: upfront cost / deadline / appointment | Bury a Story | Publish a Scandal |
 | :---: | --- | --- | --- | --- | --- | --- |
-| **M1** | **Local blog** "Bruma Sem Filtro" | 1 City Hall contact | 3,000 WKC + 150 WKC/day | 500 WKC / 5 days / municipal advisor post: 4,000 WKC | −5 Exposure (1-day cooldown) | Local rival: −10 Loyalty on a rival contact or −5 faction reputation |
-| **M2** | **Neighbourhood newspaper** "Correio da Bruma" | 1 City Hall contact | 12,000 WKC + 600 WKC/day | 2,000 WKC / 7 days / parish council post: 15,000 WKC | −10 (2-day cooldown) | Rival councillor falls in 3 days; faction loses 1 territory point |
-| **M3** | **Radio** "Rádio Estuário FM" | 1 MP (Tier 3) | 45,000 WKC + 2,500 WKC/day | 8,000 WKC / 10 days / state company post: 60,000 WKC | −18 (3-day cooldown) | Repeals 1 rival law or cancels 1 enemy parliamentary vote |
-| **M4** | **TV channel** "BrumaTV" | 2 MPs, or 1 lobbyist + 1 MP | 150,000 WKC + 8,000 WKC/day | 25,000 WKC / 14 days / Secretary of State post: 200,000 WKC | −30 (5-day cooldown) | Topples a rival politician of any tier; rival faction gets +police Heat for 3 days |
-| **M5 (Endgame)** | **Media group buyout** "Grupo Farol" | Bought minister (Tier 4) | One-off purchase: 1,500,000 WKC + operating costs 20,000 WKC/day | Not applicable | **−3 Exposure/day passive** + "Bury" with no cooldown (max 1 per day, −20) | Unlimited scandals (1 per day); incorruptible journalists no longer have anywhere to publish within the city |
+| **M1** | **Local blog** "Mizzle Unfiltered" | 1 City Hall contact | 3,000 WKC + 150 WKC/day | 500 WKC / 5 days / municipal advisor post: 4,000 WKC | −5 Exposure (1-day cooldown) | Local rival: −10 Loyalty on a rival contact or −5 faction reputation |
+| **M2** | **City newspaper** "The Mizzle Courier" | 1 City Hall contact | 12,000 WKC + 600 WKC/day | 2,000 WKC / 7 days / parish council post: 15,000 WKC | −10 (2-day cooldown) | Rival councillor falls in 3 days; faction loses 1 territory point |
+| **M3** | **Radio** "Estuary FM" | 1 MP (Tier 3) | 45,000 WKC + 2,500 WKC/day | 8,000 WKC / 10 days / state company post: 60,000 WKC | −18 (3-day cooldown) | Repeals 1 rival law or cancels 1 enemy parliamentary vote |
+| **M4** | **TV channel** "MizzleTV" **or** "AlarmNews 24" (the player picks one target; Public Channel One is not for sale, only reachable through a Tier 4 minister — fixes C16) | 2 MPs, or 1 lobbyist + 1 MP | 150,000 WKC + 8,000 WKC/day | 25,000 WKC / 14 days / Secretary of State post: 200,000 WKC | −30 (5-day cooldown) | Topples a rival politician of any tier; rival faction gets +police Heat for 3 days |
+| **M5 (Endgame)** | **Media group buyout** "Beacon Group" | Bought minister (Tier 4) | One-off purchase: 1,500,000 WKC + operating costs 20,000 WKC/day | Not applicable | **−3 Exposure/day passive** + "Bury" with no cooldown (max 1 per day, −20) | Unlimited scandals (1 per day); incorruptible journalists no longer have anywhere to publish within the city |
 
 **Exposure generated by media control itself** (added to the daily base in §4.1):
 
@@ -286,12 +295,12 @@ Store under `game/data/influence/` as `Resource` (`.tres`) or JSON:
 
 ### 8.4 Incorruptible Journalists
 
-- Each district has **1 incorruptible journalist** (the first is **Inês Valadares**, from "Correio da Bruma"). They don't accept money or promises: the bribe option shows as locked.
+- Each district has **1 incorruptible journalist** (the first is **Iris Steadfast**, from "The Mizzle Courier"). They don't accept money or promises: the bribe option shows as locked.
 - **Investigative fury:** each corrupted journalist increases the investigative strength of the incorruptibles.
   - Strength = 1 + 0.5 × (number of bought journalists).
   - Each active incorruptible generates **+2 × Strength** Exposure per day, and every time the player uses "Bury a story" there is a **10% × Strength** chance they publish a counter-report (**+15 Exposure**, and the buried story comes back).
 - **How to deal with them** (moral choices, Conscience as in §4.3):
-  - **Give her a bigger story** about a rival faction (e.g. the "Os Correntes" network): Strength drops by 2 points for 5 days and Conscience rises +5.
+  - **Give her a bigger story** about a rival faction (the Downtown Cartel or The Rust Crew; a story about The Chains only becomes available after the player has found The Chains in Phase 4.4 — fixes C10): Strength drops by 2 points for 5 days and Conscience rises +5.
   - **Discredit** with a fabricated scandal in an M3+ outlet: the journalist is neutralised for 7 days, Conscience drops −15 and there is a 25% chance the manoeuvre is uncovered (+20 Exposure).
   - **Ignore:** the pressure keeps growing.
 - There is no violence against journalists in the game: the options are only information, discrediting and economic pressure.
@@ -307,12 +316,12 @@ Store under `game/data/influence/` as `Resource` (`.tres`) or JSON:
 
 ### 8.6 Integration
 - **HUD/UI:** **Media** tab in the Contacts app, with bought outlets, "Bury/Publish" cooldowns, promise deadlines (red countdown in the final 24 h) and the incorruptibles' Strength.
-- **Daily newspaper:** "Correio da Bruma" headlines (§5.2) change tone depending on whether the paper is bought (favourable headlines), neutral or hostile.
+- **Daily newspaper:** "The Mizzle Courier" headlines (§5.2) change tone depending on whether the paper is bought (favourable headlines), neutral or hostile.
 - **Data for the Engineer:** `game/data/influence/media_outlets.json` (id, tier, requirement, costs, cooldowns, effects) and `journalists.json` (id, outlet, corruptible, promise deadline, appointment cost). Suggested signals on the `InfluenceNetwork` autoload: `story_buried(outlet_id, exposure_delta)`, `scandal_published(target_id)`, `promise_deadline_warning(journalist_id, days_left)`, `journalist_turned_whistleblower(journalist_id)`.
-- **Endings:** owning "Grupo Farol" (M5) is an alternative condition for the "I Am the State" ending (it replaces the Exposure < 40 requirement with "Exposure < 60 with Grupo Farol").
+- **Endings:** owning "Beacon Group" (M5) is an alternative condition for the "I Am the State" ending (it replaces the Exposure < 40 requirement with "Exposure < 60 with Beacon Group").
 
 ### 8.7 Balancing Metrics (QA)
 - First journalist bought: around **4–5 hours** of play (shortly after the first councillor).
-- "Grupo Farol" buyout: **not before 12 hours**, and never required to finish the game.
+- "Beacon Group" buyout: **not before 12 hours**, and never required to finish the game.
 - At least **1 in 3 promises** should feel tight on deadline when the player has 3 or more active promises.
 - A player who corrupts 4 or more journalists without managing the incorruptibles should reach **Exposure 60** in under 5 in-game days.
