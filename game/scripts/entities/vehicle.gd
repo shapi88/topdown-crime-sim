@@ -2,8 +2,9 @@ extends CharacterBody2D
 ## Veículo com condução arcade estilo GTA 2: aceleração, travão/marcha-atrás, direção dependente da velocidade,
 ## decomposição de velocidade frontal/lateral com aderência, drift com travão de mão, marcas de pneus,
 ## colisões com ressalto e dano. Só é conduzido quando está ocupado.
-## HOOK ARTE: substituir Visual por Sprite2D (res://assets/art/vehicles/<id>.png) com frames de dano.
-## HOOK ÁUDIO: motor em loop (res://assets/audio/sfx/engine_loop.ogg, pitch ~ velocidade), derrapagem e colisão.
+## ARTE: Sprite2D com res://assets/art/vehicles/car_sedan_player.tres (hframes 3: intacto/danificado/crítico) se use_sprite; fallback procedural.
+## ÁUDIO: motor em loop sfx_engine_loop.tres (bus Vehicles, só ocupado, pitch 0.8→2.2 pela velocidade);
+##        colisão sfx_car_collision.tres (bus SFX) acima do limiar, com variação de pitch/volume.
 
 const PIXELS_PER_METER := 16.0
 const SKID_LATERAL_THRESHOLD := 95.0
@@ -14,6 +15,13 @@ const SKID_MAX_LINES := 160
 const IMPACT_MIN_SPEED := 70.0
 const RESET_COOLDOWN := 1.5
 const MAP_SIZE := Vector2(2048, 1536)
+const SfxLibrary := preload("res://scripts/audio/sfx_library.gd")
+const ArtLibrary := preload("res://scripts/art/art_library.gd")
+const ENGINE_PITCH_MIN := 0.8
+const ENGINE_PITCH_MAX := 2.2
+const ENGINE_SMOOTH := 5.0
+const ENGINE_IDLE_DB := -9.0
+const COLLISION_SFX_COOLDOWN := 0.18
 
 @export var vehicle_name: String = "Sedan \"Sucata\""
 @export var body_color: Color = Color(0.58, 0.22, 0.18)
@@ -32,6 +40,7 @@ const MAP_SIZE := Vector2(2048, 1536)
 @export var max_hp: float = 100.0
 @export var mass_factor: float = 1.0
 @export var restitution: float = 0.35
+@export var use_sprite: bool = true # Sedan usa o sprite da Arte; a Carrinha mantém o visual procedural
 
 var hp: float = 100.0
 var occupied: bool = false
@@ -48,6 +57,11 @@ var _body_poly: Polygon2D
 var _brake_lights: Array[Polygon2D] = []
 var _headlight_cone: Polygon2D
 var _shape: RectangleShape2D
+var _sprite: Sprite2D = null
+var _engine: AudioStreamPlayer2D = null
+var _collision_sfx: AudioStreamPlayer2D = null
+var _collision_cooldown: float = 0.0
+var _throttle_now: float = 0.0
 
 
 func _ready() -> void:
@@ -57,11 +71,25 @@ func _ready() -> void:
 	($CollisionShape2D as CollisionShape2D).shape = _shape
 	_build_visual()
 	_update_damage_visual()
+	_setup_audio()
+
+
+func _exit_tree() -> void:
+	if _engine != null:
+		_engine.stop()
+	if _collision_sfx != null:
+		_collision_sfx.stop()
 
 
 func set_occupied(value: bool, new_driver: Node2D) -> void:
 	occupied = value
 	driver = new_driver
+	if _engine != null:
+		if occupied and not is_destroyed():
+			_engine.pitch_scale = ENGINE_PITCH_MIN
+			_engine.play()
+		else:
+			_engine.stop()
 
 
 func get_speed_kmh() -> float:
@@ -134,7 +162,9 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_handle_collisions(pre_velocity)
 	_update_skids(handbrake)
+	_throttle_now = throttle
 	_update_lights(delta)
+	_update_audio(delta)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -170,7 +200,7 @@ func _handle_collisions(pre_velocity: Vector2) -> void:
 		other.call("receive_impact", -normal * strongest * 0.6 * mass_factor)
 	if occupied:
 		get_tree().call_group("game_camera", "shake", strongest / 60.0)
-	# HOOK ÁUDIO: res://assets/audio/sfx/crash_*.wav com volume proporcional a "strongest"
+	_play_collision_sfx(strongest)
 
 
 func receive_impact(impulse: Vector2) -> void:
@@ -318,6 +348,15 @@ func _rect_poly(x0: float, y0: float, x1: float, y1: float) -> PackedVector2Arra
 
 func _build_visual() -> void:
 	var v: Node2D = $Visual
+	if use_sprite:
+		var tex := ArtLibrary.load_texture(ArtLibrary.SEDAN)
+		if tex != null:
+			_sprite = Sprite2D.new()
+			_sprite.texture = tex
+			_sprite.hframes = 3
+			_sprite.frame = 0
+			v.add_child(_sprite)
+			return
 	var hx := body_size.x * 0.5
 	var hy := body_size.y * 0.5
 	_headlight_cone = Polygon2D.new()
@@ -360,18 +399,68 @@ func _build_visual() -> void:
 		_brake_lights.append(tail)
 
 
+func damage_frame() -> int:
+	var ratio := clampf(hp / max_hp, 0.0, 1.0)
+	if ratio > 0.6:
+		return 0 # intacto
+	if ratio > 0.3:
+		return 1 # danificado
+	return 2 # crítico
+
+
 func _update_damage_visual() -> void:
+	if _sprite != null:
+		_sprite.frame = damage_frame()
+		return
 	if _body_poly == null:
 		return
 	var ratio := clampf(hp / max_hp, 0.0, 1.0)
 	_body_poly.color = body_color.lerp(Color(0.16, 0.14, 0.13), (1.0 - ratio) * 0.8)
 
 
+# --- Áudio ----------------------------------------------------------------
+
+func _setup_audio() -> void:
+	_engine = SfxLibrary.make_player_2d(SfxLibrary.ENGINE_LOOP, SfxLibrary.BUS_VEHICLES)
+	if _engine != null:
+		_engine.volume_db = ENGINE_IDLE_DB
+		add_child(_engine)
+	_collision_sfx = SfxLibrary.make_player_2d(SfxLibrary.CAR_COLLISION, SfxLibrary.BUS_SFX)
+	if _collision_sfx != null:
+		add_child(_collision_sfx)
+
+
+func _update_audio(delta: float) -> void:
+	_collision_cooldown = maxf(_collision_cooldown - delta, 0.0)
+	if _engine == null:
+		return
+	if occupied and is_destroyed() and _engine.playing:
+		_engine.stop()
+	if not _engine.playing:
+		return
+	var ratio := clampf(velocity.length() / max_speed, 0.0, 1.0)
+	var target_pitch := lerpf(ENGINE_PITCH_MIN, ENGINE_PITCH_MAX, ratio)
+	var k := clampf(ENGINE_SMOOTH * delta, 0.0, 1.0)
+	_engine.pitch_scale = lerpf(_engine.pitch_scale, target_pitch, k)
+	var target_db := ENGINE_IDLE_DB + 6.0 * maxf(_throttle_now, ratio * 0.6)
+	_engine.volume_db = lerpf(_engine.volume_db, target_db, k)
+
+
+func _play_collision_sfx(impact_speed: float) -> void:
+	if _collision_sfx == null or _collision_cooldown > 0.0:
+		return
+	_collision_cooldown = COLLISION_SFX_COOLDOWN
+	var strength := clampf((impact_speed - IMPACT_MIN_SPEED) / 400.0, 0.0, 1.0)
+	SfxLibrary.vary(_collision_sfx, lerpf(-10.0, 0.0, strength), 0.07, 2.0)
+	_collision_sfx.play()
+
+
 func _update_lights(delta: float) -> void:
 	var brake_col := Color(1, 0.15, 0.1) if _braking else Color(0.5, 0.05, 0.05)
 	for l in _brake_lights:
 		l.color = brake_col
-	_headlight_cone.visible = GameState.is_night() and not is_destroyed()
+	if _headlight_cone != null:
+		_headlight_cone.visible = GameState.is_night() and not is_destroyed()
 	if hp < max_hp * 0.3:
 		_smoke_timer -= delta
 		if _smoke_timer <= 0.0:

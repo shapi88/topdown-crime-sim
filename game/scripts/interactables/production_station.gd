@@ -1,7 +1,7 @@
 extends "res://scripts/interactables/interactable.gd"
 ## Estação de produção "Armazém clandestino" (Armazém 4B — GDD §2 e §3.2).
 ## Cada ciclo compra os ingredientes + 1 embalagem e produz o produto já embalado.
-## Sprint 1: só "prod_erva" (1× mat_folha 20 € + embalagem 3 € = 23 €, 8 s, 1 unidade).
+## Sprint 1: só "prod_erva" (1× mat_folha 20 + embalagem 3 = 23, 8 s, 1 unidade).
 ## HOOK ARTE: bancada em res://assets/art/props/bancada_producao.png
 ## HOOK ÁUDIO: res://assets/audio/sfx/production_start.wav / production_done.wav
 
@@ -34,11 +34,11 @@ func get_prompt(_player: Node) -> String:
 	if _queue >= max_queue:
 		return "Bancada ocupada (%d em produção)" % _queue
 	if not GameState.can_afford(cost):
-		return "Sem dinheiro: produzir %s custa %d €" % [product_name, cost]
+		return "Sem dinheiro: produzir %s custa %s" % [product_name, GameState.format_money(cost)]
 	var key := GameState.key_label("interact")
 	if _queue > 0:
-		return "[%s] Produzir mais 1 %s (%d €) — %d em curso" % [key, product_name, cost, _queue]
-	return "[%s] Produzir %s (%d €)" % [key, product_name, cost]
+		return "[%s] Produzir mais 1 %s (%s) — %d em curso" % [key, product_name, GameState.format_money(cost), _queue]
+	return "[%s] Produzir %s (%s)" % [key, product_name, GameState.format_money(cost)]
 
 
 func interact(_player: Node) -> void:
@@ -53,10 +53,10 @@ func interact(_player: Node) -> void:
 	if _queue >= max_queue:
 		return
 	if not GameState.spend_money(cost):
-		GameState.push_notification("Precisas de %d € para produzir." % cost, "warning")
+		GameState.push_notification("Precisas de %s para produzir." % GameState.format_money(cost), "warning")
 		return
 	_queue += 1
-	GameState.push_notification("Produção iniciada: 1 × %s (−%d €)" % [product_name, cost], "info")
+	GameState.push_notification("Produção iniciada: 1 × %s (−%s)" % [product_name, GameState.format_money(cost)], "info")
 
 
 func _process(delta: float) -> void:

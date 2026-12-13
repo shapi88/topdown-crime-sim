@@ -1,6 +1,6 @@
 extends CharacterBody2D
 ## Vasco Mendes — movimento a pé em 8 direções, interação (E) e entrar/sair de veículos (F).
-## HOOK ARTE: trocar o Visual procedural por AnimatedSprite2D (res://assets/art/characters/vasco_*.png).
+## ARTE: Sprite2D com res://assets/art/sprites/player_topdown.tres (4 frames de 32×32, virado para +X); fallback procedural.
 ## HOOK ÁUDIO: passos em res://assets/audio/sfx/footstep_*.wav
 
 const WALK_SPEED := 190.0
@@ -9,6 +9,8 @@ const FRICTION := 1800.0
 const MAP_SIZE := Vector2(2048, 1536)
 const LAYER_PLAYER := 2
 const MASK_ON_FOOT := 1 | 4 | 16 # World + Vehicles + NPCs_Police
+const ArtLibrary := preload("res://scripts/art/art_library.gd")
+const WALK_FRAME_TIME := 0.16
 
 @onready var visual: Node2D = $Visual
 @onready var detector: Area2D = $Detector
@@ -16,6 +18,8 @@ const MASK_ON_FOOT := 1 | 4 | 16 # World + Vehicles + NPCs_Police
 var current_vehicle: CharacterBody2D = null
 var facing_angle: float = 0.0
 var _probe_shape := CircleShape2D.new()
+var _sprite: Sprite2D = null
+var _anim_time: float = 0.0
 
 
 func _ready() -> void:
@@ -42,6 +46,7 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
 	move_and_slide()
 	visual.rotation = lerp_angle(visual.rotation, facing_angle, clampf(14.0 * delta, 0.0, 1.0))
+	_animate_sprite(delta)
 	_update_prompt()
 
 
@@ -174,7 +179,26 @@ static func _ellipse(rx: float, ry: float, points: int) -> PackedVector2Array:
 	return poly
 
 
+func _animate_sprite(delta: float) -> void:
+	if _sprite == null:
+		return
+	if velocity.length() > 12.0:
+		_anim_time += delta
+		_sprite.frame = 1 + int(_anim_time / WALK_FRAME_TIME) % 2 # frames 1–2: andar
+	else:
+		_anim_time = 0.0
+		_sprite.frame = 0 # parado
+
+
 func _build_visual() -> void:
+	var tex := ArtLibrary.load_texture(ArtLibrary.PLAYER)
+	if tex != null:
+		_sprite = Sprite2D.new()
+		_sprite.texture = tex
+		_sprite.hframes = 4
+		_sprite.frame = 0
+		visual.add_child(_sprite)
+		return
 	var shadow := Polygon2D.new()
 	shadow.polygon = _ellipse(12.0, 13.0, 16)
 	shadow.color = Color(0, 0, 0, 0.3)

@@ -50,6 +50,7 @@ grip = 10.0
 drift_grip = 2.2
 max_hp = 160.0
 mass_factor = 1.6
+use_sprite = false
 
 [node name="Player" parent="." instance=ExtResource("3_player")]
 z_index = 4

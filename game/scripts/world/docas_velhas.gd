@@ -2,8 +2,9 @@ extends Node2D
 ## Bairro 1 — Docas Velhas (GDD_MVP §6): 64×48 tiles de 32×32 px = 2048×1536 px.
 ## O mapa é gerado em código a partir de uma grelha de tiles (_grid) para manter a cena .tscn pequena e válida.
 ## Vias: avenidas 4 tiles, ruas 3 tiles, becos 2 tiles, passeios 1 tile à volta dos quarteirões.
-## HOOK ARTE: substituir _draw() por um TileMapLayer com o tileset de res://assets/art/tiles/ (32×32),
-##            escolhendo o tile de cada célula a partir de _grid (mesmos tipos do enum T).
+## ARTE: o chão e os telhados são desenhados com o tileset res://assets/art/tiles/docas_velhas_tileset.tres
+##        (atlas 8×4 de 32 px, coordenadas em docs/art/ART_DIRECTION.md §5), célula a célula a partir de _grid.
+##        Se o ficheiro faltar, usa-se o desenho procedural anterior. Colisões e layout não mudam.
 
 const TILE := 32
 const MAP_W := 64
@@ -74,9 +75,31 @@ const LABELS: Array = [
 var _grid := PackedInt32Array()
 var _road_cover := PackedByteArray()
 var _building_rects: Array[Rect2i] = []
+var _tileset: Texture2D = null
+const ArtLibrary := preload("res://scripts/art/art_library.gd")
+# Coordenadas de atlas (coluna, linha) do tileset da Arte.
+const AT_ASPHALT := Vector2i(0, 0)
+const AT_ROAD_V := Vector2i(1, 0)
+const AT_ROAD_H := Vector2i(2, 0)
+const AT_OIL := Vector2i(5, 0)
+const AT_SIDEWALK := Vector2i(0, 1)
+const AT_CURB_N := Vector2i(1, 1)
+const AT_CURB_S := Vector2i(2, 1)
+const AT_CURB_W := Vector2i(3, 1)
+const AT_CURB_E := Vector2i(4, 1)
+const AT_CONCRETE := Vector2i(5, 1)
+const AT_PIER := Vector2i(6, 1)
+const AT_WATER := Vector2i(7, 1)
+const AT_ROOF_CONCRETE := Vector2i(0, 2)
+const AT_ROOF_METAL := Vector2i(1, 2)
+const AT_ROOF_AC := Vector2i(2, 2)
+const AT_CONTAINER_RUST := Vector2i(6, 2)
+const AT_CONTAINER_TEAL := Vector2i(7, 2)
+const AT_WORKBENCH := Vector2i(4, 3)
 
 
 func _ready() -> void:
+	_tileset = ArtLibrary.load_texture(ArtLibrary.TILESET)
 	_build_grid()
 	_building_rects = _merge_tiles(T.BUILDING, 10, 8)
 	_build_collisions()
@@ -283,7 +306,71 @@ func _tile_color(kind: int, x: int, y: int) -> Color:
 	return Color(0.3, 0.3, 0.3)
 
 
+func _draw_atlas_tile(atlas: Vector2i, x: int, y: int) -> void:
+	var src := Rect2(Vector2(atlas * TILE), Vector2(TILE, TILE))
+	draw_texture_rect_region(_tileset, Rect2(x * TILE, y * TILE, TILE, TILE), src)
+
+
+## Tile do atlas para uma célula do chão (fora dos edifícios).
+func _ground_atlas(x: int, y: int) -> Vector2i:
+	var kind := get_tile(x, y)
+	match kind:
+		T.ROAD, T.AVENUE:
+			return AT_OIL if (x * 7 + y * 3) % 23 == 0 else AT_ASPHALT
+		T.ALLEY:
+			return AT_ASPHALT
+		T.SIDEWALK:
+			# Lancil do lado virado para a estrada (só quando há um único lado adjacente).
+			var n := _is_road_kind(get_tile(x, y - 1))
+			var s := _is_road_kind(get_tile(x, y + 1))
+			var w := _is_road_kind(get_tile(x - 1, y))
+			var e := _is_road_kind(get_tile(x + 1, y))
+			var count := int(n) + int(s) + int(w) + int(e)
+			if count == 1:
+				if n:
+					return AT_CURB_N
+				if s:
+					return AT_CURB_S
+				if w:
+					return AT_CURB_W
+				return AT_CURB_E
+			return AT_SIDEWALK
+		T.YARD:
+			return AT_CONCRETE
+		T.PLAZA:
+			return AT_SIDEWALK
+		T.PIER:
+			return AT_PIER
+		T.WATER:
+			return AT_WATER
+	return AT_CONCRETE
+
+
+func _roof_atlas(x: int, y: int) -> Vector2i:
+	var h := absi(x * 31 + y * 17)
+	if h % 9 == 0:
+		return AT_ROOF_AC
+	if h % 3 == 0:
+		return AT_ROOF_METAL
+	return AT_ROOF_CONCRETE
+
+
 func _draw() -> void:
+	if _tileset != null:
+		for y in MAP_H:
+			for x in MAP_W:
+				if get_tile(x, y) == T.BUILDING:
+					_draw_atlas_tile(_roof_atlas(x, y), x, y)
+				else:
+					_draw_atlas_tile(_ground_atlas(x, y), x, y)
+		_draw_markings()
+		_draw_pier_edge()
+		_draw_restricted()
+		_draw_rotunda()
+		_draw_containers_tiled()
+		_draw_building_edges()
+		_draw_cranes()
+		return
 	for y in MAP_H:
 		for x in MAP_W:
 			draw_rect(Rect2(x * TILE, y * TILE, TILE, TILE), _tile_color(get_tile(x, y), x, y))
@@ -372,6 +459,40 @@ func _draw_water_and_pier() -> void:
 		var px := fposmod(i * 197.0, w)
 		var py := water_y + 12.0 + fposmod(i * 53.0, water_h - 24.0)
 		draw_line(Vector2(px, py), Vector2(px + 18.0, py), Color(0.3, 0.5, 0.65, 0.5), 2.0)
+
+
+func _draw_pier_edge() -> void:
+	var w := float(MAP_W * TILE)
+	var water_y := float(WATER_ROW * TILE)
+	draw_rect(Rect2(0, water_y - 6, w, 6), Color(0.9, 0.75, 0.1))
+	for x in range(0, int(w), 24):
+		draw_rect(Rect2(x, water_y - 6, 10, 6), Color(0.1, 0.1, 0.1))
+	for x in range(48, int(w), 128):
+		draw_circle(Vector2(x, water_y - 16), 5.0, Color(0.2, 0.2, 0.22))
+
+
+## Contentores desenhados com os tiles de contentor do atlas (mantêm as mesmas colisões).
+func _draw_containers_tiled() -> void:
+	var idx := 0
+	for c: Rect2 in CONTAINERS:
+		var atlas := AT_CONTAINER_RUST if idx % 2 == 0 else AT_CONTAINER_TEAL
+		idx += 1
+		draw_rect(Rect2(c.position + Vector2(4, 4), c.size), Color(0, 0, 0, 0.3))
+		var src := Rect2(Vector2(atlas * TILE), Vector2(TILE, TILE))
+		var cols := int(c.size.x / TILE)
+		var rows := int(c.size.y / TILE)
+		for j in rows:
+			for i in cols:
+				draw_texture_rect_region(_tileset, Rect2(c.position + Vector2(i * TILE, j * TILE), Vector2(TILE, TILE)), src)
+
+
+## Contorno escuro e sombra a sul dos edifícios, para leitura 2.5D (ART_DIRECTION §1).
+func _draw_building_edges() -> void:
+	for r in _building_rects:
+		var px := _tile_rect_px(r)
+		draw_rect(Rect2(px.position + Vector2(0, px.size.y), Vector2(px.size.x + 5, 5)), Color(0, 0, 0, 0.3))
+		draw_rect(Rect2(px.end, Vector2(5, 5)), Color(0, 0, 0, 0.3))
+		draw_rect(px, Color(0.06, 0.07, 0.09, 0.9), false, 2.0)
 
 
 func _draw_restricted() -> void:

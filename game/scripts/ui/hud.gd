@@ -2,11 +2,14 @@ extends CanvasLayer
 ## HUD: dinheiro, stock, relógio dia/noite, estrelas de procura + Heat, velocímetro e integridade do carro,
 ## prompt de contexto ao centro em baixo, legenda de controlos e notificações (toasts) que desaparecem.
 ## Construído em código para manter o .tscn mínimo.
-## HOOK ARTE: ícones (€, estrela, produto, telemóvel) em res://assets/art/ui/
-## HOOK ÁUDIO: notificação de pedido/venda em res://assets/audio/sfx/ui_*.wav
+## ARTE: ícones de res://assets/art/ui/hud_icons.tres (dinheiro, produto, estrelas); fallback sem ícones.
+## ÁUDIO: sfx_order_notify.tres (bus UI) nas notificações; a venda toca o seu próprio som.
 
 const ProductDB := preload("res://scripts/data/product_db.gd")
 const WantedStars := preload("res://scripts/ui/wanted_stars.gd")
+const SfxLibrary := preload("res://scripts/audio/sfx_library.gd")
+const ArtLibrary := preload("res://scripts/art/art_library.gd")
+const MONEY_MIN_WIDTH := 170.0 # cabe "999 999 WKC" a 28 px sem cortar
 const TOAST_TIME := 3.0
 const MAX_TOASTS := 5
 const KIND_COLORS := {
@@ -102,19 +105,41 @@ func _make_bar(width: float, color: Color, max_value: float) -> ProgressBar:
 	return bar
 
 
+## Linha com ícone do atlas hud_icons (se existir) + conteúdo.
+func _icon_row(icon_index: int, content: Control) -> Control:
+	var icon_tex := ArtLibrary.hud_icon(icon_index)
+	if icon_tex == null:
+		return content
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var icon := TextureRect.new()
+	icon.texture = icon_tex
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(32, 32)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(icon)
+	row.add_child(content)
+	return row
+
+
 func _build_top_left(root: Control) -> void:
 	var panel := _make_panel()
 	panel.position = Vector2(16, 16)
 	root.add_child(panel)
 	var box := VBoxContainer.new()
 	panel.add_child(box)
-	_money_label = _make_label("150 €", 28, Color(0.55, 1, 0.55))
-	box.add_child(_money_label)
+	_money_label = _make_label(GameState.format_money(GameState.money), 28, Color(0.55, 1, 0.55))
+	_money_label.custom_minimum_size = Vector2(MONEY_MIN_WIDTH, 0)
+	_money_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	box.add_child(_icon_row(ArtLibrary.ICON_MONEY, _money_label))
 	_stock_label = _make_label("", 16)
-	box.add_child(_stock_label)
+	_stock_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	box.add_child(_icon_row(ArtLibrary.ICON_PRODUCT, _stock_label))
 	_clock_label = _make_label("", 14, Color(0.85, 0.85, 0.9))
 	box.add_child(_clock_label)
-	_objective_label = _make_label("Objetivo: juntar %d € para pagar ao Tio Brito" % GameState.DEBT_TARGET, 13, Color(1, 0.85, 0.55))
+	_objective_label = _make_label("Objetivo: juntar %s para pagar ao Tio Brito" % GameState.format_money(GameState.DEBT_TARGET), 13, Color(1, 0.85, 0.55))
 	box.add_child(_objective_label)
 
 
@@ -228,7 +253,7 @@ func _process(_delta: float) -> void:
 
 
 func _on_money_changed(amount: int) -> void:
-	_money_label.text = "%d €" % amount
+	_money_label.text = GameState.format_money(amount)
 
 
 func _on_inventory_changed() -> void:
@@ -255,6 +280,8 @@ func _on_vehicle_changed(vehicle: Node2D) -> void:
 
 
 func _on_notification(text: String, kind: String) -> void:
+	if kind != "money": # as vendas (kind "money") já tocam sfx_sale_cash
+		SfxLibrary.play_ui(self, SfxLibrary.ORDER_NOTIFY, -4.0)
 	var panel := _make_panel(Color(0, 0, 0, 0.65))
 	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var color: Color = KIND_COLORS.get(kind, Color.WHITE)

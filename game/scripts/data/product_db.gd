@@ -5,7 +5,7 @@ extends RefCounted
 ## HOOK DADOS: migrar para JSON/.tres em res://data/ quando essa pasta existir (GDD §8).
 ## HOOK ARTE: ícones de produto em res://assets/art/ui/icons/<id>.png
 
-const PACKAGING_UNIT_COST := 3 # mat_saco: pack de 5 por 15 € -> 3 €/un.
+const PACKAGING_UNIT_COST := 3 # mat_saco: pack de 5 por 15 -> 3 por unidade
 
 const MATERIALS: Dictionary = {
 	"mat_folha": {"name": "Sementes / Folha Bruta", "cost": 20, "tier": 1, "source": "Fornecedor do Cais"},

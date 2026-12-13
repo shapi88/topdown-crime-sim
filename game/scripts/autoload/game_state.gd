@@ -18,6 +18,12 @@ signal game_loaded
 const SAVE_PATH := "user://savegame.json"
 const SAVE_VERSION := 1
 const STARTING_MONEY := 150
+# Moeda fictícia (decisão do Produtor). O símbolo "WKC" é provisório até o Game Designer escolher o definitivo;
+# mudar aqui atualiza HUD, prompts, toasts e menus.
+const CURRENCY_NAME := "Woke Coin"
+const CURRENCY_SYMBOL := "WKC"
+const THOUSANDS_SEPARATOR := " " # PT-PT: espaço entre milhares
+const COMPACT_FROM := 1000000
 const DEBT_TARGET := 2500 # dívida ao Tio Brito (GDD §3.4 / §5.3)
 const BASE_CARRY_CAPACITY := 6 # mochila a pé (upg_mochila_1 -> 12)
 const HEAT_MAX := 100.0
@@ -102,6 +108,39 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 # --- Dinheiro -------------------------------------------------------------
+
+func _group_thousands(value: int) -> String:
+	# O separador é aplicado manualmente porque ",".format não agrupa como PT-PT.
+	var negative := value < 0
+	var digits := str(absi(value))
+	var out := ""
+	var count := 0
+	for i in range(digits.length() - 1, -1, -1):
+		out = digits[i] + out
+		count += 1
+		if count % 3 == 0 and i > 0:
+			out = THOUSANDS_SEPARATOR + out
+	return ("-" + out) if negative else out
+
+
+## Forma curta para o HUD: "150 WKC", "12 500 WKC", "1,5 M WKC" (a partir de 1 000 000).
+func format_money(amount: int) -> String:
+	if absi(amount) >= COMPACT_FROM:
+		var millions := float(amount) / float(COMPACT_FROM)
+		var text: String
+		if is_equal_approx(millions, roundf(millions)) or absf(millions) >= 100.0:
+			text = _group_thousands(roundi(millions))
+		else:
+			text = ("%.1f" % millions).replace(".", ",")
+		return "%s M %s" % [text, CURRENCY_SYMBOL]
+	return "%s %s" % [_group_thousands(amount), CURRENCY_SYMBOL]
+
+
+## Forma longa para menus e diálogos: "150 Woke Coin", "12 500 Woke Coin".
+func format_money_long(amount: int) -> String:
+	return "%s %s" % [_group_thousands(amount), CURRENCY_NAME]
+
+
 
 func add_money(amount: int) -> void:
 	money = maxi(money + amount, 0)
