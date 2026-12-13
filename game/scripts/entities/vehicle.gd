@@ -74,13 +74,6 @@ func _ready() -> void:
 	_setup_audio()
 
 
-func _exit_tree() -> void:
-	if _engine != null:
-		_engine.stop()
-	if _collision_sfx != null:
-		_collision_sfx.stop()
-
-
 func set_occupied(value: bool, new_driver: Node2D) -> void:
 	occupied = value
 	driver = new_driver

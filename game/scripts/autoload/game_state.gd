@@ -3,7 +3,8 @@ extends Node
 ## ciclo dia/noite, mapa de controlos e save/load em JSON.
 ## Números alinhados com docs/design/GDD_MVP.md (§2 ciclo dia/noite, §3 economia, §4 procura).
 
-const ProductDB := preload("res://scripts/data/product_db.gd")
+const SfxLibrary := preload("res://scripts/audio/sfx_library.gd") # script utilitário, não é um stream de áudio
+var ProductDB: GDScript = load("res://scripts/data/product_db.gd")
 
 signal money_changed(amount: int)
 signal inventory_changed
@@ -64,7 +65,14 @@ var _was_night: bool = false
 var _prompt_text: String = ""
 
 
+var _quitting: bool = false
+const AUDIO_RELEASE_WAIT_MS := 250 # tempo real para o audio server largar os playbacks parados
+
+
 func _ready() -> void:
+	# Tratamos o fecho da janela nós próprios para parar os sons antes de sair
+	# (evita "resources still in use at exit" com AudioStreamWAV).
+	get_tree().auto_accept_quit = false
 	_register_input_actions()
 	reset_state()
 
@@ -472,3 +480,25 @@ func _add_action(action: String, keys: Array, buttons: Array, axes: Array) -> vo
 		jm.axis = int(axis_def[0]) as JoyAxis
 		jm.axis_value = float(axis_def[1])
 		InputMap.action_add_event(action, jm)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		request_quit()
+
+
+## Único caminho de saída do jogo: para os SFX, espera ~250 ms reais (para o audio server largar os playbacks) e sai.
+func request_quit(exit_code: int = 0) -> void:
+	if _quitting:
+		return
+	_quitting = true
+	var tree := get_tree()
+	tree.paused = false # os awaits têm de correr mesmo com o jogo em pausa
+	SfxLibrary.stop_all(tree)
+	var deadline := Time.get_ticks_msec() + AUDIO_RELEASE_WAIT_MS
+	while Time.get_ticks_msec() < deadline:
+		await tree.process_frame
+	tree.quit(exit_code)
+
+func _exit_tree() -> void:
+	SfxLibrary.stop_all(get_tree())

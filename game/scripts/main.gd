@@ -25,22 +25,6 @@ func _ready() -> void:
 	GameState.push_notification("Bem-vindo às Docas Velhas, Vasco. Produz no Armazém 4B e vende no cais.", "info")
 
 
-func _stop_all_audio(node: Node) -> void:
-	if node is AudioStreamPlayer:
-		(node as AudioStreamPlayer).stop()
-		(node as AudioStreamPlayer).stream = null
-	elif node is AudioStreamPlayer2D:
-		(node as AudioStreamPlayer2D).stop()
-		(node as AudioStreamPlayer2D).stream = null
-	for child in node.get_children():
-		_stop_all_audio(child)
-
-
-func _exit_tree() -> void:
-	# Evita "resources still in use" ao fechar com sons ainda a tocar.
-	_stop_all_audio(self)
-
-
 func _process(delta: float) -> void:
 	day_night.color = DAY_COLOR.lerp(NIGHT_COLOR, GameState.night_factor())
 	_update_siren(delta)

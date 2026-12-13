@@ -101,4 +101,5 @@ func _on_load() -> void:
 
 
 func _on_quit() -> void:
-	get_tree().quit()
+	get_tree().paused = false
+	GameState.request_quit()
