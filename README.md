@@ -1,4 +1,4 @@
-# Top-Down Crime Sim (GTA 2 × Schedule I)
+# Top-Down Crime Sim
 
 **Top-Down Crime Sim** is a 2D top-down crime and management game built in **Godot 4.3**, targeting **Steam** on **Windows** and **macOS**. It mixes the arcade top-down driving, urban chaos, wanted levels and factions of *GTA 2* with the production, packaging, distribution and empire-building loop of *Schedule I*. You start with nothing in a damp warehouse in **Docas Velhas**, the poorest and most chaotic district of the rainy, neon-lit port city of **Porto-Bruma**. From there you produce and package product, race through streets and alleys to make deliveries under police pressure, and grow a small survival operation into a criminal empire paid in the city's fictional currency, the **Woke Coin** (`WKC`). Later districts such as the downtown financial centre (Baixa) are planned for after the MVP.
 
