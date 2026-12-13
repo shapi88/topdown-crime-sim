@@ -1,6 +1,6 @@
 # City Guide — Port Mizzle (the Theme Park of Virtue)
 
-> **Status:** v0.2 draft — pending Homolander review  
+> **Status:** v0.3 draft — pending Homolander review  
 > **Owner:** Narrator (narrative) · **Date:** 2026-12-13  
 > **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md)
 > **Language rule:** English only — all place, faction and character names are English (rename table in [STORY_BIBLE.md](./STORY_BIBLE.md) §12).
@@ -261,9 +261,101 @@ South-west corner of Port Mizzle. Water on the whole south edge (southern edge o
 - Fast travel and phone map are PROPOSALS; not defined in the GDD.
 
 ## 5. Art checklist for Old Docks (priority)
+0b. **New v0.3 MVP-ambient POIs** (§6.10): Fire Hall, clinic, Shop Row, Dock & Go, Party Row, Megaphone Barn, Listening Booths.
 0. **Tone B overlay (STORY_BIBLE §2.6):** Lumi the Lighthouse banner, Officer Wagsworth inflatable, the Smiling Crane, 2 parade floats and about 20 signage decals as an overlay layer above the noir base. Victor remains normal-proportioned.
 1. Tiles listed in the Sprint 1 atlas; add **MOVE teal decals** (banner, seal sticker, phase sign) as an object layer.
 2. Props: suggestion box (Participatory Panel), unfinished bike lane decals, "Reflective Recycling Point" sign, committee mural, HPD banner.
 3. Landmark silhouettes readable at 2× zoom (cranes, tavern sign, HPD station, dry fountain).
 4. Night lighting pass for Tavern, Square and Station Avenue.
 5. Do not use green, amber, red or blue for decoration outside their semantic roles.
+
+---
+
+## 6. Civic and commercial buildings catalogue (v0.3)
+
+> Art/level-design-ready. Positions for Old Docks are **suggested tiles on the 64×48 Sprint 1 map**; positions for other districts are relative blockout sizes (placeholder tiles). MVP = only Old Docks, and only the rows marked **MVP**. Everything else is **post-MVP**. Tone B (absurdist cartoon): each building gets a mascot or signage gag. **Default mascot intensity: medium** (a mascot per institution; Homolander's final choice pending).
+>
+> **Free space in Old Docks used by these POIs** (no overlap with existing POIs): clinic (15–21,12–18), Fire Hall (36–42,12–18), Party Row (15–21,3–10), Shop Row (15–29,20–23), Megaphone Barn (45–53,11–17), Dock & Go (58–63,12–17), gun shop (35–41,28–32), relay mast (58–61,34–36), Headline Hut (30–32,9–10).
+
+### 6.1 Police stations
+| Building | District | Scope | Position / footprint | Landmark look | Mascot / signage gags | Controlled by | Gameplay role |
+| --- | --- | :---: | --- | --- | --- | --- | --- |
+| **HPD Station (Old Docks)** | Old Docks | **MVP** (already in GDD) | East-centre, tiles (44–52, 20–27), ~9×8 | Brutalist concrete block, barriers, cameras, blue roof light, two garage bays | Inflatable **Officer Wagsworth** on the roof; banner "Community Policing: We Listen More, We Arrest Better"; a "Complaints Box" bolted shut | Harbor Police (HPD) | Restricted zone (instant Level 2); respawn point after BUSTED; patrol spawns; Commissioner Percy Pressley's voice on the radio |
+| **Listening Booth** | Old Docks, Downtown | **MVP** (2 booths) | Kerb-side, 2×2 tiles each, on Station Avenue and the Square | Glass phone-booth with a cartoon ear on the roof | Sign "Tell Us Everything. We Will Do Nothing, Respectfully." | HPD | Cosmetic; officers stand here (line-of-sight blockers); RE-07 tip line source |
+| **Community Policing Tower (HPD HQ)** | Downtown | post-MVP | Centre, near City Hall, ~10×10 | Glass-and-concrete tower with a giant ear-shaped balcony | Digital banner: "Crime Index: Excellent (We Stopped Counting)" | HPD / Commissioner Pressley | Tier 1–2 officer contacts; Heat at 3 stars cluster; press conferences |
+
+### 6.2 Fire stations
+| Building | District | Scope | Position / footprint | Landmark look | Mascot / signage gags | Controlled by | Gameplay role |
+| --- | --- | :---: | --- | --- | --- | --- | --- |
+| **Old Docks Fire Hall** | Old Docks | **MVP** (ambient + Captain Chip Burnside's chain) | North-centre-east, tiles (36–42, 12–18), ~7×7 | Red-brick hall with two garage doors and a hose-drying tower; one fire truck outside | The truck has no water pressure and a banner "Fire Safety Certified (Pressure Pending)"; a mascot **Sparky the Safety Salamander** on the door | Municipal Fire Service (Captain Burnside) | Mission giver (CB chain); fire-drill event RE-30; the truck is a moving obstacle; hiding spot in the hall's yard |
+| **Central Fire Station** | Downtown | post-MVP | West of City Hall, ~9×8 | Neo-classical hall with a brass pole and a fireboat on the promenade | Fireboat "Splash" with a banner "Now Accepting Water Applications" | Municipal Fire Service | Ambient; fire events; a rigged equipment contract (Tier 4 flavour) |
+
+### 6.3 Hospitals and clinics
+| Building | District | Scope | Position / footprint | Landmark look | Mascot / signage gags | Controlled by | Gameplay role |
+| --- | --- | :---: | --- | --- | --- | --- | --- |
+| **Harbour Health Centre (clinic)** | Old Docks | **MVP** (ambient + Dr. Penny Plaster's chain) | North-west-centre, tiles (15–21, 12–18), ~7×7 | Low white block with a long queue outside; one open window; a plastic-plant waiting room | Sign "Waiting Time: Ask Again Later"; mascot **Bandy the Band-Aid** | Municipal Health Service | Mission giver (PP chain); shows the **Neighbourhood Condition** consequence (queue length, closed shutters); flavour for drug consequences |
+| **St. Gullible's General Hospital** | Downtown | post-MVP | Centre-east, ~14×12, with an ambulance bay | Tall pale-blue tower with a roof helipad painted as a smile | Banner "We Care (Waiting List: 6 Hours)"; vending machine that dispenses forms | Municipal Health Service / Plural Horizons Foundation (donor wing) | Hospital Waiting List counter (P-20); rigged hospital contract (A4-3); Siren Express (A3-9) |
+
+### 6.4 Shops (several kinds)
+| Building | District | Scope | Position / footprint | Landmark look | Mascot / signage gags | Controlled by | Gameplay role |
+| --- | --- | :---: | --- | --- | --- | --- | --- |
+| **Corner Mart** | Old Docks (Shop Row) | **MVP** | Central Street, tiles (15–18, 20–23), ~4×4 | Narrow shop with a fruit crate outside and a flickering sign | Sign "Open 24 Hours (Subject to Form 3-C)" | Independent (a family-run shop; the owner is not a satire target) | Customer hub; sells snacks and "cover" items (flavour); Sally the Seal sticker in the window |
+| **Pawn & Pals** | Old Docks (Shop Row) | **MVP** | Central Street, tiles (19–22, 20–23), ~4×4 | Dark shop with a caged window of clocks and trumpets | Sign "We Buy Anything Except Your Paperwork" | Independent | Sells stolen-ish gear (flavour); where the player can sell loot (crates) — PROPOSAL; fence for loose crates |
+| **Chandlery & Hardware** | Old Docks (Shop Row) | **MVP** | Central Street, tiles (23–26, 20–23), ~4×4 | Rope, anchors and a giant hammer on the roof | A "Safety Gear Inspected by Clipboard Carl" poster | Dock Syndicate (via Foreman Rudy Rigg) | Raw materials alternative (small); upgrade parts for the Garage (flavour) |
+| **Pill Pavilion (pharmacy)** | Old Docks (Shop Row) | **MVP** | Central Street, tiles (27–29, 20–23), ~3×4 | Green-cross sign (neutral white/teal, not product green), a ramp | Sign "Queue Here to Take a Number to Join the Queue" | Independent / Municipal Health Service | Supplies for the clinic (Dr. Penny Plaster's chain); customer hub |
+| **Headline Hut (newsagent)** | Old Docks (Square edge) | **MVP** | Square, tiles (30–32, 9–10), ~3×2 kiosk | Kiosk with newspapers pinned like laundry | Today's headline in a giant speech bubble | Independent | Shows the daily headline (P-01); place for newspaper-themed events |
+| **Crusty Compliance (bakery)** | Downtown | post-MVP | Side street, ~4×4 | Bakery with a queue that moves backwards | Sign "Bread Safe-Certified (Crust Under Review)" | Independent | Customer hub; front-business candidate |
+| **Second-Hand Virtue (thrift shop)** | Downtown | post-MVP | Side street, ~5×4 | Racks of slogan T-shirts and mascots' heads | Sign "Sustainable, Ethical, and Slightly Damp" | Plural Horizons Foundation franchise | Customer hub; donations for Exposure (existing donation rule) |
+| **Gadget Gazebo (electronics)** | Downtown | post-MVP | Arcade, ~5×4 | Glass shop with a wall of screens | Sign "All Devices Come With a Privacy Policy Longer Than the Manual" | Independent | Phone/app upgrades (flavour); front-business candidate |
+| **Stamp & Staple (stationery)** | Downtown (also a small branch in Old Docks post-MVP) | post-MVP | Next to the Neighbourhood Service Counter, ~4×4 | Window of rubber stamps and ink pads | Sign "Official Stamps Sold Here, Unofficially" | Independent | Paperwork vs Fraud hub (P-17): buys forms/stamps; sells blank forms |
+
+### 6.5 Gas stations
+| Building | District | Scope | Position / footprint | Landmark look | Mascot / signage gags | Controlled by | Gameplay role |
+| --- | --- | :---: | --- | --- | --- | --- | --- |
+| **Dock & Go** | Old Docks | **MVP** (ambient; refuel is a PROPOSAL) | East edge by Station Avenue, tiles (58–63, 12–17), ~6×6 | Low canopy, four pumps, a shop window and a stack of oil drums | Price sign "Fuel: 2 WKC per Litre (Plus 1 WKC Inclusion Levy)"; mascot **Penny the Pump** | Independent (owner: Pete Pumper) | Patrol officers buy coffee here (patrol info); customer hub; PROPOSAL: fuel for vehicles |
+| **Eco-Fuel Plus** | Downtown | post-MVP | North-west, ~7×7 | Hexagonal canopy with fake solar panels | Sign "Carbon Offset Included, Carbon Not Included" | Plural Horizons Foundation (partner) | Front-business candidate; high-margin customers |
+| **Rust & Refuel** | The Cinders | post-MVP | Along the industrial road, ~6×6 | Rusty canopy with a faded sign, 24h | Sign "We Fill You Up (Don't Ask What)" | Independent | Night hub (not a sales hotspot for The Chains' areas); fuel stop |
+
+### 6.6 Gun shop (grounded licensing satire)
+| Building | District | Scope | Position / footprint | Landmark look | Mascot / signage gags | Controlled by | Gameplay role |
+| --- | --- | :---: | --- | --- | --- | --- | --- |
+| **Lawful Arms & Paperwork Ltd. (licensed gun shop)** | Old Docks (post-MVP expansion); a second branch in Downtown | post-MVP (GDD: firearms are post-MVP) | South of the Roundabout, tiles (35–41, 28–32), ~7×5 | Plain grey shop with barred windows, a wall of forms behind the counter, a registered safe | Banner "Safety First: 14-Day Cooling-Off Period (Pending Form 12-G)"; mascot **Safety Sam the Sensible Owl** teaching the mandatory briefing | Independent, licensed by the Anti-Corruption Unit's Licensing Desk | A grounded bureaucracy satire: licence, background check, waiting period, briefing, inspections. Gives firearms access only through the paperwork chain (GG chain in QUESTS). No glorification beyond GTA norms; no graphic content |
+
+**Guardrails:** the shop is a *paperwork* joke (licence, waiting period, mandatory briefing, inspections). Tone stays grounded: no glamorised violence beyond GTA norms, no jokes about victims, no mascot celebrating violence (Safety Sam only teaches safe handling). GDD §7 says firearms are post-MVP, so the shop is **not** in the MVP build.
+
+### 6.7 Party headquarters (one per party; see STORY_BIBLE §6.6)
+| Building | District | Scope | Position / footprint | Landmark look | Mascot / signage gags | Controlled by | Gameplay role |
+| --- | --- | :---: | --- | --- | --- | --- | --- |
+| **Party Row (five party offices)** | Old Docks | **MVP** (ambient posters only) | Between the Workers' Quarter and the Square, tiles (15–21, 3–10) | Five small storefronts, doors half closed, window posters | Each office has its party mascot sticker and slogan; one is always "Closed for Consultation" | All five parties (shared) | Ambient; election posters swap by cycle; canvassers (RE-32) |
+| **Megaphone Barn (People First Front HQ)** | Old Docks | **MVP** (ambient; party story post-MVP) | North-east, tiles (45–53, 11–17), ~9×7, a disused cannery | Rusty cannery with a huge speaker array on the roof | Slogan "They Lied To You. We Will Lie Better."; mascot **Megaphone Mike** | People First Front | HQ of the populist party in the poorest district (ironic); rally events in the Square |
+| **Hope Tower (Fair Future Movement HQ)** | Downtown | post-MVP | Next to MOVE Tower, ~8×8 | Glass tower with a sunrise decal on the roof | Slogan "Everybody In, Terms and Conditions Apply"; mascot **Hopey the Sunrise** | Fair Future Movement | Sells Impact Grants, quota exemptions, Virtue Seals; party-flip hub |
+| **Freedom Mall (Market Freedom League HQ)** | Downtown | post-MVP | Financial Center edge, ~12×8 | Glass shopping arcade where the party shop sells memberships | Slogan "Less Rules, More Fees"; mascot **The Invisible Hand** (a giant white glove) | Market Freedom League | Sells front licences and tax breaks; party-flip hub |
+| **Heritage House (Heritage & Harbour Union HQ)** | Assembly Hill (foot) | post-MVP | Beside the Assembly Palace, ~8×8 | Old-stone mansion with a ship's wheel on the door | Slogan "Like It Used To Be (Terms Unspecified)"; mascot **Old Salty the Sea Parrot** | Heritage & Harbour Union | Sells police budget and harbour concessions; party-flip hub |
+| **Data Pavilion (Efficient Solutions Party HQ)** | Assembly Hill | post-MVP | Across the Concord Plaza, ~8×8 | Glass dome full of dashboards and charts | Slogan "Data-Driven. Results Pending."; mascot **Dashboard Dave** (a smiling bar chart) | Efficient Solutions Party | Sells contract tenders and pilot programmes; party-flip hub |
+
+### 6.8 TV stations
+| Building | District | Scope | Position / footprint | Landmark look | Mascot / signage gags | Controlled by | Gameplay role |
+| --- | --- | :---: | --- | --- | --- | --- | --- |
+| **MizzleTV Studios** | Beacon Heights | post-MVP | Beacon Heights centre, ~12×10 | Studio block under a beacon-shaped antenna, a red-carpet courtyard | Giant inflatable microphone; "ON AIR" sign that is always on; mascot **Marty Microphone** | Beacon Group (Lionel Beaconsfield) | Mainstream channel (SYSTEM_INFLUENCE M4 "MizzleTV"); buyable; sets primetime narrative |
+| **AlarmNews 24 ("The Glass Box")** | Downtown | post-MVP | Financial Center edge, ~9×8 | A glass studio on a street corner so passers-by see the anchors | Ticker: "BREAKING: Something Is Happening, Probably Terrible"; mascot **Siren Sally the Alarm Bell** | Clickbait Media (owner group tied to Dudley Clickbait's backers) | 24-hour outrage channel; its coverage raises polling volatility; buyable (PROPOSAL: alternative M4 target) |
+| **Public Channel One (PC1)** | Assembly Hill | post-MVP | Beside the Ministry, ~10×8 | Neo-classical studio with a copper dome and a small audience seating | Banner "Your Money, Your Channel, Our Programme"; mascot **Penny Publicus the Coin** | The Government (Ministry of Cohesion, Equity and Narrative) | State broadcaster; cannot be bought — only influenced via the minister (Tier 4) or budget laws (PROPOSAL) |
+| **Relay Mast and OB vans** | Old Docks | **MVP** (decor) | On the quay roof, tiles (58–61, 34–36), plus vans around events | Antenna mast with three station banners; outside-broadcast vans at ribbon-cuttings | Banner "Your Channel Is Our Channel Is Their Channel" | Public | Ambient; vans appear in RE-04 and RE-29; foreshadows the TV stations |
+
+### 6.9 Parliament
+| Building | District | Scope | Position / footprint | Landmark look | Mascot / signage gags | Controlled by | Gameplay role |
+| --- | --- | :---: | --- | --- | --- | --- | --- |
+| **Assembly Palace (Parliament)** | Assembly Hill | post-MVP | Top of Assembly Hill, ~20×16, behind Concord Plaza | Copper dome, a columned entrance, a long staircase and a lobby corridor; inside a **hemicycle** with 100 seats (placeholder) | Mascot **Quorum Quail** (a quail present only when a quorum is needed); a **Voting Board** with five huge colour buttons that never agree; the "Corridor of Handshakes" and **Coalition Café** where deals are struck; banner "Order Paper: 80 Pages, 3 Items" | Parliament (the Assembly): FFM, HHU, MFL, PFF and ESP; Speaker **Madam Speaker Hortense Gavel** (satirical, not an identity) | Tier 3–4: law votes, elections, committees, lobbying; see DEMOCRACY_NARRATIVE.md. Not a sales hotspot; all dealing by phone, meetings and events |
+
+### 6.10 New MVP POIs summary (Old Docks, ambient unless stated)
+| POI | Role in the MVP |
+| --- | --- |
+| Old Docks Fire Hall | Mission giver (Captain Chip Burnside), RE-30, moving obstacle (fire truck) |
+| Harbour Health Centre | Mission giver (Dr. Penny Plaster); shows drug consequences |
+| Shop Row (4 shops) + Headline Hut | Customer hubs, flavour, daily headline |
+| Dock & Go gas station | Mission giver (Pete Pumper); patrol coffee run; fuel is a PROPOSAL |
+| Party Row + Megaphone Barn | Ambient election posters; rally events (RE-32) |
+| Relay mast and OB vans | Decor; event vans |
+| Listening Booths | HPD line-of-sight cosmetics; tip-line source |
+
+*MVP effort estimate (Art):* about 8 new buildings/props (Fire Hall, clinic, 4 shops, Headline Hut, Dock & Go, Party Row, Megaphone Barn). Everything else is post-MVP.
+

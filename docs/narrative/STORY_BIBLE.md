@@ -1,6 +1,6 @@
 # Story Bible — Port Mizzle
 
-> **Status:** v0.2 draft — pending Homolander review  
+> **Status:** v0.3 draft — pending Homolander review  
 > **Owner:** Narrator (narrative) · **Date:** 2026-12-13  
 > **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md)  
 > **Language rule (Homolander, 13 Dec 2026):** everything in docs/narrative/ is in English, including names of places, factions, characters and in-world terms. Old names appear only in the rename table (STORY_BIBLE §12). The currency stays **Woke Coin (WKC)**.  
@@ -14,6 +14,9 @@
 - **Post-MVP** content follows the Phase 4 plan in SYSTEM_INFLUENCE (Street, City Hall, Parliament, Government, Media Control).
 - **PROPOSAL — needs Game Designer approval** marks anything that adds a mechanic or changes a number. Nothing marked that way is canon until the Game Designer accepts it.
 - Companion files: [CITY.md](./CITY.md) (districts for Art and level design), [QUESTS.md](./QUESTS.md) (missions and side quests), [RANDOM_EVENTS.md](./RANDOM_EVENTS.md) (events), [CHANGELOG.md](./CHANGELOG.md).
+
+### Pending Homolander choices (v0.3 defaults)
+Mascot intensity (**default: medium** — a mascot per institution), Paperwork vs Fraud scope, Bertie betrayal tone and Premium Pink are **not decided**; v0.3 does not decide them.
 
 ### Decisions by Homolander (13 Dec 2026) now applied in v0.2
 1. **Tone B — absurdist cartoon.** The city is a theme park of virtue. Victor is the only normal one.
@@ -87,7 +90,8 @@ The current ART_DIRECTION.md is "clean pixel art, industrial harbour noir". Tone
 4. **Exaggerated politicians and officials.** Bobblehead proportions for the Virtue Industry cast (big heads, big smiles, big badges); **Victor stays at normal proportions and slightly desaturated** — the only "normal" thing on screen.
 5. **Colour.** The current colour rule (green = economy, amber = heat, red = danger, blue = police) stays. A new **"virtue pastel" family** (candy teal, bubblegum pink, lemon yellow) is proposed **only** for Virtue Industry props and mascots, so players can read "this is institutional nonsense" at a glance. Needs Art approval.
 6. **UI.** Cartoon speech bubbles for institution announcements; the Mizzle Courier headline screen as a bright tabloid front page.
-7. **Scope for MVP:** minimum set = Lumi, Officer Wagsworth, 2 floats and about 20 signage decals; everything else is post-MVP.
+7. **Intensity default (v0.3): medium** — a mascot per institution (city, seals, police, fire service, clinic, parties, TV stations, parliament). Homolander's final choice is pending; light/full are scaled from this.
+8. **Scope for MVP:** minimum set = Lumi, Officer Wagsworth, 2 floats and about 20 signage decals; everything else is post-MVP.
 
 ---
 
@@ -225,6 +229,23 @@ Tier 4: minister, immunity, rigged public contracts, operations against rivals, 
 | **MizzleTV** (M4) | **Mandy Teleprompt**, anchor of "The Night Bulletin" | Faces the camera and reads whatever is on the prompter. |
 | **Beacon Group** (M5) | **Lionel Beaconsfield** | Owns all of the above; the end-game purchase. |
 
+### 5.7 Story mission givers (v0.3) — chains in QUESTS.md §3b
+
+| Giver | Location | Scope | Personality hook | Wants | First chain (3 missions) |
+| --- | --- | :---: | --- | --- | --- |
+| **Uncle Bertie Bonds** | The Crooked Anchor, Old Docks | MVP | Deadpan lender who keeps the pen | To be paid; to keep Victor busy (hidden: reports to MOVE) | **Bertie's Books:** BB-1 Collection Day → BB-2 Frame It → BB-3 A Quiet Word at the Station |
+| **Foreman Rudy Rigg** | South Quay / Cranes, Old Docks | MVP | Cheerful foreman who answers with certificates | A working crane and a stamp | **Crane Credentials:** RR-1 The Stamp → RR-2 Container 4417 → RR-3 The Safety Inspector's Lunch |
+| **Mrs. Ida Ladle** | Square Soup Kitchen, Old Docks | MVP | Warm, tireless, unimpressed by mascots (sincere) | A licence for her cart | **The Soup Licence:** IL-1 Mrs. Ladle's Kitchen → IL-2 Twelve Forms in Triplicate → IL-3 Opening Day |
+| **Ratchet** | Workers' Quarter, Old Docks | MVP | Loud youngster with a laminated card and a "cultural collective" | A cut of every corner; his grant renewed | **Corner Tax:** RC-1 Corner Tax → RC-2 Mural Dispute → RC-3 Receipts, Please |
+| **Captain Chip Burnside** *(new)* | Old Docks Fire Hall | MVP | Booming optimist; trophy for fire safety, no water pressure | A working pump and a certificate for the certificate | **Pressure Pending:** CB-1 Pump Parts → CB-2 Fire Drill Day → CB-3 The Certificate for the Certificate |
+| **Dr. Penny Plaster** *(new)* | Harbour Health Centre, Old Docks | MVP | Exhausted doctor; prescribes on the back of forms | Supplies and one afternoon without a form | **The Waiting Room:** PP-1 Supplies Run → PP-2 Missing Regulars → PP-3 Funding Gala |
+| **Dr. Mathilda Grantham** | MOVE Tower foyer, Downtown | post-MVP | Cheerful ex-MOVE analyst; "pilot of a pilot" | To burn MOVE from inside | **Grant Gardening:** MG-1 Boats That Do Not Float → MG-2 Pilot of a Pilot → MG-3 Dashboard Day |
+| **Iris Steadfast** | The Mizzle Courier newsroom, Downtown | post-MVP | Dry, relentless, unbuyable | A story that sticks | **Off the Record:** IS-1 Source Protection → IS-2 The Oracle Copies the Courier → IS-3 Right of Reply |
+| **Pamela Pollster** *(new)* | Pretty Accurate Polls Ltd., Downtown | post-MVP | Friendly pollster; "within the margin of error" | Contracts | **Margin of Error:** PO-1 Question Wording → PO-2 The Swing Quarter → PO-3 Exit Poll Exit |
+| **Gwen Gunnerson** *(new)* | Lawful Arms & Paperwork Ltd., Old Docks/Downtown | post-MVP | Calm, meticulous licensed dealer; grounded | A perfect paper trail | **Form 12-G:** GG-1 Form 12-G → GG-2 Safety Briefing → GG-3 The Inspector's Visit |
+
+*Minor local figure:* **Pete Pumper**, owner of the Dock & Go gas station (MVP ambient), sells patrol-route gossip for coffee.
+
 ---
 
 ## 6. Factions
@@ -238,6 +259,7 @@ Tier 4: minister, immunity, rigged public contracts, operations against rivals, 
 | **MOVE** | post-MVP (name in MVP posters) | Downtown | Virtue, Equity and Metrics; mascot Lumi the Lighthouse | Seals, grants, quotas; the real engine of the Virtue Industry | Antagonist institution |
 | **Beacon Group** | post-MVP | Beacon Heights | News and "Green Beacon" endorsements | Narrative market | Final media prize (M5) |
 | **Anti-Corruption Unit (ACU)** | post-MVP | Assembly Hill | Press conferences | Investigates Exposure | Neutral until Exposure ≥ 40 |
+| **Political parties** (FFM, HHU, MFL, PFF, ESP) | MVP posters / post-MVP | Offices in Old Docks (Party Row); HQs in Downtown, Assembly Hill and Old Docks | Slogans and mascots | Selling policy to donors (see §6.6) | Neutral; buyable |
 | **The Chains** | post-MVP (District 3: The Cinders) | Warehouses and offices in The Cinders | "Chain Link Talent & Logistics Ltd." | **Human trafficking — text only, always off-screen (§6.5)** | Hostile; may be dismantled, reported or ignored |
 
 ### 6.5 The Chains — content rules (non-negotiable; see SYSTEM_INFLUENCE §6)
@@ -248,6 +270,45 @@ Tier 4: minister, immunity, rigged public contracts, operations against rivals, 
 5. **No jokes about it, and no Tone B on it.** No mascots, no parade floats, no slapstick. It is the only faction in the game with a fully serious voice.
 6. **Satire boundary:** the *certifier* who stamps a Virtue Seal on The Chains' front is the institutional joke (a seal issued for a fee without checking). The crime itself is not.
 7. **Territory taken from The Chains never becomes a sales hotspot or income source** for the player (no profit from that faction's operations).
+
+### 6.6 Political parties (satire across the whole spectrum, evenly)
+
+> Five fictional parties. Each stands for a *style of opportunism*, not for a real party or an identity group. The joke is always **stated agenda vs real agenda**. Seats are placeholders (100-seat Assembly; majority = 51). No party mocks or speaks for a race, religion, orientation, gender identity, disability or origin; voters are generic "citizens". All five sell something to the player, and all five can be bought or flipped.
+
+| Party | Leader | Mascot | Slogan | Stated agenda | Real agenda | Sells to the player | How the player buys/flips it | HQ | Seats |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | :-: |
+| **Fair Future Movement (FFM)** | **Hazel Sunbeam** | **Hopey the Sunrise** | "Everybody In, Terms and Conditions Apply" | Inclusion, equity, social justice | Runs the Virtue Industry pipeline: grants, seals, quota exemptions for donors | Impact Grants, Virtue Seals, quota exemptions, MOVE appointments | Donate through the Plural Horizons Foundation (existing donation rule), fund the gala, promise MOVE posts | Hope Tower, Downtown | 27 |
+| **Heritage & Harbour Union (HHU)** | **Reginald Hallmark** | **Old Salty the Sea Parrot** | "Like It Used To Be (Terms Unspecified)" | Tradition, order, local pride | Sells heritage to developers and port concessions to donors; nostalgia is the merchandise | Police budget, harbour concessions, heritage listings | Name a plaque or statue, give harbour contracts to donors, fund the Union's annual regatta | Heritage House, Assembly Hill | 25 |
+| **Market Freedom League (MFL)** | **Milton Markup** | **The Invisible Hand** (a giant white glove) | "Less Rules, More Fees" | Deregulation, low taxes, free competition | Writes regulation that protects incumbents; invents 14 new "light-touch" licences | Front licences, tax breaks, monopoly permits | Cash "membership" donations, consulting contracts, protect their licence racket | Freedom Mall, Downtown | 17 |
+| **People First Front (PFF)** | **Rocky Bullhorn** | **Megaphone Mike** | "They Lied To You. We Will Lie Better." | Against "the elites"; a voice for ordinary people | Bankrolled by the same donors; the outrage is the product | Rallies, rigged referenda, outrage cycles, favourable airtime | TV airtime (AlarmNews 24), rally funding, a scandal leak against their rivals | Megaphone Barn, Old Docks | 21 |
+| **Efficient Solutions Party (ESP)** | **Dr. Dana Metrics** | **Dashboard Dave** (a smiling bar chart) | "Data-Driven. Results Pending." | Evidence, efficiency, modern government | Dashboards that measure activity, never results; outsourcing to friends | Contract tenders, "pilot" programmes, impact dashboards | Consultancy contracts, pilot programmes, publish a flattering report | Data Pavilion, Assembly Hill | 10 |
+
+**Why five?** There is no majority: coalitions are always needed. That makes every vote a negotiation for the player to influence, which is the Influence Network's job (DEMOCRACY_NARRATIVE.md).
+
+**Satire pairing (so it stays even):** FFM is the "virtue" brand, HHU the "tradition" brand, MFL the "market" brand, PFF the "outrage" brand and ESP the "technocracy" brand. Each is mocked for the same sin: **selling its stated principle to the highest bidder**.
+
+### 6.7 TV stations (three)
+
+| Station | Owner | Mascot | Slogan | Stated mission | Real function | Host / face | What it sells | How to buy/flip |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **MizzleTV** | Beacon Group (Lionel Beaconsfield) | **Marty Microphone** | "News With a Concerned Smile" | Balanced, family-friendly news | Sells the narrative to sponsors; soft focus on whoever pays | Mandy Teleprompt, *The Night Bulletin* | Primetime narrative, "Green Beacon" endorsements | M4 purchase (SYSTEM_INFLUENCE §8.3); cheaper "sponsorship" route |
+| **AlarmNews 24** | Clickbait Media | **Siren Sally the Alarm Bell** | "Something Is Happening, Probably Terrible" | 24-hour breaking news | A permanent state of alarm that boosts ratings and polling volatility | Anchors "Panic & Co." | Scandal amplification, outrage cycles | **PROPOSAL:** M4 variant (cheaper, riskier; raises Exposure from scandals) |
+| **Public Channel One (PC1)** | The Government | **Penny Publicus the Coin** | "Your Money, Your Channel, Our Programme" | Public-service broadcasting | Huge budget, tiny audience; programmes like *Citizens Talk to Citizens About Citizens* | Host Humphrey Hush | Neutral-sounding legitimacy; budget favours | **Cannot be bought:** influenced through the minister (Tier 4) or budget laws (PROPOSAL) |
+
+**Satire boundary:** the target is the *format* (alarm, spin, subsidised blandness), never a group of viewers.
+
+### 6.8 The Assembly (Parliament)
+
+- **Name:** the Assembly, sitting in the **Assembly Palace** on Assembly Hill (see CITY §6.9).
+- **Mascot:** **Quorum Quail** — a quail that is present only when a quorum is needed.
+- **Slogan:** "Every Voice, Eventually."
+- **Stated purpose:** represent the citizens and make good laws.
+- **Real function:** the real votes are cut in the **Coalition Café** and the **Corridor of Handshakes**; the chamber is where results are announced.
+- **Procedures (satire):** the **Order Paper** (80 pages, 3 items), **Question Time** (answers not required), the **Committee of Committees**, and the **Filibuster Hour** (a 14-hour speech about the length of speeches).
+- **Speaker:** **Madam Speaker Hortense Gavel** — "Order! Order! (Optional)".
+- **Seats:** 100 (placeholder); five parties; majority 51.
+- **What it sells to the player:** votes, committee seats, amendments ("riders"), repeal, and post-election cabinet slots.
+- **How the player buys/flips it:** per MP, per bloc or per party (see DEMOCRACY_NARRATIVE.md §5). The player never "owns" the Assembly: they rent it.
 
 ---
 
@@ -473,5 +534,6 @@ The table above covers every Portuguese name found in the GDD, README and SYSTEM
 ---
 
 ## 14. Change log
+- **v0.3 (2026-12-13):** added civic/commercial building catalogue (CITY §6), five satirical parties, three TV stations and the Assembly (§6.6–6.8), ten mission givers with chains (§5.7, QUESTS §3b) and the democracy narrative (DEMOCRACY_NARRATIVE.md).
 - **v0 (2026-12-13):** first draft.
 - **v0.2 (2026-12-13):** Tone B applied; Haloway's fate is a choice at the Public Hearing; the word "woke" only in Woke Coin; Bertie betrayal and foreshadowing; everything renamed to English with a rename table; trends integrated (§11).

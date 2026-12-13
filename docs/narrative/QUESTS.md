@@ -1,6 +1,6 @@
 # Quests — Main Missions and Side Quests
 
-> **Status:** v0.2 draft — pending Homolander review  
+> **Status:** v0.3 draft — pending Homolander review  
 > **Owner:** Narrator (narrative) · **Date:** 2026-12-13  
 > **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md)  
 > **Language rule (Homolander, 13 Dec 2026):** everything in docs/narrative/ is in English, including names of places, factions, characters and in-world terms. Old names appear only in the rename table (STORY_BIBLE §12). The currency stays **Woke Coin (WKC)**.  
@@ -136,6 +136,290 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 - **Reward / effect (WKC, Heat, Exposure):** Participation stipend (placeholder 40 WKC) and a "clearance sticker" flavour item. Heat +0; Exposure 0.
 - **Story beat / consequence:** Everybody agrees; the bench will be teal. Results in 2031. Sally the Seal gives a thumbs-up.
 - **PROPOSAL — needs Game Designer approval:** Dialogue minigame, small WKC income source, sticker item.
+
+## 3b. Story mission givers and their first chains (v0.3)
+
+> Ten givers, three missions each. Six are **MVP (Old Docks)**; four are **post-MVP**. Missions reuse existing mechanics; anything new is flagged. Tone B (cartoon): mascots and slogans decorate the chains; the sincere characters (Mrs. Ladle, Dr. Plaster, Iris) are never the joke. All numbers are placeholders.
+
+| Giver | Chain | Location | Scope | Missions |
+| --- | --- | --- | :---: | --- |
+| **Uncle Bertie Bonds** | Bertie's Books | The Crooked Anchor, Old Docks (north-east) | MVP | BB-1 Collection Day → BB-2 Frame It → BB-3 A Quiet Word at the Station |
+| **Foreman Rudy Rigg** | Crane Credentials | South Quay / Cranes, Old Docks | MVP | RR-1 The Stamp (8 months, or 8 minutes with a coffee) → RR-2 Container 4417 → RR-3 The Safety Inspector's Lunch |
+| **Mrs. Ida Ladle** | The Soup Licence | Square Soup Kitchen, Old Docks Square | MVP | IL-1 Mrs. Ladle's Kitchen → IL-2 Twelve Forms in Triplicate → IL-3 Opening Day |
+| **Ratchet** | Corner Tax | Workers' Quarter / Megaphone Barn edge, Old Docks (north) | MVP | RC-1 Corner Tax → RC-2 Mural Dispute → RC-3 Receipts, Please |
+| **Captain Chip Burnside** | Pressure Pending | Old Docks Fire Hall, Old Docks (north-centre-east) | MVP | CB-1 Pump Parts → CB-2 Fire Drill Day → CB-3 The Certificate for the Certificate |
+| **Dr. Penny Plaster** | The Waiting Room | Harbour Health Centre, Old Docks (north-west-centre) | MVP | PP-1 Supplies Run → PP-2 Missing Regulars → PP-3 Funding Gala |
+| **Dr. Mathilda Grantham** | Grant Gardening | MOVE Tower foyer / a café in Downtown | post-MVP | MG-1 Boats That Do Not Float → MG-2 Pilot of a Pilot → MG-3 Dashboard Day |
+| **Iris Steadfast** | Off the Record | The Mizzle Courier newsroom, Downtown | post-MVP | IS-1 Source Protection → IS-2 The Oracle Copies the Courier → IS-3 Right of Reply |
+| **Pamela Pollster** | Margin of Error | Pretty Accurate Polls Ltd., Downtown (financial-centre edge) | post-MVP | PO-1 Question Wording → PO-2 The Swing Quarter → PO-3 Exit Poll Exit |
+| **Gwen Gunnerson** | Form 12-G | Lawful Arms & Paperwork Ltd., Old Docks (post-MVP) / Downtown | post-MVP | GG-1 Form 12-G → GG-2 Safety Briefing → GG-3 The Inspector's Visit |
+
+#### Chain BB: Bertie's Books — Uncle Bertie Bonds
+- **Where:** The Crooked Anchor, Old Docks (north-east)
+- **Personality hook:** Deadpan lender who tears up paper and keeps the pen; says the plain thing in the middle of the circus.
+- **Wants:** To be paid, and to keep Victor busy and useful (hidden: he reports to MOVE).
+
+##### BB-1 — Collection Day
+- **Scope:** MVP (Old Docks) · **Location:** Workers' Quarter and Square
+- **Objective:** Collect three small overdue debts from customers while delivering their orders. For each, take the payment or forgive it.
+- **Mechanics used:** Orders, customer loyalty, time limit.
+- **Reward / effect (WKC, Heat, Exposure):** Keep 20% of what you collect (placeholder ≈ 36 WKC total). Forgiving a debt: loyalty up, −WKC. Heat +35 if a sale is seen by a patrol.
+- **Story beat / consequence:** One customer's rent note shows what the product costs people (consequence of drugs). Bertie: "Debts are sacred. Interest is merely enthusiastic."
+
+##### BB-2 — Frame It
+- **Scope:** MVP (Old Docks) · **Location:** Garage → The Crooked Anchor
+- **Objective:** Bertie wants his old photo re-framed. Carry it to the Garage, wait for the frame, and bring it back.
+- **Mechanics used:** Timed delivery; non-product cargo (P-02).
+- **Reward / effect (WKC, Heat, Exposure):** 60 WKC (placeholder). Heat 0.
+- **Story beat / consequence:** The framer notes: "Funny, someone has been cropped out of this handshake." **Seed B1.**
+- **PROPOSAL — needs Game Designer approval:** Non-product cargo (P-02).
+
+##### BB-3 — A Quiet Word at the Station
+- **Scope:** MVP (Old Docks) · **Location:** HPD Station (restricted zone) → Station Avenue
+- **Objective:** Bertie asks you to hand a sealed envelope to the desk sergeant at the HPD Station and leave unseen.
+- **Mechanics used:** Restricted zone (instant Level 2 if caught inside); stealth by timing patrols.
+- **Reward / effect (WKC, Heat, Exposure):** +200 WKC (placeholder). Success: HPD ignores The Crooked Anchor for 1 in-game day. Fail: Level 2 and BUSTED penalty (GDD §4.3).
+- **Story beat / consequence:** The envelope contains a MOVE form. **Seeds B3/B4.** Commissioner Pressley: "Ah, the community liaison."
+
+#### Chain RR: Crane Credentials — Foreman Rudy Rigg
+- **Where:** South Quay / Cranes, Old Docks
+- **Personality hook:** Cheerful crane foreman who answers every question with a certificate.
+- **Wants:** A working crane and a stamped form; he sells materials to whoever pays on time.
+
+##### RR-1 — The Stamp (8 months, or 8 minutes with a coffee)
+- **Scope:** MVP (Old Docks) · **Location:** South Quay → Neighbourhood Service Counter (Square)
+- **Objective:** Same quest as SQ-M3: get Ethel Stampwell's stamp for the crane.
+- **Mechanics used:** See SQ-M3.
+- **Reward / effect (WKC, Heat, Exposure):** See SQ-M3 (+5/+8 Syndicate reputation, 150 WKC).
+- **Story beat / consequence:** First link of the chain. The queue was built to make the coffee profitable.
+
+##### RR-2 — Container 4417
+- **Scope:** MVP (Old Docks) · **Location:** Containers → Dock Supplier
+- **Objective:** Move five crates of raw materials from the Containers maze to the Dock Supplier before a customs reclassification inspector arrives.
+- **Mechanics used:** Timed delivery; patrols near the quay; carrying capacity (6 slots on foot).
+- **Reward / effect (WKC, Heat, Exposure):** +150 WKC and +5 Syndicate reputation (placeholders). Heat +12 if seen by an HPD patrol with stock.
+- **Story beat / consequence:** The container is labelled "organic vinegar". Rudy: "Everything is organic if you reclassify hard enough."
+
+##### RR-3 — The Safety Inspector's Lunch
+- **Scope:** MVP (Old Docks) · **Location:** Corner Mart → South Quay
+- **Objective:** Buy a lunch from Corner Mart and deliver it to the safety inspector at the cranes in 3 minutes (before the "inspection" starts).
+- **Mechanics used:** Timed delivery; small WKC cost.
+- **Reward / effect (WKC, Heat, Exposure):** −40 WKC; +8 Syndicate reputation (placeholder). The crane stays up until the Harbor Tax Break is passed (post-MVP consequence).
+- **Story beat / consequence:** The inspector inspects the lunch. The crane passes.
+
+#### Chain IL: The Soup Licence — Mrs. Ida Ladle
+- **Where:** Square Soup Kitchen, Old Docks Square
+- **Personality hook:** Warm, tireless and unimpressed by mascots. The only sincere voice in the plot.
+- **Wants:** A licence for her cart; supplies; nobody to take credit for her work.
+
+##### IL-1 — Mrs. Ladle's Kitchen
+- **Scope:** MVP (Old Docks) · **Location:** Dock Supplier → Square
+- **Objective:** Same quest as SQ-M2: carry rice and a gas bottle to the kitchen.
+- **Mechanics used:** See SQ-M2.
+- **Reward / effect (WKC, Heat, Exposure):** See SQ-M2 (loyalty up; Mrs. Ladle's tip is a proposal).
+- **Story beat / consequence:** The kitchen's licence has been "under review" for 14 months.
+
+##### IL-2 — Twelve Forms in Triplicate
+- **Scope:** MVP (Old Docks) · **Location:** Neighbourhood Service Counter, Harbour Health Centre, Old Docks Fire Hall
+- **Objective:** Collect three stamps (counter, clinic hygiene check, fire certificate) before the offices close at dusk.
+- **Mechanics used:** Day/night cycle; route planning; quest items (P-03).
+- **Reward / effect (WKC, Heat, Exposure):** 0 WKC. Customer loyalty up in the Square; unlocks IL-3.
+- **Story beat / consequence:** Each office demands the other's stamp first. A circular dependency, drawn on a wall chart.
+- **PROPOSAL — needs Game Designer approval:** Quest items (P-03).
+
+##### IL-3 — Opening Day
+- **Scope:** MVP (Old Docks) · **Location:** Square
+- **Objective:** The Mayor arrives to cut the kitchen's ribbon and take credit. Deliver 40 meals to the Square before his speech ends while The Rust Crew bikes try to snatch them.
+- **Mechanics used:** Timed delivery; The Rust Crew interference; crowd witnesses (RE-06).
+- **Reward / effect (WKC, Heat, Exposure):** +loyalty; "Mrs. Ladle's tip" perk (PROPOSAL P-09); Heat +10 per sale made in the crowd.
+- **Story beat / consequence:** Mayor Hector Ribbonsnip: "I am delighted to inaugurate what is already here." Mrs. Ladle: "The soup is for hungry people, Mayor."
+
+#### Chain RC: Corner Tax — Ratchet
+- **Where:** Workers' Quarter / Megaphone Barn edge, Old Docks (north)
+- **Personality hook:** Loud and ambitious youngster with a registered "cultural collective" and a laminated business card.
+- **Wants:** A cut of every corner, a grant that gets renewed, and for you to know who is boss.
+
+##### RC-1 — Corner Tax
+- **Scope:** MVP (Old Docks) · **Location:** Workers' Quarter — north alleys
+- **Objective:** Same quest as M2b: pay the corner tax or refuse.
+- **Mechanics used:** See M2b.
+- **Reward / effect (WKC, Heat, Exposure):** See M2b (−100 WKC or interference).
+- **Story beat / consequence:** He invoices with a Sally the Seal sticker.
+
+##### RC-2 — Mural Dispute
+- **Scope:** MVP (Old Docks) · **Location:** Chandlery → North alleys
+- **Objective:** Deliver spray paint from the Chandlery to the north alleys before the HPD photo-op so the "community mural" is finished on time.
+- **Mechanics used:** Timed delivery; event (RE-02/SQ-M4 photo-op); The Rust Crew relationship.
+- **Reward / effect (WKC, Heat, Exposure):** +80 WKC (placeholder); The Rust Crew relationship +10; Heat +0.
+- **Story beat / consequence:** Ratchet: "It's not graffiti if the grant says mural."
+
+##### RC-3 — Receipts, Please
+- **Scope:** MVP (Old Docks) · **Location:** Creative Rust Collective office (Workers' Quarter) → Square (night)
+- **Objective:** A MOVE auditor wants receipts for the Youth Grant. Move a box of receipts (partly invented) from the Collective to Gary Stakeholder at the Square at night.
+- **Mechanics used:** Timed night delivery; patrols; night bonus.
+- **Reward / effect (WKC, Heat, Exposure):** +150 WKC (placeholder) with +20% night bonus; The Rust Crew relationship +10. If caught by HPD: Level 1.
+- **Story beat / consequence:** Gary Stakeholder accepts the receipts without opening the box: "It is the existence of the box that counts."
+
+#### Chain CB: Pressure Pending — Captain Chip Burnside
+- **Where:** Old Docks Fire Hall, Old Docks (north-centre-east)
+- **Personality hook:** Booming optimist whose fire truck has no water pressure and a trophy for fire safety.
+- **Wants:** A working pump and a certificate for the certificate.
+
+##### CB-1 — Pump Parts
+- **Scope:** MVP (Old Docks) · **Location:** Chandlery / Garage → Old Docks Fire Hall
+- **Objective:** Buy a pump valve (60 WKC) and deliver it to the Fire Hall before dusk.
+- **Mechanics used:** Timed delivery; WKC cost.
+- **Reward / effect (WKC, Heat, Exposure):** Captain pays 100 WKC; the Fire Hall yard becomes a hiding spot: Heat −5 when hiding in it (PROPOSAL).
+- **Story beat / consequence:** The truck has a trophy for "Fire Safety Excellence" and no water.
+- **PROPOSAL — needs Game Designer approval:** Hiding-spot Heat reduction (needs approval).
+
+##### CB-2 — Fire Drill Day
+- **Scope:** MVP (Old Docks) · **Location:** Central Street / Square
+- **Objective:** A fire drill blocks Central Street for the afternoon. Re-route three deliveries around the drill.
+- **Mechanics used:** Event scheduler (P-04); road blocked; order time limits.
+- **Reward / effect (WKC, Heat, Exposure):** Order payouts; no extra Heat if you avoid the cordon; +10 Heat if you drive through the drill (a mascot "firefighter" shouts).
+- **Story beat / consequence:** Sparky the Safety Salamander hands out leaflets about the hazards of leaflets.
+
+##### CB-3 — The Certificate for the Certificate
+- **Scope:** MVP (Old Docks) · **Location:** Warehouse 4B → Old Docks Fire Hall
+- **Objective:** Captain Burnside offers to certify Warehouse 4B against random MOVE audits. Accept the inspection (fee) or pay him to skip it.
+- **Mechanics used:** Hideout safety (GDD §4.3); event RE-10 interaction.
+- **Reward / effect (WKC, Heat, Exposure):** Fee route: −200 WKC, 4B protected from RE-10 for 3 in-game days. Skip route: −100 WKC, protection for 1 day; Heat +0.
+- **Story beat / consequence:** The certificate is written in a font that looks official.
+
+#### Chain PP: The Waiting Room — Dr. Penny Plaster
+- **Where:** Harbour Health Centre, Old Docks (north-west-centre)
+- **Personality hook:** Exhausted clinic doctor who writes prescriptions on the back of forms. Has no patience for euphemisms.
+- **Wants:** Supplies, funding and one afternoon without a form.
+
+##### PP-1 — Supplies Run
+- **Scope:** MVP (Old Docks) · **Location:** Pill Pavilion → Harbour Health Centre
+- **Objective:** Deliver bandages and syrups from Pill Pavilion to the clinic in 3 minutes.
+- **Mechanics used:** Timed delivery; non-product cargo (P-02).
+- **Reward / effect (WKC, Heat, Exposure):** 80 WKC (placeholder); loyalty up in the Quarter.
+- **Story beat / consequence:** The queue outside is longer than the street.
+- **PROPOSAL — needs Game Designer approval:** Non-product cargo (P-02).
+
+##### PP-2 — Missing Regulars
+- **Scope:** MVP (Old Docks) · **Location:** Workers' Quarter drop-offs
+- **Objective:** Three regular customers stopped ordering. Visit their drop-off points and hand them the clinic's leaflet.
+- **Mechanics used:** Visit drop-off points; text-only outcomes.
+- **Reward / effect (WKC, Heat, Exposure):** 0 WKC. Conscience +5 (placeholder). Heat 0.
+- **Story beat / consequence:** Consequence of drugs: one has lost a shift, one a flat, one has moved away. Non-graphic, text only.
+- **PROPOSAL — needs Game Designer approval:** Regular-customer storylines (P-15).
+
+##### PP-3 — Funding Gala
+- **Scope:** MVP (Old Docks) · **Location:** Harbour Health Centre / Square
+- **Objective:** MOVE diverts the clinic's grant into a gala. Fund the clinic's roof by paying 500 WKC or by running a night delivery chain.
+- **Mechanics used:** WKC spend; night delivery.
+- **Reward / effect (WKC, Heat, Exposure):** −500 WKC; clinic stays open. If skipped, the clinic's hours shrink and the Neighbourhood Condition (P-05) worsens.
+- **Story beat / consequence:** Plaster: "I don't need a gala. I need a roof."
+
+#### Chain MG: Grant Gardening — Dr. Mathilda Grantham
+- **Where:** MOVE Tower foyer / a café in Downtown
+- **Personality hook:** Cheerful ex-MOVE analyst who calls everything a "pilot" and never says "bribe".
+- **Wants:** To burn MOVE from inside while getting paid in WKC.
+
+##### MG-1 — Boats That Do Not Float
+- **Scope:** post-MVP · **Location:** MOVE Tower front desk
+- **Objective:** Apply to the Fund for Innovation in Boats That Do Not Float with a padded application (see A2-4).
+- **Mechanics used:** Page-count Impact Grant (P-21).
+- **Reward / effect (WKC, Heat, Exposure):** See A2-4 (fee 2,000 WKC; payout 40 WKC/page; Exposure +3).
+- **Story beat / consequence:** The fund's mascot is a boat made of paper.
+
+##### MG-2 — Pilot of a Pilot
+- **Scope:** post-MVP · **Location:** Downtown — Fine Foam laundromat
+- **Objective:** Register the laundromat as a "pilot of a pilot of a community hub" to qualify for a second grant stream.
+- **Mechanics used:** Grant Applications; Exposure.
+- **Reward / effect (WKC, Heat, Exposure):** +3,000 WKC (clean) after 3 in-game days; Exposure +4 (placeholder).
+- **Story beat / consequence:** The Parade of Pilots adds a float for it.
+
+##### MG-3 — Dashboard Day
+- **Scope:** post-MVP · **Location:** MOVE Tower
+- **Objective:** Gary Stakeholder's Impact Dashboard shows only spending. Plant a more flattering number to protect the grant.
+- **Mechanics used:** Contact action; Exposure.
+- **Reward / effect (WKC, Heat, Exposure):** Grant renewed; Exposure +5; or Exposure +12 if discovered (placeholder).
+- **Story beat / consequence:** The dashboard has a smiley face. It is the only metric.
+
+#### Chain IS: Off the Record — Iris Steadfast
+- **Where:** The Mizzle Courier newsroom, Downtown
+- **Personality hook:** Dry, relentless reporter who cannot be bought and knows it.
+- **Wants:** A story that sticks, and a source she can protect.
+
+##### IS-1 — Source Protection
+- **Scope:** post-MVP · **Location:** Downtown — back streets
+- **Objective:** Deliver a document to Iris's source without being followed by HPD or a rival's tails.
+- **Mechanics used:** Timed delivery; evasion.
+- **Reward / effect (WKC, Heat, Exposure):** Public Reputation +5; Exposure −3 if she publishes; Heat +0.
+- **Story beat / consequence:** The document concerns the Conflict of Interest Commission.
+
+##### IS-2 — The Oracle Copies the Courier
+- **Scope:** post-MVP · **Location:** Beacon Heights / Downtown
+- **Objective:** Same as SQ-P10: retrieve the Courier's stolen headlines from the Mizzle Oracle servers.
+- **Mechanics used:** See SQ-P10.
+- **Reward / effect (WKC, Heat, Exposure):** See SQ-P10.
+- **Story beat / consequence:** The editor, Arnold Quill, has been using the Oracle to write editorials.
+
+##### IS-3 — Right of Reply
+- **Scope:** post-MVP · **Location:** The Mizzle Courier newsroom
+- **Objective:** Iris publishes a story about the player. Choose: give her a bigger story, discredit her, or ignore her (SYSTEM_INFLUENCE §8.4).
+- **Mechanics used:** Incorruptible journalist rules.
+- **Reward / effect (WKC, Heat, Exposure):** See A3-7.
+- **Story beat / consequence:** She does not threaten. She schedules a follow-up.
+
+#### Chain PO: Margin of Error — Pamela Pollster
+- **Where:** Pretty Accurate Polls Ltd., Downtown (financial-centre edge)
+- **Personality hook:** Friendly pollster who can predict anything after it happens. Every poll is "within the margin".
+- **Wants:** Contracts. Her polls are for sale; her margin of error is not.
+
+##### PO-1 — Question Wording
+- **Scope:** post-MVP · **Location:** Pretty Accurate Polls Ltd.
+- **Objective:** Buy a poll and choose the question wording (neutral, leading, or absurd).
+- **Mechanics used:** Polling (DEMOCRACY_NARRATIVE §4).
+- **Reward / effect (WKC, Heat, Exposure):** Placeholder: 5,000 WKC; leading wording moves a party's poll +3; Exposure +2; neutral wording: Exposure 0.
+- **Story beat / consequence:** Question: "Do you support the thing that you support?"
+
+##### PO-2 — The Swing Quarter
+- **Scope:** post-MVP · **Location:** Old Docks — Workers' Quarter
+- **Objective:** Canvass the Workers' Quarter against rival canvassers who give out mascots as bribes.
+- **Mechanics used:** District-level campaign event (DE-04).
+- **Reward / effect (WKC, Heat, Exposure):** +4 poll in the district for the chosen party; Heat +0; Exposure +2.
+- **Story beat / consequence:** Canvassers hand out Lumi pins. Victor hands out receipts.
+
+##### PO-3 — Exit Poll Exit
+- **Scope:** post-MVP · **Location:** Downtown — AlarmNews 24 studio
+- **Objective:** Leak the exit poll to AlarmNews 24 before polls close (or hold it).
+- **Mechanics used:** Election night event; media control.
+- **Reward / effect (WKC, Heat, Exposure):** Leak: Exposure +10, polling shift; hold: Exposure 0, coalition option.
+- **Story beat / consequence:** Pamela: "The poll isn't wrong. It's early."
+
+#### Chain GG: Form 12-G — Gwen Gunnerson
+- **Where:** Lawful Arms & Paperwork Ltd., Old Docks (post-MVP) / Downtown
+- **Personality hook:** Calm, meticulous licensed dealer who quotes regulations the way others quote songs. Grounded, not glamorous.
+- **Wants:** A paper trail so complete that nobody can ever say she was careless.
+
+##### GG-1 — Form 12-G
+- **Scope:** post-MVP (firearms are post-MVP per GDD §7) · **Location:** Neighbourhood Service Counter, Harbour Health Centre, HPD Station
+- **Objective:** Collect a licence application: counter stamp, medical certificate and a background check at the HPD desk.
+- **Mechanics used:** Quest items; day/night offices.
+- **Reward / effect (WKC, Heat, Exposure):** −150 WKC fees; unlocks the shop's catalogue (PROPOSAL).
+- **Story beat / consequence:** "The waiting period is the product."
+- **PROPOSAL — needs Game Designer approval:** Firearms licence system (P-34).
+
+##### GG-2 — Safety Briefing
+- **Scope:** post-MVP · **Location:** Lawful Arms & Paperwork Ltd.
+- **Objective:** Attend the mandatory 3-hour briefing (3-minute minigame) taught by Safety Sam the Sensible Owl.
+- **Mechanics used:** Dialogue minigame.
+- **Reward / effect (WKC, Heat, Exposure):** Briefing certificate; no WKC; Exposure 0.
+- **Story beat / consequence:** Safety Sam teaches safe handling and storage. There is no humour at the expense of victims.
+
+##### GG-3 — The Inspector's Visit
+- **Scope:** post-MVP · **Location:** Lawful Arms & Paperwork Ltd.
+- **Objective:** A licensing inspector arrives; keep the ledger clean for 60 seconds.
+- **Mechanics used:** Timed event; ACU linked.
+- **Reward / effect (WKC, Heat, Exposure):** Licence kept; Exposure +0. If the ledger is wrong: licence suspended 3 days, Exposure +5.
+- **Story beat / consequence:** The inspector's pen is out of ink; the shop provides one, stamped.
+
 
 ## 4. Post-MVP — Act 2: The Fixer
 
@@ -551,8 +835,16 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 | P-27 | **Bout-fixing and betting mini-system** | The Fixed Bout side quest. | Economy |
 | P-28 | **Investigation mini-game (document properties)** | The Penthouse Metadata side quest. | UI |
 | P-29 | **Phone-tree helpline puzzle** | The Helpline side quest. | UI |
+| P-30 | **Gas stations and fuel (Dock & Go and others)** | GDD has no fuel; stations are ambient and patrol-info hubs unless fuel is approved. | Vehicles, economy |
+| P-31 | **Fire Hall as a hiding spot (Heat −5) and fire truck as a moving obstacle** | Gives the fire station a gameplay role in the MVP. | Heat, level |
+| P-32 | **Neighbourhood Condition visualised at the clinic (queue length) and the hospital (waiting list)** | Shows drug and corruption consequences without text. | P-05, P-20 |
+| P-33 | **Shops: customer hubs, a fence at Pawn & Pals and a newsagent that shows the daily headline** | Expands the economy with low-cost POIs. | Orders, UI |
+| P-34 | **Firearms licence chain and Lawful Arms & Paperwork Ltd. (post-MVP)** | GDD §7: combat is post-MVP; licence chain is a bureaucracy satire. | Combat, economy |
+| P-35 | **Party offices, posters by election cycle and canvasser events** | Ambient election layer for the MVP. | Level, events |
+| P-36 | **Three TV channels (MizzleTV, AlarmNews 24, Public Channel One) as media targets** | SYSTEM_INFLUENCE has a single M4 channel. | Media |
+| P-37 | **Democracy mechanics (parties, elections, laws, polling, party flipping) — see DEMOCRACY_NARRATIVE.md** | Narrative-side proposals for SYSTEM_DEMOCRACY.md. | Influence |
 
-### 6.1 P-17 Paperwork vs Fraud — detail (proposed system)
+ — detail (proposed system)
 
 | Side | Honest citizens (the paperwork) | Grifters (the fraud) |
 | --- | --- | --- |
@@ -584,5 +876,9 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 | C12 | Premise gap | The GDD and SYSTEM_INFLUENCE have no mechanic for NGOs, subsidies, quotas or Virtue Seals; the Virtue Industry premise currently exists only as the currency name. See P-06, P-07, P-17. |
 | C13 | Economy sanity | Net margin per packaged Dock Weed dose is +37 WKC; 2,500 WKC + 450 WKC workbench in 30–45 min needs order quantities well above 1 dose. Order sizes are not specified. |
 | C14 | Informant rule vs scripted betrayal | SYSTEM_INFLUENCE §4.2 makes contacts informants only when Loyalty < 20. Uncle Bertie's betrayal is scripted regardless of Loyalty; this needs a hidden-flag exception (P-25). |
+| C15 | Votes vs seats | SYSTEM_INFLUENCE §3.3: each bought MP gives "1 vote" and laws need 2–3 votes. A parliament with 100 seats (this bible) cannot be won with 2–3 MPs. Propose "votes" as bloc tokens (1 bought MP = 1 bloc of ~10 seats; see DEMOCRACY_NARRATIVE §5). |
+| C16 | One TV channel vs three | SYSTEM_INFLUENCE §8.3 M4 lists one TV channel ("MizzleTV"); v0.3 introduces AlarmNews 24 and Public Channel One. Needs a ruling: variants of M4, or new tiers. |
+| C17 | Fuel and guns vs MVP scope | GDD has no fuel mechanic and firearms are post-MVP; gas stations and the gun shop are ambient or post-MVP only. |
+| C18 | Elections not defined | SYSTEM_INFLUENCE mentions a Campaign Funding event but defines no election cycle, polling or party system (the Game Designer is writing SYSTEM_DEMOCRACY.md). |
 
 > None of these are "fixed" in the narrative files. Missions use the GDD as written and flag the open points.

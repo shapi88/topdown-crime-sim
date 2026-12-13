@@ -1,6 +1,6 @@
 # Random Events
 
-> **Status:** v0.2 draft — pending Homolander review  
+> **Status:** v0.3 draft — pending Homolander review  
 > **Owner:** Narrator (narrative) · **Date:** 2026-12-13  
 > **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md)  
 > **Language rule (Homolander, 13 Dec 2026):** everything in docs/narrative/ is in English, including names of places, factions, characters and in-world terms. Old names appear only in the rename table (STORY_BIBLE §12). The currency stays **Woke Coin (WKC)**.  
@@ -10,7 +10,7 @@
 
 ## 1. Overview
 
-- **29 events**: 12 for the MVP (Old Docks) and 17 post-MVP.
+- **33 events**: 15 for the MVP (Old Docks) and 18 post-MVP. Democracy-linked events (elections, polls, coalitions) are in [DEMOCRACY_NARRATIVE.md](./DEMOCRACY_NARRATIVE.md) §9 (DE-01 to DE-12).
 - **Satire-linked events:** RE-01, RE-02, RE-03, RE-04, RE-05, RE-06, RE-07, RE-08, RE-09, RE-12, RE-13, RE-14, RE-15, RE-16, RE-18, RE-21, RE-22, RE-23, RE-24, RE-25, RE-26, RE-27, RE-28, RE-29.
 - **Trend-derived events** (from the 13 Dec briefing, fictional parodies): RE-21 (grant audit), RE-22 and RE-28 (truth regulator), RE-23 (commission), RE-24 (ambulance consequence), RE-25 (record seizure), RE-26 (shelter fund), RE-27 (drug-checking campaign).
 - **Tone B:** events are loud and cartoonish (parades, mascots, ribbon-cuttings) with consequences that are real. The Chains (RE-20) is the only exception: serious, text-only.
@@ -51,6 +51,10 @@
 | RE-27 | Drug-Checking Awareness Campaign | post-MVP | yes |
 | RE-28 | Complaint to the Truth Regulator | post-MVP | yes |
 | RE-29 | Parade of Pilots | MVP | yes |
+| RE-30 | Fire Drill Day | MVP | yes |
+| RE-31 | Fuel Price Parade | MVP | yes |
+| RE-32 | Party Row Poster War | MVP | yes |
+| RE-33 | Mandatory Safety Briefing | post-MVP | yes |
 
 ---
 
@@ -258,4 +262,32 @@
 - **Effect on systems:** A parade of floats (Giant Suggestion Box, Inflatable Bike Lane, Eleven Phases Float) crosses Station Avenue slowly. Floats block the road but provide cover from patrol line of sight; patrols have to reroute.
 - **Flavour line (in-game):** Float sign: "Pilot Programme No. 112 — Launch Postponed."
 - **Notes / PROPOSAL:** PROPOSAL — floats as moving obstacles and cover (needs the event scheduler P-04 and Art).
+
+### RE-30 — Fire Drill Day
+- **Scope:** MVP · **satire-linked**
+- **Trigger:** Random afternoon; once per in-game week.
+- **Effect on systems:** Captain Chip Burnside holds a public fire drill: Central Street is blocked by the fire truck and cones, with Sparky the Safety Salamander handing out leaflets. Patrols re-route; customers cluster around the Fire Hall.
+- **Flavour line (in-game):** Banner: "Fire Safety Drill: Please Evacuate the Concept of Fire."
+- **Notes / PROPOSAL:** PROPOSAL — road block and patrol modifiers (event scheduler P-04); placeholder: +20% patrols on Central Street, +10% orders at the Square.
+
+### RE-31 — Fuel Price Parade
+- **Scope:** MVP · **satire-linked**
+- **Trigger:** Random morning at the Dock & Go gas station; 10% chance per day.
+- **Effect on systems:** Pete Pumper raises the price board with an "Inclusion Levy"; a small parade of angry mascots forms. Patrols come to calm things down; stock in the area is easier to hide among the crowd.
+- **Flavour line (in-game):** Price board: "2 WKC per litre + 1 WKC Inclusion Levy + 1 WKC Levy Explanation Fee."
+- **Notes / PROPOSAL:** PROPOSAL — local patrol attraction; placeholder: +30% patrols at Dock & Go, −10% elsewhere on the east side for 1 in-game hour.
+
+### RE-32 — Party Row Poster War
+- **Scope:** MVP · **satire-linked**
+- **Trigger:** Random during the (cosmetic) campaign period or once per in-game week.
+- **Effect on systems:** Canvassers from the five parties fill the Workers' Quarter with mascot pins and posters. Orders rise (people are out), but canvassers act as witnesses: sales in crowded spots add Heat. The Rust Crew tear down posters for money.
+- **Flavour line (in-game):** Poster: "Vote Early. Vote Often. Vote With Feeling (Not Provided)."
+- **Notes / PROPOSAL:** PROPOSAL — witness Heat modifier; placeholder +10 Heat per sale near canvassers, +15% orders.
+
+### RE-33 — Mandatory Safety Briefing
+- **Scope:** post-MVP · **satire-linked**
+- **Trigger:** The player holds a firearms licence chain item (GG chain).
+- **Effect on systems:** The Assembly mandates a yearly safety briefing; Lawful Arms & Paperwork Ltd. is closed for 1 in-game day for staff training. Safety Sam the Sensible Owl appears on every screen. Grounded: no violence is celebrated.
+- **Flavour line (in-game):** Poster: "Safety First. Safety Second. Safety Always. Form 12-G."
+- **Notes / PROPOSAL:** PROPOSAL — shop closure; placeholder 1 day.
 

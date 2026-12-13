@@ -1,6 +1,14 @@
 # Narrative Change Log
 
-> **Status:** v0.2 draft — pending Homolander review
+> **Status:** v0.3 draft — pending Homolander review
+
+## 2026-12-13 — v0.3 (request via the Producer)
+- **CITY.md §6:** art-ready catalogue of police stations, fire stations, hospitals/clinics, shops, gas stations, the gun shop, party HQs, TV stations and the Parliament, with MVP vs post-MVP flags (MVP = Old Docks only; about 8 ambient buildings/props).
+- **STORY_BIBLE.md §5.7, §6.6–6.8:** ten mission givers, five satirical parties (FFM, HHU, MFL, PFF, ESP), three TV stations (MizzleTV, AlarmNews 24, Public Channel One) and the Assembly. Default mascot intensity: medium (pending Homolander choices unchanged).
+- **QUESTS.md §3b:** ten chains (30 missions): Bertie's Books, Crane Credentials, The Soup Licence, Corner Tax, Pressure Pending, The Waiting Room (MVP); Grant Gardening, Off the Record, Margin of Error, Form 12-G (post-MVP). New proposals P-30 to P-37; new contradictions C15 to C18.
+- **RANDOM_EVENTS.md:** RE-30 to RE-33.
+- **DEMOCRACY_NARRATIVE.md (new):** narrative side and mechanic proposals for parties, elections, polling, laws, party capture and the Pact of Honest Intent; compact proposal list D-01 to D-24 for the Game Designer. The Game Designer's SYSTEM_DEMOCRACY.md is not touched.
+- **New names (no Portuguese predecessor):** Captain Chip Burnside, Dr. Penny Plaster, Pete Pumper, Pamela Pollster, Gwen Gunnerson, Hazel Sunbeam, Reginald Hallmark, Milton Markup, Rocky Bullhorn, Dr. Dana Metrics, Madam Speaker Hortense Gavel, Humphrey Hush, Wanda Workwell, Glimmer Glow; Lawful Arms & Paperwork Ltd., Harbour Health Centre, Old Docks Fire Hall, Dock & Go, Megaphone Barn, Hope Tower, Freedom Mall, Heritage House, Data Pavilion, AlarmNews 24, Public Channel One, Clickbait Media, Pretty Accurate Polls Ltd., Quorum Quail and the party mascots.
 
 ## 2026-12-13 — v0.2 (after Homolander's review)
 **Decisions applied:**
