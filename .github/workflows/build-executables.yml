@@ -57,6 +57,22 @@ jobs:
             echo "game/project.godot does not exist yet. Skipping export."
           fi
 
+      # Merges touch game/translations/strings.csv from several branches.
+      # Fail fast on leftover conflict markers or duplicated translation keys.
+      - name: Check merge leftovers and translation keys
+        if: steps.project.outputs.exists == 'true'
+        run: |
+          if grep -rIl -E "^(<<<<<<<|>>>>>>>)( |$)|^=======$" game/ ; then
+            echo "::error::Merge conflict markers found in the files above."; exit 1
+          fi
+          if [ -f game/translations/strings.csv ]; then
+            dups=$(tail -n +2 game/translations/strings.csv | cut -d, -f1 | tr -d '"' | grep -v '^$' | sort | uniq -d)
+            if [ -n "$dups" ]; then
+              echo "::error::Duplicated translation keys in strings.csv: $dups"; exit 1
+            fi
+            echo "strings.csv: $(tail -n +2 game/translations/strings.csv | grep -c .) keys, no duplicates."
+          fi
+
       # In GitHub Actions containers HOME is /github/home, but the image
       # installs export templates under /root. Without this the export fails
       # with "No export template found".
