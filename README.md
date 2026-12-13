@@ -1,6 +1,8 @@
 # Top-Down Crime Sim
 
-**Top-Down Crime Sim** is a 2D top-down crime and management game built in **Godot 4.3**, targeting **Steam** on **Windows** and **macOS**. It mixes the arcade top-down driving, urban chaos, wanted levels and factions of *GTA 2* with the production, packaging, distribution and empire-building loop of *Schedule I*. You start with nothing in a damp warehouse in **Docas Velhas**, the poorest and most chaotic district of the rainy, neon-lit port city of **Porto-Bruma**. From there you produce and package product, race through streets and alleys to make deliveries under police pressure, and grow a small survival operation into a criminal empire paid in the city's fictional currency, the **Woke Coin** (`WKC`). Later districts such as the downtown financial centre (Baixa) are planned for after the MVP.
+> **Docs v0.3 (2026-12-13):** all in-game names are now English (city Port Mizzle, district Old Docks; see `docs/narrative/STORY_BIBLE.md` §12). Sprint 2 design: [economy & market](docs/design/SYSTEM_ECONOMY_MARKET.md), [democracy](docs/design/SYSTEM_DEMOCRACY.md), [scope](docs/design/SPRINT2_SCOPE.md).
+
+**Top-Down Crime Sim** is a 2D top-down crime and management game built in **Godot 4.3**, targeting **Steam** on **Windows** and **macOS**. It mixes the arcade top-down driving, urban chaos, wanted levels and factions of *GTA 2* with the production, packaging, distribution and empire-building loop of *Schedule I*. You start with nothing in a damp warehouse in **Old Docks**, the poorest and most chaotic district of the rainy, neon-lit port city of **Port Mizzle**, a city that has turned itself into a cartoon "theme park of virtue", full of mascots and parades. From there you produce and package product, race through streets and alleys to make deliveries under police pressure, and grow a small survival operation into a criminal empire paid in the city's fictional currency, the **Woke Coin** (`WKC`). Later districts such as Downtown are planned for after the MVP.
 
 ## Features and core loop
 
@@ -8,22 +10,23 @@ Most of the features below are **designed** in the design documents. The Sprint 
 
 **Core loop:** supply → produce & package → receive orders → distribute → escape / cool down → reinvest.
 
-- **Produce and package:** buy raw materials and packaging from the Dock Supplier (Fornecedor do Cais), turn them into product at the production station in your safehouse, Warehouse 4B (Armazém 4B), and package batches for a higher sale value.
-- **Deliver:** customers send orders with a product, quantity, offer in WKC, meeting point and time limit. Deliver on foot or by car.
+- **Produce and package:** buy seeds, soil, pots, grow lamps, baggies and chemicals from the Dock Supplier and the shops on Shop Row, grow and cook product in your safehouse, Warehouse 4B, and package it into doses.
+- **Deliver:** customers send orders with a product, quantity, offer in WKC, meeting point and time limit. Prices follow supply and demand per zone. Deliver on foot or by car.
 - **Heat and wanted level:** deals seen by police, collisions with patrol cars and reckless driving raise **Heat** (0–100), shown as a wanted level of 1–3 stars. Breaking line of sight in narrow alleys or returning to the safehouse cools the alert down. Getting arrested costs your carried stock and a fine.
 - **Arcade driving:** GTA 2-style top-down driving with acceleration, braking and reverse, speed-dependent steering, handbrake drifts with tyre marks, and collisions that damage the car (intact, damaged and critical visual states).
 - **Day/night cycle:** one in-game day lasts 8 real minutes (5 minutes of day, 3 of night). Night deliveries pay a **+20% risk bonus**, but police patrols are more alert.
-- **Upgrades and progression:** reinvest Woke Coin in upgrades such as a bigger backpack, a better workbench, faster packaging, a van or a sports coupé, a respray garage that clears wanted levels, and street runners. The goal of the MVP arc is to pay off a 2,500 WKC debt.
+- **Upgrades and progression:** reinvest Woke Coin in upgrades such as a bigger backpack, a better workbench, faster packaging, a van or a sports coupé, a respray garage that clears wanted levels, and street runners. The goal of the MVP arc is to pay off a 2,500 WKC debt to Uncle Bertie Bonds within five in-game days.
 
 **Planned for later phases (post-MVP):**
 
 - **Influence Network:** after ruling the street, you buy people in power across four tiers: **Street** (patrol officers), **City Hall** (licensing inspectors and councillors), **Parliament** (MPs and lobbyists, laws that change the economy) and **Government** (a bought minister). Bought contacts need recurring payments to keep their **Loyalty**, and political activity raises a global **Exposure** meter. If Exposure gets out of control, the network can collapse in a chain reaction. **Moral choices** affect street reputation, public reputation and which of the **multiple endings** you reach.
-- **Media Control:** once you have a political contact, you can buy journalists, from a local blog up to buying the media group "Grupo Farol". Pay them in **money** or with a **promised post** that has a deadline. Bought outlets can **bury stories** to lower Exposure or publish scandals about rivals. A broken promise turns the journalist into a whistleblower, and incorruptible journalists investigate harder for every colleague you buy.
+- **Media Control:** once you have a political contact, you can buy journalists, from a local blog up to buying the media group "Beacon Group". Pay them in **money** or with a **promised post** that has a deadline. Bought outlets can **bury stories** to lower Exposure or publish scandals about rivals. A broken promise turns the journalist into a whistleblower, and incorruptible journalists investigate harder for every colleague you buy.
+- **Democracy:** five fictional parties, a 100-seat Assembly, polls, elections and laws that change prices, police and shops. You can buy polls, airtime and votes.
 - Some rival faction activity in the story is only referenced indirectly and stays off-screen.
 
 ## Project status
 
-**Early development: Sprint 1 MVP (District 1: Docas Velhas).**
+**Early development: Sprint 1 MVP (District 1: Old Docks).**
 
 - **`main`** currently contains the design, art, audio and QA documentation, the Sprint 1 art and audio assets (`game/assets/`), the export presets and the CI workflow. It does **not** yet contain the Godot project itself (`game/project.godot`, scenes and scripts).
 - The playable prototype (movement on foot, entering and driving cars, production station, sale point, HUD, wanted level, day/night cycle, pause menu and save/load) is on the branch [`feat/mvp-docas-velhas`](https://github.com/shapi88/topdown-crime-sim/tree/feat/mvp-docas-velhas).
@@ -117,7 +120,7 @@ Controls of the Sprint 1 prototype (defined in `game/scripts/autoload/game_state
 │   └── build-executables.yml   # CI: exports Windows (.exe) and macOS (.zip/.app) builds
 ├── docs/
 │   ├── WORKFLOW.md             # Team workflow and folder ownership
-│   ├── design/                 # GDD (MVP), Influence Network & Media Control design
+│   ├── design/                 # GDD (MVP), economy & market, democracy, Influence Network & Media Control, Sprint 2 scope
 │   ├── art/                    # Art direction, plus tools to generate the Sprint 1 art
 │   ├── audio/                  # Audio direction, plus the SFX generator
 │   └── qa/                     # Sprint 1 test plan, Steam launch checklist
@@ -138,6 +141,7 @@ The project is developed by the **GameDev Team**:
 
 - **gamedev**: Producer & Project Director (coordination, integration, reviews, repository management)
 - **Game Designer & Narrative**: GDD, core loop, economy, districts, factions, story and missions (`docs/design/`)
+- **Narrator**: story bible, city, quests and random events (`docs/narrative/`)
 - **Godot Engineer & Physics**: Godot 4 project, 2D physics and driving, AI, production/inventory, saves and export (`game/project.godot`, `game/scenes/`, `game/scripts/`, `game/export_presets.cfg`)
 - **2D Art & Assets**: art direction, tilesets, sprites, vehicles, HUD and Steam store art (`docs/art/`, `game/assets/art/`)
 - **Audio & Soundtrack**: SFX, ambience, dynamic music/radio and audio buses (`docs/audio/`, `game/assets/audio/`)
