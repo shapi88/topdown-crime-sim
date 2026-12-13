@@ -139,7 +139,18 @@ func _refresh_vehicle_cache() -> void:
 			vehicle_cache.append(v as Node2D)
 
 
+## Largest possible view (GameState.MAX_VIEW_WORLD, 1280x800 world px) centred on the camera. Independent of
+## the current viewport / window, so spawns are off-screen at every resolution.
 func view_rect() -> Rect2:
+	var cam := get_viewport().get_camera_2d()
+	var size: Vector2 = GameState.MAX_VIEW_WORLD
+	if cam == null:
+		return Rect2(Vector2.ZERO, size)
+	return Rect2(cam.get_screen_center_position() - size * 0.5, size)
+
+
+## Actual visible world rect (rendering / audio only; never used for spawn decisions).
+func actual_view_rect() -> Rect2:
 	var cam := get_viewport().get_camera_2d()
 	var vp := get_viewport().get_visible_rect().size
 	if cam == null:
@@ -334,7 +345,7 @@ func _update_audio() -> void:
 		var density := float(active_cars.size()) / float(maxi(max_cars, 1))
 		var target := lerpf(AMB_DB_MIN, AMB_DB_MAX, clampf(density, 0.0, 1.0))
 		_ambience.volume_db = lerpf(_ambience.volume_db, target, 0.3)
-	var view := view_rect().grow(160.0)
+	var view := actual_view_rect().grow(160.0)
 	var center := view.get_center()
 	var candidates: Array[Node2D] = []
 	for c in active_cars:
