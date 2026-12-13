@@ -93,14 +93,42 @@ Balance telemetry to log (dev builds): sales per zone, price per sale, saturatio
 - TC-S2-062: Democracy: poll values bounded 0–100%, elections resolve deterministically for a given state, laws apply and revert correctly.
 - TC-S2-063: Content rule check: trafficking stays off-screen and text-only (Os Correntes); satire targets institutions, not groups of people. Flag anything to update in the Steam Mature Content Survey.
 
-## 8. Exit criteria for v0.2.0
+## 8. HUD / UI legibility (pixel art UI, Metal Slug 2 style)
+
+Context: the UI moves to hand-drawn pixel art (dark outlines, bitmap fonts, metal panels with 9-slice). Pixel art must scale by **integer factors** with `nearest` filtering, so legibility depends on the resolution / scale pairing.
+
+**Reference resolutions and expected integer scale** (assuming a 640x360 base UI canvas; adjust if Art picks another base):
+
+| Target | Resolution | Expected UI scale | Notes |
+|---|---|---|---|
+| 720p | 1280x720 | x2 | Minimum supported desktop. |
+| 1080p | 1920x1080 | x3 | Primary target. |
+| 1440p | 2560x1440 | x4 | |
+| Steam Deck | 1280x800 (7-inch screen, 16:10) | x2 + letterbox / extra vertical space | Held ~30–40 cm from eyes; strictest legibility case. |
+| Odd sizes | 1366x768, 1600x900, 3440x1440 (ultrawide), windowed resize | Nearest lower integer scale | Must never use fractional scaling for pixel assets. |
+
+| ID | Case | Expected | Sev |
+|---|---|---|---|
+| TC-S2-070 | Integer scaling: capture screenshots at each target; zoom 400%. | No uneven pixel sizes, no blur, no shimmering when the camera moves; 9-slice borders keep rivets/edges crisp. | S1 |
+| TC-S2-071 | Text size: smallest bitmap glyph at each target. | Cap height >= 9 physical px on desktop at 720p; on Steam Deck >= 12 physical px (Valve Deck Verified asks for readable text without zoom). | S1 |
+| TC-S2-072 | Critical HUD info (WKC cash, wanted level, minimap player arrow, phone notifications) readable at a glance at all targets. | Readable in under 1 s by a tester who has not seen the screen before; numbers up to `1.5 M WKC` / `12,500 WKC` never clipped. | S1 |
+| TC-S2-073 | Contrast: warm saturated palette over busy tiles (day and night). | Text/background contrast >= 4.5:1 for body text, >= 3:1 for large numbers; outlines/shadows keep text legible over any tile. | S2 |
+| TC-S2-074 | Colour-blind check (deuteranopia, protanopia, tritanopia simulation). | Wanted level and price up/down are not conveyed by colour alone (icons, shapes or arrows too). | S2 |
+| TC-S2-075 | Safe area and aspect ratios: 16:9, 16:10 (Deck), 21:9, windowed. | HUD anchored to corners, nothing off-screen or overlapping the minimap/phone; no stretched art. | S1 |
+| TC-S2-076 | Localisation fit: switch to `pt_PT` (longer strings). | No overflow or clipping in buttons, phone messages or pause/save menus; bitmap font has all PT glyphs (á à â ã ç é ê í ó ô õ ú) plus `,` `.` and `WKC`. | S1 |
+| TC-S2-077 | Controller / Deck navigation of pause and save/load menus. | Full navigation with D-pad/stick and A/B; visible focus state on every button; on-screen glyphs match the active input device. | S1 |
+| TC-S2-078 | Performance of the new UI: HUD with animated panels during dense traffic. | No extra frame-time cost > 1 ms vs. old HUD. | S3 |
+
+Evidence: one screenshot per target per screen (HUD day, HUD night, pause, save/load) attached to the test run, plus a photo of the Steam Deck screen at arm's length when hardware is available.
+
+## 9. Exit criteria for v0.2.0
 
 **Blockers (must pass):** TC-S2-001, 003, 004, 041, 051, plus Sprint 1 blockers (TC-S1-001, 011, 020, 030, 031).
 
-**Required:** all S1 cases pass or have an accepted workaround; performance budget met at default density on Apple Silicon and low-end Windows.
+**Required:** HUD legibility cases TC-S2-070, 071, 072, 075, 076 pass at 720p, 1080p, 1440p and Steam Deck; all S1 cases pass or have an accepted workaround; performance budget met at default density on Apple Silicon and low-end Windows.
 
 **Release artifacts:** headless smoke test of the `.pck` / `.exe` from the GitHub release (translation keys, boot without `ERROR`), then a manual play on a real Mac.
 
-## 9. Bug report template
+## 10. Bug report template
 
 Same as Sprint 1 (severity S0–S3, build/commit, platform, steps, expected vs actual, frequency, logs, save file attached when relevant).
