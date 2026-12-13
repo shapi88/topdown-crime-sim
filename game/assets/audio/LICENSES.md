@@ -12,6 +12,11 @@ Every file in `game/assets/audio/` listed below is **original**, procedurally ge
 | `sfx/sfx_engine_loop.tres` | Procedural (original) | CC0 | Yes |
 | `sfx/sfx_car_collision.tres` | Procedural (original) | CC0 | No |
 | `sfx/sfx_police_siren_loop.tres` | Procedural (original) | CC0 | Yes |
+| `sfx/sfx_shop_door_bell.tres` | Procedural (original) | CC0 | No |
+| `sfx/sfx_cash_register.tres` | Procedural (original) | CC0 | No |
+| `sfx/sfx_firetruck_siren_loop.tres` | Procedural (original) | CC0 | Yes |
+| `sfx/sfx_ambulance_siren_loop.tres` | Procedural (original) | CC0 | Yes |
+| `ambience/amb_traffic_loop.tres` | Procedural (original) | CC0 | Yes |
 | `buses/default_bus_layout.tres` | Godot configuration | CC0 | — |
 
 ## Rule for new assets

@@ -20,7 +20,7 @@ Master  (HardLimiter, ceiling -1 dB)
 │   └── Radio  (-4 dB, "car radio" BandPass, disabled by default)
 ├── SFX        (0 dB)
 │   ├── Vehicles (-3 dB, Compressor)
-│   └── Police   (-2 dB)
+│   └── Police   (-2 dB, all emergency sirens: police, fire, ambulance)
 ├── Ambience   (-10 dB)
 └── UI         (-2 dB)
 ```
@@ -60,6 +60,21 @@ Car engine: `pitch_scale = lerp(0.8, 2.2, speed / max_speed)`, with `volume_db` 
 
 All are native `AudioStreamWAV` resources (16-bit, 22,050 Hz, mono), loadable directly with `preload("res://assets/audio/sfx/<name>.tres")`, with no import step. To regenerate or tweak: `python3 docs/audio/tools/generate_sfx.py --out-dir game/assets/audio/sfx`.
 
+## 5b. Sprint 2 SFX list (delivered)
+
+| Event | File | Bus | Type | Notes |
+| --- | --- | --- | --- | --- |
+| Entering a shop | `sfx/sfx_shop_door_bell.tres` | SFX | One-shot | Latch click + two brass bell strikes, 0.9 s |
+| Buying supplies at a shop | `sfx/sfx_cash_register.tres` | SFX | One-shot | Key clacks, bell, drawer slide and thud, 0.85 s. Distinct from `sfx_sale_cash` (player selling) |
+| Fire truck siren | `sfx/sfx_firetruck_siren_loop.tres` | Police | Loop | Slow mechanical wail 400–900 Hz, 2 s |
+| Ambulance siren | `sfx/sfx_ambulance_siren_loop.tres` | Police | Loop | European two-tone hi-lo 436/580 Hz, 1 s |
+| City traffic bed | `ambience/amb_traffic_loop.tres` | Ambience | Loop | Road rumble, passing cars, distant horns, 6 s @ 16 kHz |
+
+Integration notes:
+- The three sirens must be instantly distinguishable: police = fast wail, fire = slow buzzy wail, ambulance = hi-lo two-tone. Use `AudioStreamPlayer2D` with `max_distance = 1600` on each emergency vehicle.
+- Shop sounds: door bell on the shop's entrance `Area2D` `body_entered`; cash register when a purchase succeeds. Positional (`AudioStreamPlayer2D`, `max_distance = 400`) so they stay local to the shop.
+- Traffic bed: one non-positional `AudioStreamPlayer` on the Ambience bus with `volume_db` driven by local traffic density (e.g. -18 dB empty street to -6 dB on avenues). Individual NPC cars add their own `sfx_engine_loop` with `pitch_scale` 0.7–1.2 and `max_distance = 600`, only within the screen plus a margin, capped at 6 simultaneous engines.
+
 ## 6. Dynamic mix and wanted level
 
 | Wanted level | Music | Ambience | Siren |
@@ -77,6 +92,6 @@ Stop every playing player and release streams before `get_tree().quit()` (handle
 
 ## 8. Audio roadmap
 
-- **Sprint 2:** footsteps (concrete/metal/water), car door, looping tyre skid, production/packaging, Docas Velhas ambience (day/night), UI buttons.
+- **Sprint 2 (next):** footsteps (concrete/metal/water), car door, looping tyre skid, production/packaging (seeds, watering, grow lamp hum), Docas Velhas day/night ambience, UI buttons.
 - **Sprint 3:** first radio station (3–4 original tracks + jingles), chase stems for wanted levels 1–3.
 - **Pre-launch:** final mix pass, -16 LUFS integrated loudness target, testing on Steam Deck and headphones.
