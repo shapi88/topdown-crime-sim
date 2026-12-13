@@ -148,9 +148,13 @@ def make_hud_icons():
     im.save(f"{OUT}/ui/hud_icons_ms2.png"); return im
 
 def w_fists(im, x, y):
-    d = ImageDraw.Draw(im)  # baseball bat
-    d.line([(x+3,y+11),(x+28,y+5)], fill=C["ol"], width=5); d.line([(x+4,y+11),(x+27,y+5)], fill=C["rust"], width=3)
-    d.line([(x+14,y+8),(x+27,y+5)], fill=(186,120,70,255), width=1); R(d, x+2, y+10, 5, 4, C["ol"]); R(d, x+3, y+11, 3, 2, C["st1"])
+    d = ImageDraw.Draw(im)  # clenched fist facing +X, knuckles forward
+    d.rounded_rectangle([x+8, y+3, x+22, y+13], radius=3, fill=C["o0"], outline=C["ol"])
+    d.rounded_rectangle([x+9, y+4, x+21, y+12], radius=2, fill=(232,170,120,255))
+    for k in range(4): R(d, x+18, y+4+k*2, 4, 2, (246,196,150,255)); px(im, x+21, y+5+k*2, C["ol"])
+    R(d, x+10, y+10, 7, 3, (196,130,90,255)); d.line([(x+12,y+11),(x+17,y+11)], fill=C["ol"])
+    R(d, x+3, y+5, 6, 7, C["ol"]); R(d, x+4, y+6, 4, 5, C["r1"]); R(d, x+4, y+6, 4, 1, C["o1"])
+    for k in (24, 26): px(im, x+k, y+4, C["y1"]); px(im, x+k+1, y+12, C["y1"])
 def w_pistol(im, x, y):
     d = ImageDraw.Draw(im)
     R(d, x+6, y+3, 22, 6, C["ol"]); R(d, x+7, y+4, 20, 4, C["st2"]); R(d, x+7, y+4, 20, 1, C["st4"])
@@ -171,18 +175,18 @@ def make_weapon_icons():
     im.save(f"{OUT}/ui/weapon_icons.png"); return im
 
 def make_minimap_icons():
+    # shapes differ, not only colours (QA): arrow, rect, shield, bag, circle, star, cross, crosshair, house, flag
     im = Image.new("RGBA", (80, 8), T); d = ImageDraw.Draw(im)
-    # 0 player arrow (faces +X), 1 car, 2 police, 3 shop, 4 client, 5 objective, 6 hospital, 7 gun shop, 8 safehouse/lab, 9 party/politics
-    d.polygon([(1,1),(7,4),(1,7),(3,4)], fill=C["y1"], outline=C["ol"])
-    R(d, 9, 2, 6, 4, C["ol"]); R(d, 10, 3, 4, 2, C["st4"])
-    R(d, 17, 1, 6, 6, C["ol"]); R(d, 18, 2, 2, 4, C["r1"]); R(d, 20, 2, 2, 4, C["b1"])
-    R(d, 24, 0, 8, 8, C["ol"]); R(d, 25, 1, 6, 6, C["g0"]); R(d, 27, 2, 2, 4, C["g1"]); R(d, 26, 3, 4, 1, C["g1"])
-    d.ellipse([33,1,38,6], fill=C["g1"], outline=C["ol"])
-    d.polygon([(43,0),(44,3),(47,3),(45,5),(46,7),(43,6),(40,7),(41,5),(39,3),(42,3)], fill=C["y1"], outline=C["ol"])
-    R(d, 48, 0, 8, 8, C["ol"]); R(d, 49, 1, 6, 6, C["st4"]); R(d, 51, 2, 2, 4, C["r1"]); R(d, 50, 3, 4, 2, C["r1"])
-    d.ellipse([57,0,63,6], outline=C["r1"]); R(d, 60, 0, 1, 7, C["r1"]); R(d, 57, 3, 7, 1, C["r1"])
-    R(d, 64, 2, 8, 6, C["ol"]); d.polygon([(64,3),(68,0),(71,3)], fill=C["o1"], outline=C["ol"]); R(d, 66, 4, 4, 3, C["o1"])
-    R(d, 72, 1, 8, 7, C["ol"]); R(d, 73, 2, 6, 5, C["b0"]); R(d, 74, 3, 4, 1, C["y1"]); R(d, 75, 5, 2, 1, C["y1"])
+    d.polygon([(1,1),(7,4),(1,7),(3,4)], fill=C["y1"], outline=C["ol"])                       # 0 player
+    R(d, 9, 2, 6, 4, C["ol"]); R(d, 10, 3, 4, 2, C["st4"])                                      # 1 car
+    d.polygon([(17,0),(22,0),(22,4),(19,7),(17,4)], fill=C["b1"], outline=C["ol"]); px(im, 19, 2, C["r1"]); px(im, 20, 2, C["r1"])  # 2 police shield
+    d.polygon([(25,3),(30,3),(31,7),(24,7)], fill=C["g1"], outline=C["ol"]); d.arc([25,0,30,5], 180, 360, fill=C["ol"])  # 3 shop bag
+    d.ellipse([33,1,38,6], fill=C["g1"], outline=C["ol"]); px(im, 35, 3, C["ol"])              # 4 client
+    d.polygon([(43,0),(44,3),(47,3),(45,5),(46,7),(43,6),(40,7),(41,5),(39,3),(42,3)], fill=C["y1"], outline=C["ol"])  # 5 objective
+    d.polygon([(50,0),(53,0),(53,2),(55,2),(55,5),(53,5),(53,7),(50,7),(50,5),(48,5),(48,2),(50,2)], fill=C["r1"], outline=C["st4"])  # 6 hospital cross
+    d.ellipse([57,0,63,6], outline=C["r1"]); R(d, 60, 0, 1, 7, C["r1"]); R(d, 57, 3, 7, 1, C["r1"])  # 7 gun shop
+    d.polygon([(64,4),(68,0),(72,4),(71,4),(71,7),(65,7),(65,4)], fill=C["o1"], outline=C["ol"])  # 8 lab/safehouse
+    R(d, 73, 0, 1, 8, C["ol"]); d.polygon([(74,0),(79,1),(74,4)], fill=C["b1"], outline=C["ol"])  # 9 politics flag
     im.save(f"{OUT}/ui/minimap_icons.png"); return im
 
 def make_9slices():

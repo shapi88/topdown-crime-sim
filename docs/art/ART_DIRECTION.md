@@ -141,8 +141,8 @@ Same rules as Sprint 1: `.tres` `ImageTexture`, Nearest filter, every moving spr
 | `ui/panel_metal_inset_9s.tres` | 24×24 | Same with a recessed dark centre for content, margins 8 px |
 | `ui/button_9s.tres` | 72×16 | 3 states of 24×16 (normal, hover/focus, pressed), **margins 6 px** |
 | `ui/hud_icons_ms2.tres` | 96×16 | `hframes = 6`: heart, star on, star off, Woke Coin, bullet, phone |
-| `ui/weapon_icons.tres` | 128×16 | `hframes = 4`: bat (melee), pistol, SMG, shotgun — facing +X, shown at 2× in the HUD |
-| `ui/minimap_icons.tres` | 80×8 | `hframes = 10`: player, car, police (flashes red/blue), shop, client, objective, hospital, gun shop, lab/safehouse, politics (party HQ/parliament/TV) |
+| `ui/weapon_icons.tres` | 128×16 | `hframes = 4`: 0 `wpn_fists`, 1 `wpn_pistol`, 2 `wpn_smg`, 3 `wpn_shotgun` — facing +X, shown at 2× in the HUD |
+| `ui/minimap_icons.tres` | 80×8 | `hframes = 10`, each with its own silhouette so they read without colour: 0 player (arrow), 1 car (rectangle), 2 police (shield), 3 shop (bag), 4 client (circle), 5 objective (star), 6 hospital (cross), 7 gun shop (crosshair), 8 lab/safehouse (house), 9 politics (flag: party HQ, parliament, TV) |
 | `fonts/font_text_6x10.tres` | 96×50 | Monospace 6×10 cells, 16 per row, white (tint with `modulate`). Charset order below |
 | `fonts/font_numbers_8x12.tres` | 120×12 | Monospace 8×12 cells, pre-shaded yellow→orange with outline: `0123456789/,x-+` |
 
