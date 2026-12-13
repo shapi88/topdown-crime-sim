@@ -27,6 +27,9 @@ const CURRENCY_SYMBOL := "WKC"
 const THOUSANDS_SEPARATOR := "," # English grouping: 12,500
 const DECIMAL_SEPARATOR := "."
 const DEFAULT_LOCALE := "en" # forced at startup until there is a language option
+const TRANSLATION_LOCALES := ["en", "pt_PT"]
+const TRANSLATION_PATH := "res://translations/strings.%s.translation"
+var _translations_registered: bool = false
 const COMPACT_FROM := 1000000
 const DEBT_TARGET := 2500 # debt to Tio Brito (GDD §3.4 / §5.3)
 const BASE_CARRY_CAPACITY := 6 # on-foot backpack (upg_mochila_1 -> 12)
@@ -73,6 +76,10 @@ const AUDIO_RELEASE_WAIT_MS := 250 # real time for the audio server to release s
 
 
 func _ready() -> void:
+	# Translations are registered at runtime instead of through locale/translations in project.godot:
+	# on a fresh clone the generated .translation files do not exist yet when project.godot is loaded,
+	# which logged "Cannot open file ... strings.*.translation" on the first import.
+	register_translations()
 	# English is forced until there is a language option (PT-PT stays available in strings.csv).
 	TranslationServer.set_locale(DEFAULT_LOCALE)
 	# We handle the window close ourselves to stop all sounds before quitting
@@ -80,6 +87,27 @@ func _ready() -> void:
 	get_tree().auto_accept_quit = false
 	_register_input_actions()
 	reset_state()
+
+
+## Loads res://translations/strings.<locale>.translation for each supported locale and adds it to the
+## TranslationServer. Safe to call more than once: it only runs the registration once.
+func register_translations() -> void:
+	if _translations_registered:
+		return
+	_translations_registered = true
+	var loaded := TranslationServer.get_loaded_locales()
+	for locale: String in TRANSLATION_LOCALES:
+		var path := TRANSLATION_PATH % locale
+		if not ResourceLoader.exists(path):
+			continue # missing translation: the fallback locale ("en") or the raw key is shown instead
+		var res: Resource = load(path)
+		if not (res is Translation):
+			continue
+		var translation := res as Translation
+		if locale in loaded:
+			continue # already registered (e.g. by a project setting)
+		TranslationServer.add_translation(translation)
+		loaded = TranslationServer.get_loaded_locales()
 
 
 func reset_state() -> void:

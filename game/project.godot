@@ -39,7 +39,6 @@ pointing/emulate_touch_from_mouse=false
 [internationalization]
 
 locale/fallback="en"
-locale/translations=PackedStringArray("res://translations/strings.en.translation", "res://translations/strings.pt_PT.translation")
 
 [layer_names]
 
