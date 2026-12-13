@@ -56,6 +56,10 @@ Regra de cor: **verde = economia/produto**, **âmbar = luz e procura policial**,
 | `vehicles/car_police.png` | 128×32 (2 frames) | Sirene vermelha / azul (alternar a ~4 FPS) |
 | `ui/hud_icons.png` | 160×32 (5 ícones) | 0 dinheiro · 1 produto · 2 estrela ativa · 3 estrela inativa · 4 telemóvel com notificação |
 
+### Formato de entrega no Sprint 1: `.tres` em vez de `.png`
+
+Para que o CI não dependa do passo de importação de PNG, cada asset do Sprint 1 está publicado como recurso `ImageTexture` nativo do Godot (`.tres` com a imagem RGBA8 embutida, sem mipmaps), com o mesmo nome e pasta da tabela acima. Exemplo: `preload("res://assets/art/vehicles/car_sedan_player.tres")` devolve uma `Texture2D` 192×32 pronta para `Sprite2D.texture` com `hframes = 3`. Os PNG originais entram depois como fonte editável, sem mudar dimensões nem coordenadas do atlas.
+
 ### Mapa do tileset (coordenadas de atlas `Vector2i(coluna, linha)`)
 
 | Linha | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
