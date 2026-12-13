@@ -482,6 +482,37 @@ def gen_player_hurt() -> list[float]:
     return apply_fade(normalize(out, 0.85), 1, 30)
 
 
+def gen_fist_swing() -> list[float]:
+    """Fist swing (miss): short airy whoosh, band-swept noise (0.2 s)."""
+    rng = random.Random(240)
+    n = int(SAMPLE_RATE * 0.2)
+    out = [0.0] * n
+    y1 = y2 = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        env = math.sin(math.pi * t / 0.2) ** 2
+        x = rng.uniform(-1, 1)
+        cut = 600 + 2400 * (t / 0.2)
+        a = TWO_PI * cut / SAMPLE_RATE
+        y1 += a * (x - y1)
+        y2 += a * (y1 - y2)
+        out[i] = (y1 - y2) * env
+    return apply_fade(normalize(out, 0.55), 1, 15)
+
+
+def gen_fist_punch() -> list[float]:
+    """Fist hit: low body thud + slap transient (0.25 s)."""
+    rng = random.Random(241)
+    n = int(SAMPLE_RATE * 0.25)
+    slap = _noise_burst(rng, n, 0.008, 4500)
+    out = [0.0] * n
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        f = 95 * (1.0 + 0.8 * math.exp(-t / 0.015))
+        out[i] = math.tanh(1.5 * (math.sin(TWO_PI * f * t) * math.exp(-t / 0.05) + 0.9 * slap[i]))
+    return apply_fade(normalize(out, 0.9), 0.5, 25)
+
+
 # ---------------------------------------------------------------------------
 # Sprint 2: arcade UI (Metal Slug 2 style HUD)
 # ---------------------------------------------------------------------------
@@ -635,6 +666,8 @@ def main() -> None:
         ("sfx_reload", gen_reload, False),
         ("sfx_dry_fire", gen_dry_fire, False),
         ("sfx_player_hurt", gen_player_hurt, False),
+        ("sfx_fist_swing", gen_fist_swing, False),
+        ("sfx_fist_punch", gen_fist_punch, False),
         # Sprint 2: arcade UI
         ("ui_click", gen_ui_click, False),
         ("ui_focus", gen_ui_focus, False),

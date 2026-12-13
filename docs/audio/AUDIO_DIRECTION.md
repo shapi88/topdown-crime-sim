@@ -85,6 +85,8 @@ Integration notes:
 | Reload | `sfx/sfx_reload.tres` | SFX | One-shot | 0.9 s: mag out, mag in, slide rack. Scale `pitch_scale` to fit each weapon's reload time |
 | Empty trigger | `sfx/sfx_dry_fire.tres` | SFX | One-shot | 0.15 s click, play when firing with an empty magazine |
 | Player hurt | `sfx/sfx_player_hurt.tres` | SFX | One-shot | 0.35 s thump + non-verbal "oof". Throttle to one every 0.25 s |
+| Fists, swing (miss) | `sfx/sfx_fist_swing.tres` | SFX | One-shot | 0.2 s whoosh on every punch |
+| Fists, hit | `sfx/sfx_fist_punch.tres` | SFX | One-shot | 0.25 s thud + slap, on impact (play with the swing) |
 | Button press | `ui/ui_click.tres` | UI | One-shot | Chunky metal tick + square blip |
 | Focus / hover | `ui/ui_focus.tres` | UI | One-shot | Quiet tick, also on controller focus change |
 | Back / cancel | `ui/ui_back.tres` | UI | One-shot | Two descending blips |
@@ -93,6 +95,7 @@ Integration notes:
 | Phone vibration | `ui/ui_phone_vibrate.tres` | UI | One-shot | Two buzzes; pair with `sfx_order_notify` for new customer messages |
 
 Integration notes:
+- Weapon sound mapping in `weapons.tres`: `wpn_fists` uses `sfx_fist_swing` (+ `sfx_fist_punch` on hit), `wpn_pistol` uses `sfx_pistol_shot`, `wpn_shotgun` uses `sfx_shotgun_shot` (once per shot, not per pellet), `wpn_smg` uses `sfx_smg_shot`. `sfx_reload`, `sfx_dry_fire` and `sfx_player_hurt` are shared.
 - Weapon shots: `AudioStreamPlayer2D` on the shooter with `max_distance = 1200` (gunfire must be heard off-screen). Use `play_varied` with pitch ±6 % and volume ±1.5 dB. For the SMG, a pool of 3 players per weapon so rounds overlap instead of cutting each other.
 - NPC/police shots use the same files; the player's own shots can be non-positional at -2 dB so they never pan.
 - Player hurt, reload and dry fire are non-positional (`AudioStreamPlayer`) on the player.
