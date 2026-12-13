@@ -4,7 +4,7 @@
 > **Owner:** Game Designer & Narrative  
 > **Linked to:** [`GDD_MVP.md`](./GDD_MVP.md) §3–4 · [`SYSTEM_DEMOCRACY.md`](./SYSTEM_DEMOCRACY.md) (laws that change these modifiers) · [`SYSTEM_INFLUENCE.md`](./SYSTEM_INFLUENCE.md) · [`SPRINT2_SCOPE.md`](./SPRINT2_SCOPE.md) · Narrator: `docs/narrative/CITY.md` §6 (building names)  
 > **Covers:** Homolander's v0.1.0 feedback points 1 (production from purchased materials), 2 (supply and demand), 3 (more customers), 7 (buildings), plus the producer's combat, health, death and arrest numbers.  
-> **Changelog:** v0.1 (2026-12-13) — first version: materials and grow loop, price formula, customer spawner numbers, NPC density targets, building functions, gun shop, health/death/arrest, rebalanced MVP economy (fixes Narrator contradictions C3 and C13).
+> **Changelog:** v0.1.1 (2026-12-13) — QA review: death drops Heat one Wanted level instead of resetting it, arrest fine scales with carried cash, shotgun damage clarified, SMG ammo 150 WKC per 30. v0.1 (2026-12-13) — first version: materials and grow loop, price formula, customer spawner numbers, NPC density targets, building functions, gun shop, health/death/arrest, rebalanced MVP economy (fixes Narrator contradictions C3 and C13).
 
 **Code IDs are stable.** Existing IDs (`prod_erva`, `prod_ferrugem`, `prod_gelo`, `mat_folha`, `mat_solvente`, `mat_cristal`, `mat_saco`, `upg_*`) do not change. They are save-game keys, not player-facing text. New IDs below use English words. Player-facing names come from translation keys; the engineer adds the new keys to `strings.csv`.
 
@@ -292,8 +292,10 @@ Numbers announced by the producer; use them as written.
 | ID | UI label | Damage | Fire rate | Magazine / max reserve | Price | Ammo | Unlock | Icon |
 | --- | --- | --- | --- | --- | ---: | --- | --- | --- |
 | `wpn_pistol` | `PISTOL` | 25 | 3/s | 12 / 72 | 600 WKC | 12 rounds for 40 WKC | Available from the start | **New icon needed** |
-| `wpn_shotgun` | `SHOTGUN` | 8 pellets × 9, short range | 1.2/s | 6 / 36 | 1,800 WKC | 6 shells for 60 WKC | From in-game day 3 | **New icon needed** |
-| `wpn_smg` | `SMG` | 12 | 10/s | 30 / 180 | 3,500 WKC | 30 rounds for 90 WKC | Requires the Influence Street tier | **New icon needed** |
+| `wpn_shotgun` | `SHOTGUN` | 8 pellets, 9 damage each (max 72 point-blank), short range | 1.2/s | 6 / 36 | 1,800 WKC | 6 shells for 60 WKC | From in-game day 3 | **New icon needed** |
+| `wpn_smg` | `SMG` | 12 | 10/s | 30 / 180 | 3,500 WKC | 30 rounds for 150 WKC | Requires the Influence Street tier | **New icon needed** |
+
+**Balance reference (v0.1.1):** DPS pistol 75 (3.3 WKC/round), shotgun up to 86 point-blank (10 WKC/shell), SMG 120 (5 WKC/round). The SMG hits hardest and its ammo costs the most per round.
 
 Ammo IDs (suggested): `ammo_pistol`, `ammo_shotgun`, `ammo_smg` (UI `AMMO` + weapon icon; no extra icon).
 
@@ -329,19 +331,19 @@ Ammo IDs (suggested): `ammo_pistol`, `ammo_shotgun`, `ammo_smg` (UI `AMMO` + wea
 1. The player wakes at the hospital with **50 HP**.
 2. Loses **all carried product** and **20% of carried cash**, then pays a **150 WKC** bill.
 3. Keeps weapons but **loses the ammo in the magazine** (reserve ammo is kept).
-4. **Heat resets to 0.**
+4. **Heat drops one Wanted level**, to the floor of the level below: Wanted 3 → Heat 60, Wanted 2 → Heat 30, Wanted 1 → Heat 0 (v0.1.1: stops dying on purpose as a cheap Heat wipe).
 5. The stash in Warehouse 4B is safe.
 
 **Arrest ("BUSTED")** (replaces GDD v0.2 §4.3: 20% of cash, minimum 100):
 1. The player wakes at the HPD Station.
-2. Loses **carried product** and **carried weapons**, and pays a **300 WKC** fine.
+2. Loses **carried product** and **carried weapons**, and pays a fine of **300 WKC + 25% of carried cash** (v0.1.1: arrest always costs more than death when carrying a lot of cash).
 3. The car used in the chase is impounded (impound desk, 100 WKC, §5).
 4. Heat resets to 0 (as in Sprint 1).
 5. The stash in Warehouse 4B is safe.
 
 **Edge rule (design addition):** cash never goes negative. If the bill or fine is higher than the cash on hand, cash goes to 0.
 
-**Worked example:** the player dies carrying 1,000 WKC and 8 doses. They lose the 8 doses, then 20% (200 WKC), then pay 150 WKC → **650 WKC** left, 50 HP, Heat 0. If they had been arrested instead: 8 doses and their pistol lost, fine 300 → **700 WKC** left, car impounded.
+**Worked example:** the player dies carrying 1,000 WKC and 8 doses. They lose the 8 doses, then 20% (200 WKC), then pay 150 WKC → **650 WKC** left, 50 HP, Heat 85 → 60. If they had been arrested instead: 8 doses and their pistol lost, fine 300 + 250 = 550 → **450 WKC** left, Heat 0, car impounded.
 
 ---
 
@@ -370,7 +372,7 @@ Syndicate orders: from minute ~15, 1 in 5 orders in the South Quay zone is a Syn
 | Order size | Undefined (1 dose) | 2–10 doses by archetype |
 | Starting kit | 150 WKC, Junker, Warehouse 4B | Same + **2 pots + 2 soil** |
 | Trunk sizes | Whale 30 | **Junker 12, Spark 8, Whale 30** |
-| Arrest | 20% of cash (min 100) | Product + weapons + 300 WKC (§7) |
+| Arrest | 20% of cash (min 100) | Product + weapons + 300 WKC + 25% of carried cash (§7) |
 
 ### 9.2 Progression table — first 45 minutes (expected competent player)
 
