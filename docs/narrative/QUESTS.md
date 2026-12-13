@@ -844,7 +844,7 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 | P-36 | **Three TV channels (MizzleTV, AlarmNews 24, Public Channel One) as media targets** | SYSTEM_INFLUENCE has a single M4 channel. | Media |
 | P-37 | **Democracy mechanics (parties, elections, laws, polling, party flipping) — see DEMOCRACY_NARRATIVE.md** | Narrative-side proposals for SYSTEM_DEMOCRACY.md. | Influence |
 
- — detail (proposed system)
+### 6.1 P-17 Paperwork vs Fraud — detail (proposed system)
 
 | Side | Honest citizens (the paperwork) | Grifters (the fraud) |
 | --- | --- | --- |
