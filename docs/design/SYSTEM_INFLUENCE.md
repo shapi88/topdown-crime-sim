@@ -1,318 +1,318 @@
-# Sistema: Rede de Influência (Corrupção & Poder Político)
+# System: Influence Network (Corruption & Political Power)
 
-> **Versão:** 0.1 (Design — Fase 4, fora do Sprint 1)  
-> **Responsável:** Game Designer & Narrativa  
-> **Ligado a:** [`GDD_MVP.md`](./GDD_MVP.md) (Secção 9) · Sistema de Procura (Heat 0–100) · Economia · Facções  
-> **Estado:** Aprovado pelo Homolander para a Fase 4. Não implementar antes do fecho do MVP.  
-> **v0.2:** Adicionado o subsistema Controlo dos Media (§8) e reforçadas as regras de conteúdo (§6) com as notas de QA.
-
----
-
-## 1. Visão & Objetivo de Design
-
-A **Rede de Influência** é o "segundo império" do jogador: depois de dominar a rua com produção e distribuição, Vasco passa a comprar **pessoas com poder**. O dinheiro sujo deixa de servir só para upgrades e passa a comprar **regras do jogo** (menos patrulhas, leis mais brandas, imunidade temporária).
-
-**Pilares:**
-1. **Dinheiro → Poder → Dinheiro:** cada nível converte capital em vantagens sistémicas que aceleram o loop principal.
-2. **Poder tem custo contínuo:** políticos comprados exigem pagamentos recorrentes (Lealdade) e geram atenção (Exposição). Quanto mais alto, mais caro e mais frágil.
-3. **Queda espetacular possível:** uma rede mal gerida colapsa em cadeia (escândalo → informador → rusga). Isto cria tensão de late-game, não só números a subir.
-4. **Escolhas com peso:** decisões morais mudam reputação, facções disponíveis e o final.
+> **Version:** 0.2 (Design — Phase 4, outside Sprint 1) · English edition  
+> **Owner:** Game Designer & Narrative  
+> **Linked to:** [`GDD_MVP.md`](./GDD_MVP.md) (Section 9) · Wanted System (Heat 0–100) · Economy · Factions  
+> **Status:** Approved by Homolander for Phase 4. Do not implement before the MVP is closed.  
+> **v0.2:** Added the Media Control subsystem (§8) and tightened the content rules (§6) following QA notes.
 
 ---
 
-## 2. Visão Geral dos 4 Níveis
+## 1. Vision & Design Goal
 
-| Nível | Nome | Desbloqueio | Investimento Inicial | Custo Recorrente (por dia in-game) | Ganho Principal | Exposição Base / Contacto |
+The **Influence Network** is the player's "second empire": after taking over the street through production and distribution, Vasco starts buying **people with power**. Dirty money no longer just pays for upgrades; it buys **the rules of the game** (fewer patrols, softer laws, temporary immunity).
+
+**Pillars:**
+1. **Money → Power → Money:** every tier converts capital into systemic advantages that speed up the core loop.
+2. **Power has an ongoing cost:** bought politicians demand recurring payments (Loyalty) and draw attention (Exposure). The higher you go, the more expensive and fragile it gets.
+3. **A spectacular fall is possible:** a badly managed network collapses in a chain reaction (scandal → informant → raid). This creates late-game tension, not just numbers going up.
+4. **Choices that matter:** moral decisions change reputation, available factions and the ending.
+
+---
+
+## 2. Overview of the 4 Tiers
+
+| Tier | Name | Unlock | Upfront Investment | Recurring Cost (per in-game day) | Main Gain | Base Exposure / Contact |
 | :---: | --- | --- | ---: | ---: | --- | :---: |
-| **1** | **Rua** | Fim do MVP (Dono das Docas) | 500 WKC / agente | 75 WKC / agente | −Heat, avisos de rusga | +2 / dia |
-| **2** | **Câmara Municipal** | 3 agentes comprados + 25.000 WKC capital | 8.000 WKC / contacto | 600 WKC / contacto | Lavagem via negócios de fachada, −patrulhas por zona | +5 / dia |
-| **3** | **Parlamento** | 2 contactos na Câmara + 1 fachada ativa + 150.000 WKC lavados | 60.000 WKC / deputado ou lobista | 4.000 WKC / contacto | Leis que alteram a economia, esquema de documentos falsos | +10 / dia |
-| **4** | **Governo** | 3 leis aprovadas + Exposição < 40 | 400.000 WKC (ministro) | 25.000 WKC | Imunidade temporária, contratos viciados, operações contra rivais | +18 / dia |
+| **1** | **Street** | End of MVP (Dockmaster) | 500 WKC / officer | 75 WKC / officer | −Heat, raid warnings | +2 / day |
+| **2** | **City Hall** | 3 officers bought + 25,000 WKC capital | 8,000 WKC / contact | 600 WKC / contact | Laundering through front businesses, −patrols per zone | +5 / day |
+| **3** | **Parliament** | 2 City Hall contacts + 1 active front + 150,000 WKC laundered | 60,000 WKC / MP or lobbyist | 4,000 WKC / contact | Laws that change the economy, fake documents scheme | +10 / day |
+| **4** | **Government** | 3 laws passed + Exposure < 40 | 400,000 WKC (minister) | 25,000 WKC | Temporary immunity, rigged contracts, operations against rivals | +18 / day |
 
-> **Nota de escala:** 1 dia in-game = 8 min reais (GDD §2). Os valores pressupõem que, na Fase 4, o jogador fatura 5.000–20.000 WKC/dia nos bairros 2–4. Os números são alvos iniciais para afinar com o QA.
+> **Scale note:** 1 in-game day = 8 real minutes (GDD §2). Values assume that in Phase 4 the player earns 5,000–20,000 WKC/day across districts 2–4. Numbers are initial targets to tune with QA.
 
 ---
 
-## 3. Detalhe por Nível
+## 3. Tier Details
 
-### 3.1 Nível 1 — Rua (Polícias de Patrulha)
+### 3.1 Tier 1 — Street (Patrol Officers)
 
-**Fantasia:** "O agente Sousa olha para o lado quando passas."
+**Fantasy:** "Officer Sousa looks the other way when you drive by."
 
-| Ação | Custo | Efeito |
+| Action | Cost | Effect |
 | --- | ---: | --- |
-| Comprar agente de patrulha (até 5 por bairro) | 500 WKC + 75 WKC/dia | A patrulha dele ignora vendas a nível 0; o Heat ganho na sua rota é reduzido em **−30%** |
-| Suborno de emergência (durante perseguição Nv. 1) | 200 WKC | Limpa o Nível 1 instantaneamente se o agente comprado estiver perto |
-| Aviso de rusga | Incluído | Mensagem no telemóvel 60 s antes de uma rusga ao esconderijo; dá tempo para mudar o stock |
+| Buy a patrol officer (up to 5 per district) | 500 WKC + 75 WKC/day | Their patrol ignores sales at level 0; Heat gained on their route is reduced by **−30%** |
+| Emergency bribe (during a Lv. 1 chase) | 200 WKC | Clears Level 1 instantly if the bought officer is nearby |
+| Raid warning | Included | Phone message 60 s before a hideout raid; gives time to move stock |
 
-- **Ganho estimado:** −25 a −40% no Heat médio diário e quase zero confiscos por rusga.
-- **Risco:** se um agente comprado for apanhado (evento de Exposição), passa a **testemunha** e aumenta o Heat base do bairro em +10 durante 3 dias.
+- **Estimated gain:** −25 to −40% average daily Heat and almost no raid confiscations.
+- **Risk:** if a bought officer is caught (Exposure event), they become a **witness** and raise the district's base Heat by +10 for 3 days.
 
-### 3.2 Nível 2 — Câmara Municipal (Vereadores & Fiscais)
+### 3.2 Tier 2 — City Hall (Councillors & Inspectors)
 
-**Fantasia:** "A tua lavandaria tem licença, alvará e inspeções em dia."
+**Fantasy:** "Your laundromat has its licence, its permit and its inspections all up to date."
 
-| Contacto | Custo | Efeito |
+| Contact | Cost | Effect |
 | --- | ---: | --- |
-| **Fiscal de Licenciamento** | 8.000 WKC + 600 WKC/dia | Permite abrir **negócios de fachada** sem inspeções aleatórias |
-| **Vereador do Urbanismo** | 12.000 WKC + 900 WKC/dia | Escolhe 1 zona do bairro com **−40% de patrulhas** (obras, "reordenamento de trânsito") |
-| **Vereador da Segurança** | 15.000 WKC + 1.100 WKC/dia | Atrasa as rusgas em +1 dia; reduz o Nível 3 de procura para 2 dentro do bairro |
+| **Licensing Inspector** | 8,000 WKC + 600 WKC/day | Lets you open **front businesses** without random inspections |
+| **Urban Planning Councillor** | 12,000 WKC + 900 WKC/day | Pick 1 zone in the district with **−40% patrols** ("roadworks", "traffic rerouting") |
+| **Public Safety Councillor** | 15,000 WKC + 1,100 WKC/day | Delays raids by +1 day; caps Wanted Level 3 at 2 inside the district |
 
-**Negócios de Fachada (lavagem de dinheiro):**
+**Front Businesses (money laundering):**
 
-| Fachada | Compra | Capacidade de Lavagem / dia | Taxa de "Limpeza" | Exposição extra |
+| Front | Purchase | Laundering Capacity / day | "Clean" Rate | Extra Exposure |
 | --- | ---: | ---: | :---: | :---: |
-| Lavandaria "Espuma Fina" | 20.000 WKC | 3.000 WKC | 85% | +1/dia |
-| Oficina "Chapa & Pintura" | 35.000 WKC | 6.000 WKC | 80% | +2/dia |
-| Restaurante "Maré Alta" | 60.000 WKC | 12.000 WKC | 75% | +3/dia |
+| "Espuma Fina" Laundromat | 20,000 WKC | 3,000 WKC | 85% | +1/day |
+| "Chapa & Pintura" Body Shop | 35,000 WKC | 6,000 WKC | 80% | +2/day |
+| "Maré Alta" Restaurant | 60,000 WKC | 12,000 WKC | 75% | +3/day |
 
-- O dinheiro sujo acima de **50.000 WKC não lavado** dá **+1 Exposição por cada 10.000 WKC** por dia ("estilo de vida suspeito").
-- Dinheiro lavado é exigido para comprar contactos do Nível 3 e 4 (políticos não aceitam malas de notas).
+- Dirty money above **50,000 WKC unlaundered** adds **+1 Exposure per 10,000 WKC** per day ("suspicious lifestyle").
+- Laundered money is required to buy Tier 3 and 4 contacts (politicians don't take suitcases of cash).
 
-### 3.3 Nível 3 — Parlamento (Deputados & Lobistas)
+### 3.3 Tier 3 — Parliament (MPs & Lobbyists)
 
-**Fantasia:** "Já não fugimos à lei. Escrevemos a lei."
+**Fantasy:** "We don't dodge the law any more. We write it."
 
-| Contacto | Custo | Efeito |
+| Contact | Cost | Effect |
 | --- | ---: | --- |
-| **Lobista** | 60.000 WKC + 4.000 WKC/dia | +25% de hipótese de aprovação de leis; desbloqueia o esquema de documentos |
-| **Deputado da Bancada** | 90.000 WKC + 6.000 WKC/dia | Cada deputado dá 1 "voto" para aprovar leis |
-| **Financiamento de Campanha** (evento eleitoral) | 50.000–200.000 WKC | Mantém os deputados no cargo após uma eleição |
+| **Lobbyist** | 60,000 WKC + 4,000 WKC/day | +25% chance of passing laws; unlocks the documents scheme |
+| **Backbench MP** | 90,000 WKC + 6,000 WKC/day | Each MP provides 1 "vote" to pass laws |
+| **Campaign Funding** (election event) | 50,000–200,000 WKC | Keeps your MPs in office after an election |
 
-**Leis Compráveis** (cada uma precisa de 2–3 votos e de um custo de aprovação):
+**Purchasable Laws** (each needs 2–3 votes and a passage cost):
 
-| Lei | Custo de aprovação | Efeito no Jogo | Exposição ao aprovar |
+| Law | Passage Cost | In-Game Effect | Exposure on Passage |
 | --- | ---: | --- | :---: |
-| *Redução do Orçamento Policial* | 120.000 WKC | −20% de patrulhas em toda a cidade; Nível 3 chega 25% mais tarde | +15 |
-| *Despenalização Parcial* | 150.000 WKC | Multa de detenção desce de 20% para 10%; confisco reduzido a 50% | +20 |
-| *Benefício Fiscal Portuário* | 100.000 WKC | −25% no custo das matérias-primas compradas no Cais | +10 |
-| *Lei das Concessões* | 180.000 WKC | Fachadas lavam +50% por dia | +18 |
+| *Police Budget Cut* | 120,000 WKC | −20% patrols city-wide; Level 3 arrives 25% later | +15 |
+| *Partial Decriminalisation* | 150,000 WKC | Arrest fine drops from 20% to 10%; confiscation reduced to 50% | +20 |
+| *Harbor Tax Break* | 100,000 WKC | −25% on raw materials bought at the Quay | +10 |
+| *Concessions Act* | 180,000 WKC | Fronts launder +50% per day | +18 |
 
-**Esquema de Vistos & Documentos Falsos** (alto lucro, alto risco):
-- **Requisito:** Lobista ativo + contacto num gabinete (evento de história).
-- **Loop:** comprar "pacotes de documentação" (10.000 WKC) → processar via contacto (1 dia) → vender a redes de clientes empresariais por 25.000–40.000 WKC.
-- **Risco:** cada lote dá **+8 Exposição** e tem **10% de hipótese** de despoletar uma investigação da Unidade Anticorrupção (UAC).
-- **Restrição de conteúdo:** os documentos são vendidos a empresas de fachada, evasores fiscais e figuras do crime organizado (estilo "passaportes dourados"). **Nunca** envolvem a exploração ou o transporte de pessoas. Ver §6.
+**Visas & Fake Documents Scheme** (high profit, high risk):
+- **Requirement:** Active Lobbyist + a contact in a government office (story event).
+- **Loop:** buy "documentation packages" (10,000 WKC) → process through the contact (1 day) → sell to networks of business clients for 25,000–40,000 WKC.
+- **Risk:** each batch adds **+8 Exposure** and has a **10% chance** of triggering an investigation by the Anti-Corruption Unit (ACU).
+- **Content restriction:** documents are sold to shell companies, tax dodgers and organised-crime figures ("golden passport" style). They **never** involve the exploitation or transport of people. See §6.
 
-### 3.4 Nível 4 — Governo (Ministro Comprado)
+### 3.4 Tier 4 — Government (Bought Minister)
 
-**Fantasia:** "O ministro atende as tuas chamadas antes das do primeiro-ministro."
+**Fantasy:** "The minister takes your calls before the prime minister's."
 
-| Benefício | Custo de Uso | Cooldown | Efeito |
+| Benefit | Cost per Use | Cooldown | Effect |
 | --- | ---: | :---: | --- |
-| **Imunidade Temporária** | 50.000 WKC | 3 dias | O Nível de Procura fica bloqueado em 0 durante 1 dia in-game (8 min reais) |
-| **Contrato Público Viciado** | 30.000 WKC de "comissão" | 2 dias | Rende 120.000–200.000 WKC lavados (obras no porto, frotas, segurança privada) |
-| **Operação contra Rival** | 80.000 WKC | 5 dias | A polícia faz uma rusga a um território de facção rival; o território fica disputável |
-| **Arquivamento de Processo** | 100.000 WKC | 1 por campanha | Remove uma investigação ativa da UAC e −30 de Exposição |
+| **Temporary Immunity** | 50,000 WKC | 3 days | Wanted Level locked at 0 for 1 in-game day (8 real minutes) |
+| **Rigged Public Contract** | 30,000 WKC "commission" | 2 days | Yields 120,000–200,000 WKC laundered (harbor works, fleets, private security) |
+| **Operation Against a Rival** | 80,000 WKC | 5 days | Police raid a rival faction's territory; the territory becomes contestable |
+| **Case Dismissal** | 100,000 WKC | 1 per campaign | Removes one active ACU investigation and −30 Exposure |
 
-- **Custo recorrente:** 25.000 WKC/dia. Atrasar 2 dias seguidos põe o ministro em **modo "Desconfiado"**.
-- **Fim de jogo:** chegar ao Nível 4 com Exposição < 40 durante 7 dias desbloqueia o final **"O Estado Sou Eu"** (ver §5.3).
+- **Recurring cost:** 25,000 WKC/day. Missing 2 days in a row puts the minister into **"Suspicious" mode**.
+- **Endgame:** reaching Tier 4 with Exposure < 40 for 7 days unlocks the **"I Am the State"** ending (see §5.3).
 
 ---
 
-## 4. Sistemas de Equilíbrio
+## 4. Balancing Systems
 
-### 4.1 Exposição (0–100) — Medidor Global
+### 4.1 Exposure (0–100) — Global Meter
 
-A Exposição é o "Heat político" e soma-se ao Heat de rua do GDD. Mede quanto a imprensa, a UAC e a opinião pública sabem.
+Exposure is the "political Heat" and stacks on top of the street Heat from the GDD. It measures how much the press, the ACU and public opinion know.
 
-**Fontes de Exposição:**
-- Custo base diário por contacto ativo (tabela §2).
-- Leis aprovadas, lotes de documentos, contratos viciados (valores acima).
-- Dinheiro sujo não lavado acima de 50.000 WKC.
-- Detenções do jogador ou de corredores (+5 cada).
-- Escândalos aleatórios (+10 a +25).
+**Exposure sources:**
+- Base daily cost per active contact (table §2).
+- Laws passed, document batches, rigged contracts (values above).
+- Unlaundered dirty money above 50,000 WKC.
+- Arrests of the player or runners (+5 each).
+- Random scandals (+10 to +25).
 
-**Redução de Exposição:**
-- Decaimento natural de **−3/dia** sem novas ações políticas.
-- Doações a causas públicas (fachada de benfeitor): 10.000 WKC = −5.
-- Comprar o silêncio de um jornalista: 15.000 WKC = −10 (mas risco de chantagem).
-- Sacrificar um contacto (entregá-lo à UAC): −20, mas perde-se o contacto e a Lealdade de toda a rede cai −15.
+**Reducing Exposure:**
+- Natural decay of **−3/day** with no new political actions.
+- Donations to public causes (benefactor front): 10,000 WKC = −5.
+- Buying a journalist's silence: 15,000 WKC = −10 (but blackmail risk).
+- Sacrificing a contact (handing them to the ACU): −20, but the contact is lost and the whole network's Loyalty drops −15.
 
-**Curva de Exposição & Consequências:**
+**Exposure Curve & Consequences:**
 
-| Exposição | Estado | Consequências |
+| Exposure | State | Consequences |
 | :---: | --- | --- |
-| **0–19** | Invisível | Nenhuma |
-| **20–39** | Rumores | Artigos no jornal da cidade; +10% de custo nos novos contactos |
-| **40–59** | Investigação | A UAC abre um processo; 5%/dia de hipótese de um contacto do Nv. 1–2 ser detido; o Nível 4 fica bloqueado |
-| **60–79** | Escândalo | 15%/dia de hipótese de perder um contacto do Nv. 2–3; leis aprovadas podem ser revogadas (1 por semana); Heat base +15 em todos os bairros |
-| **80–100** | Colapso | Evento **"Operação Mãos Sujas"**: rusga a todas as fachadas, congelamento de 50% do dinheiro lavado e perda de todos os contactos com Lealdade < 50 |
+| **0–19** | Invisible | None |
+| **20–39** | Rumours | Articles in the city paper; +10% cost on new contacts |
+| **40–59** | Investigation | The ACU opens a case; 5%/day chance of a Tier 1–2 contact being arrested; Tier 4 is locked |
+| **60–79** | Scandal | 15%/day chance of losing a Tier 2–3 contact; passed laws can be repealed (1 per week); base Heat +15 in all districts |
+| **80–100** | Collapse | **"Operation Dirty Hands"** event: raid on every front, 50% of laundered money frozen and loss of every contact with Loyalty < 50 |
 
-**Curva-alvo por nível** (jogador competente, sem descontrolo):
+**Target curve per tier** (competent player, no runaway):
 
-| Nível | Exposição média esperada | Pico típico |
+| Tier | Expected Average Exposure | Typical Peak |
 | :---: | :---: | :---: |
-| 1 — Rua | 5–15 | 25 |
-| 2 — Câmara | 15–30 | 40 |
-| 3 — Parlamento | 30–50 | 65 |
-| 4 — Governo | 40–60 (requer gestão ativa) | 80 |
+| 1 — Street | 5–15 | 25 |
+| 2 — City Hall | 15–30 | 40 |
+| 3 — Parliament | 30–50 | 65 |
+| 4 — Government | 40–60 (requires active management) | 80 |
 
-A ideia é que **cada nível empurre o jogador para cima da curva**, obrigando-o a gastar em controlo de Exposição. No Nível 4 a tensão é constante.
+The idea is that **each tier pushes the player up the curve**, forcing them to spend on Exposure control. At Tier 4 the tension is constant.
 
-### 4.2 Lealdade (0–100) — Por Contacto
+### 4.2 Loyalty (0–100) — Per Contact
 
-Cada político ou agente tem a sua Lealdade, visível na **Agenda** (menu do telemóvel).
+Each politician or officer has their own Loyalty, shown in the **Contacts** app (phone menu).
 
-| Evento | Variação |
+| Event | Change |
 | --- | :---: |
-| Pagamento recorrente em dia | +2 |
-| Bónus/presente (10% do custo inicial) | +10 |
-| Pagamento em falta (por dia) | −15 |
-| Exposição ≥ 60 | −5/dia para todos |
-| Outro contacto da rede foi detido | −10 |
-| Ameaça/chantagem pelo jogador | +20 imediato, −2/dia permanente (medo, não lealdade) |
+| Recurring payment on time | +2 |
+| Bonus/gift (10% of upfront cost) | +10 |
+| Missed payment (per day) | −15 |
+| Exposure ≥ 60 | −5/day for everyone |
+| Another network contact was arrested | −10 |
+| Threat/blackmail by the player | +20 immediately, −2/day permanently (fear, not loyalty) |
 
-**Limiares:**
-- **≥ 70 Leal:** benefícios a 100%; avisa o jogador de investigações.
-- **40–69 Hesitante:** benefícios a 75%; pede aumentos (+20% do custo recorrente).
-- **20–39 Desconfiado:** benefícios a 50%; 10%/dia de hipótese de exigir pagamento extra sob ameaça.
-- **< 20 Informador:** passa a colaborar com a UAC. **+25 Exposição imediata**, e no dia seguinte há uma rusga a uma fachada ou ao esconderijo associado. O jogador pode tentar recuperá-lo com um pagamento de 3× o custo inicial, ou "cortar o laço" (escolha moral, §4.3).
+**Thresholds:**
+- **≥ 70 Loyal:** benefits at 100%; warns the player of investigations.
+- **40–69 Hesitant:** benefits at 75%; asks for raises (+20% of recurring cost).
+- **20–39 Suspicious:** benefits at 50%; 10%/day chance of demanding an extra payment under threat.
+- **< 20 Informant:** starts cooperating with the ACU. **+25 Exposure immediately**, and the next day a front or the associated hideout is raided. The player can try to win them back with a payment of 3× the upfront cost, or "cut ties" (moral choice, §4.3).
 
-### 4.3 Escolhas Morais
+### 4.3 Moral Choices
 
-Cada escolha mexe em **Reputação de Rua**, **Reputação Pública** e no **Final** (contador interno de Consciência: −100 a +100).
+Each choice affects **Street Reputation**, **Public Reputation** and the **Ending** (internal Conscience counter: −100 to +100).
 
-| Situação | Opção A | Opção B | Opção C |
+| Situation | Option A | Option B | Option C |
 | --- | --- | --- | --- |
-| Jornalista investiga a rede | **Subornar** (15.000 WKC, Exposição −10, Consciência 0) | **Intimidar** (Exposição −5, Consciência −15, risco de ela publicar tudo: +30) | **Dar-lhe uma pista sobre um rival** (Exposição −15, Consciência +5, facção rival hostil) |
-| Contacto passou a informador | **Recuperá-lo** (3× custo) | **Entregá-lo à UAC** (Exposição −20, Lealdade da rede −15) | **Fazê-lo desaparecer da cidade** (bilhete só de ida + nova identidade; Consciência −10) |
-| Rede rival de tráfico de pessoas descoberta (§6) | **Desmantelar** | **Denunciar à polícia** | **Ignorar** |
-| Contrato viciado num hospital | **Aceitar** (+200.000 WKC, Consciência −25) | **Recusar** (Lealdade do ministro −10) | **Desviar só metade** (+100.000 WKC, Consciência −10) |
+| A journalist investigates the network | **Bribe** (15,000 WKC, Exposure −10, Conscience 0) | **Intimidate** (Exposure −5, Conscience −15, risk she publishes everything: +30) | **Feed her a lead on a rival** (Exposure −15, Conscience +5, rival faction turns hostile) |
+| A contact has become an informant | **Win them back** (3× cost) | **Hand them to the ACU** (Exposure −20, network Loyalty −15) | **Make them leave town** (one-way ticket + new identity; Conscience −10) |
+| Rival human-trafficking network discovered (§6) | **Dismantle** | **Report to the police** | **Ignore** |
+| Rigged contract at a hospital | **Accept** (+200,000 WKC, Conscience −25) | **Refuse** (minister Loyalty −10) | **Skim only half** (+100,000 WKC, Conscience −10) |
 
-> **Nota de tom:** sem violência gráfica nestas escolhas. A consequência é sobretudo mecânica e narrativa (diálogos, jornal, final).
-
----
-
-## 5. Integração com o Resto do Jogo
-
-### 5.1 Ligação ao Sistema de Procura (GDD §4)
-- **Heat diário efetivo** = Heat de rua × (1 − reduções da Rede) + (Exposição ÷ 10).
-- Os níveis de procura continuam a ser 1–3 no MVP. Na Fase 4 sobem até 5 e a Rede de Influência é a principal forma de os conter.
-
-### 5.2 Interface (para Arte 2D & Engenheiro)
-- **App "Agenda" no telemóvel:** lista de contactos com retrato, nível, Lealdade (barra), próximo pagamento e botões *Pagar / Bónus / Pedir favor*.
-- **Medidor de Exposição:** barra fina no HUD por baixo das estrelas de procura, só visível a partir do Nível 1 da Rede.
-- **Jornal "Correio da Bruma":** ecrã de manchetes diário que comunica escândalos, leis aprovadas e eleições.
-
-### 5.3 Finais (Influenciados pela Rede)
-1. **"O Estado Sou Eu":** Nível 4, Exposição < 40 por 7 dias. Vasco governa a cidade a partir da sombra (Consciência ≤ 0).
-2. **"Padrinho Benfeitor":** Nível 4 + Consciência ≥ 50 + rede de tráfico rival desmantelada. Vasco usa o poder para "limpar" a cidade à sua maneira.
-3. **"Mãos Sujas":** Exposição chega a 100 com o Nível 3 ou 4 ativo. Vasco é julgado num mega-processo; epílogo na prisão ou em fuga.
-4. **"Saída Limpa":** a qualquer momento após o Nível 2, o jogador pode vender a rede e fugir com o dinheiro lavado (pontuação baseada no total lavado).
-
-### 5.4 Dados para o Engenheiro
-Guardar em `game/data/influence/` como `Resource` (`.tres`) ou JSON:
-- `contacts.json` (id, nível, custo inicial, custo diário, efeito, exposição/dia)
-- `laws.json` (id, votos necessários, custo, efeito, exposição)
-- `fronts.json` (id, custo, capacidade/dia, taxa de limpeza, exposição/dia)
-- `moral_events.json` (id, gatilho, opções, efeitos)
-
-**Autoload sugerido:** `InfluenceNetwork` com sinais `exposure_changed(value)`, `contact_loyalty_changed(id, value)`, `contact_turned_informant(id)`, `law_passed(id)`.
+> **Tone note:** no graphic violence in these choices. The consequence is mainly mechanical and narrative (dialogue, newspaper, ending).
 
 ---
 
-## 6. Restrições de Conteúdo (Steam & Classificação Etária)
+## 5. Integration with the Rest of the Game
 
-Regras **obrigatórias** para todos os departamentos (narrativa, arte, áudio, código):
+### 5.1 Link to the Wanted System (GDD §4)
+- **Effective daily Heat** = street Heat × (1 − Network reductions) + (Exposure ÷ 10).
+- Wanted levels stay at 1–3 in the MVP. In Phase 4 they go up to 5, and the Influence Network becomes the main way to contain them.
 
-1. **O jogador nunca lucra com tráfico de pessoas.** Não existe produto, contrato, missão ou upgrade que lhe dê dinheiro com a exploração ou o transporte de pessoas.
-2. **Tráfico de pessoas só existe como atividade da facção rival "Os Correntes"** (Bairro 3, pós-MVP), sempre apresentado como algo condenável.
-3. **O jogador pode desmantelar ou ignorar essa rede:**
-   - **Desmantelar** (arco de missões: investigar → sabotar → libertar e entregar provas): Reputação Pública +25, Consciência +30, a facção "Os Correntes" desaparece e é condição do final "Padrinho Benfeitor".
-   - **Denunciar à polícia:** Reputação Pública +10, Consciência +15, mas expõe o jogador (+10 Exposição).
-   - **Ignorar:** a facção cresce e controla mais território; Consciência −20; fecha o final "Padrinho Benfeitor".
-4. **Sempre fora do ecrã.** O tráfico de pessoas é contado só por texto (relatórios, mensagens, manchetes do "Correio da Bruma", diálogos) e pelas consequências no mundo. **Não há vítimas jogáveis, não há vítimas como NPC interativo, não há cenas, cutscenes, sprites nem áudio que representem o ato ou o abuso.** O arco "Desmantelar" decorre em locais vazios (escritórios, armazéns de documentação) e termina com a entrega de provas, nunca com cenas de resgate explícitas.
-5. **O esquema de documentos falsos é claramente fictício:** vistos de investimento, licenças e identidades da república fictícia de Porto-Bruma, com nomes, selos e formatos inventados. Nunca se usam documentos, instituições ou formatos reais, e o esquema é sempre fraude administrativa e financeira, nunca ligado à exploração de pessoas.
-6. **Declaração de conteúdo:** o tema tem de ser declarado no questionário de conteúdo da Steam e considerado nas classificações PEGI/ESRB (a gerir pelo QA na checklist de lançamento).
-7. A corrupção, as figuras políticas e os media são **ficcionais e satíricas** (cidade fictícia de Porto-Bruma). Sem partidos, políticos, jornalistas, meios de comunicação ou instituições reais.
+### 5.2 Interface (for 2D Art & the Engineer)
+- **"Contacts" phone app:** list of contacts with portrait, tier, Loyalty (bar), next payment and *Pay / Bonus / Ask a favour* buttons.
+- **Exposure meter:** thin bar in the HUD below the wanted stars, only visible from Network Tier 1 onwards.
+- **"Correio da Bruma" newspaper:** daily headline screen that communicates scandals, passed laws and elections.
+
+### 5.3 Endings (Influenced by the Network)
+1. **"I Am the State":** Tier 4, Exposure < 40 for 7 days. Vasco rules the city from the shadows (Conscience ≤ 0).
+2. **"Benefactor Godfather":** Tier 4 + Conscience ≥ 50 + rival trafficking network dismantled. Vasco uses his power to "clean up" the city his own way.
+3. **"Dirty Hands":** Exposure hits 100 with Tier 3 or 4 active. Vasco is tried in a mega-trial; epilogue in prison or on the run.
+4. **"Clean Exit":** at any point after Tier 2, the player can sell off the network and flee with the laundered money (score based on total laundered).
+
+### 5.4 Data for the Engineer
+Store under `game/data/influence/` as `Resource` (`.tres`) or JSON:
+- `contacts.json` (id, tier, upfront cost, daily cost, effect, exposure/day)
+- `laws.json` (id, votes required, cost, effect, exposure)
+- `fronts.json` (id, cost, capacity/day, clean rate, exposure/day)
+- `moral_events.json` (id, trigger, options, effects)
+
+**Suggested autoload:** `InfluenceNetwork` with signals `exposure_changed(value)`, `contact_loyalty_changed(id, value)`, `contact_turned_informant(id)`, `law_passed(id)`.
 
 ---
 
-## 7. Plano de Implementação (Fase 4)
+## 6. Content Restrictions (Steam & Age Rating)
 
-| Etapa | Âmbito | Dependências |
+**Mandatory** rules for every department (narrative, art, audio, code):
+
+1. **The player never profits from human trafficking.** There is no product, contract, mission or upgrade that earns them money from the exploitation or transport of people.
+2. **Human trafficking exists only as an activity of the rival faction "Os Correntes"** (District 3, post-MVP), always presented as reprehensible.
+3. **The player can dismantle or ignore that network:**
+   - **Dismantle** (mission arc: investigate → sabotage → free people and hand over evidence): Public Reputation +25, Conscience +30, "Os Correntes" disappears and it is a condition for the "Benefactor Godfather" ending.
+   - **Report to the police:** Public Reputation +10, Conscience +15, but exposes the player (+10 Exposure).
+   - **Ignore:** the faction grows and controls more territory; Conscience −20; locks out the "Benefactor Godfather" ending.
+4. **Always off-screen.** Human trafficking is conveyed only through text (reports, messages, "Correio da Bruma" headlines, dialogue) and through consequences in the world. **No playable victims, no victims as interactive NPCs, no scenes, cutscenes, sprites or audio depicting the act or the abuse.** The "Dismantle" arc takes place in empty locations (offices, document warehouses) and ends with the handover of evidence, never with explicit rescue scenes.
+5. **The fake documents scheme is clearly fictional:** investment visas, licences and identities of the fictional republic of Porto-Bruma, with invented names, seals and formats. Real documents, institutions or formats are never used, and the scheme is always administrative and financial fraud, never linked to the exploitation of people.
+6. **Content declaration:** the theme must be declared in the Steam content survey and taken into account for PEGI/ESRB ratings (managed by QA in the launch checklist).
+7. Corruption, political figures and the media are **fictional and satirical** (fictional city of Porto-Bruma). No real parties, politicians, journalists, media outlets or institutions.
+
+---
+
+## 7. Implementation Plan (Phase 4)
+
+| Step | Scope | Dependencies |
 | --- | --- | --- |
-| 4.1 | Nível 1 (Rua) + medidor de Exposição + app Agenda | Sistema de Procura estável (MVP) |
-| 4.2 | Nível 2 (Câmara) + negócios de fachada + dinheiro sujo vs. lavado | Bairro 2 (Baixa) |
-| 4.3 | Nível 3 (Parlamento) + leis + esquema de documentos + eleições | Jornal "Correio da Bruma" |
-| 4.4 | Nível 4 (Governo) + finais + escolhas morais completas | Arco narrativo da facção "Os Correntes" |
+| 4.1 | Tier 1 (Street) + Exposure meter + Contacts app | Stable Wanted System (MVP) |
+| 4.2 | Tier 2 (City Hall) + front businesses + dirty vs. laundered money | District 2 (Downtown) |
+| 4.3 | Tier 3 (Parliament) + laws + documents scheme + elections | "Correio da Bruma" newspaper |
+| 4.4 | Tier 4 (Government) + endings + full moral choices | "Os Correntes" faction story arc |
 
-**Métricas de balanceamento para o QA:**
-- Tempo médio para chegar ao Nível 4: **8–12 horas** de jogo.
-- Percentagem de partidas que colapsam (Exposição 100) na primeira tentativa no Nível 3/4: alvo de **25–35%**. Deve ser possível, mas evitável.
-- Custo recorrente total da rede no Nível 4: **40–60% da faturação diária**, para obrigar a escolhas.
+**Balancing metrics for QA:**
+- Average time to reach Tier 4: **8–12 hours** of play.
+- Share of runs that collapse (Exposure 100) on the first attempt at Tier 3/4: target **25–35%**. It should be possible, but avoidable.
+- Total recurring network cost at Tier 4: **40–60% of daily revenue**, to force choices.
 
 ---
 
-## 8. Subsistema: Controlo dos Media
+## 8. Subsystem: Media Control
 
-**Fantasia:** "Quem controla as manchetes controla a Exposição."
+**Fantasy:** "Whoever controls the headlines controls Exposure."
 
-### 8.1 Requisito & Acesso
-- Só fica disponível com **pelo menos 1 político comprado** (Nível 2 ou superior, ou seja, um contacto na Câmara Municipal). O político faz a ponte para os jornalistas; sem ele, não há contactos de media na Agenda.
-- Cada jornalista comprado aparece na app **Agenda** com a sua própria Lealdade (regras de §4.2) e um indicador de prazo de promessa, se existir.
+### 8.1 Requirement & Access
+- Only available with **at least 1 bought politician** (Tier 2 or above, i.e. a City Hall contact). The politician is the bridge to the journalists; without one, there are no media contacts in the Contacts app.
+- Each bought journalist appears in the **Contacts** app with their own Loyalty (rules in §4.2) and a promise deadline indicator, if any.
 
-### 8.2 Formas de Suborno
+### 8.2 Bribe Types
 
-| Forma | Custo inicial | Custo recorrente | Prazo | Vantagem | Risco |
+| Type | Upfront Cost | Recurring Cost | Deadline | Advantage | Risk |
 | --- | --- | --- | --- | --- | --- |
-| **Dinheiro** | Alto (tabela §8.3) | Sim, diário | Nenhum | Imediato e estável | Pesa no custo da rede; pagamento em falta baixa a Lealdade (−15/dia) |
-| **Promessa de cargo** (assessoria, administração pública, cargo político) | 10–20% do custo em dinheiro | Nenhum até ao prazo | Sim (tabela §8.3) | Barata no início | Por cumprir no prazo = **Denunciante** (§8.5) |
+| **Cash** | High (table §8.3) | Yes, daily | None | Immediate and stable | Weighs on network cost; missed payment lowers Loyalty (−15/day) |
+| **Promise of a post** (advisor, public administration, political office) | 10–20% of the cash cost | None until the deadline | Yes (table §8.3) | Cheap at first | Not fulfilled by the deadline = **Whistleblower** (§8.5) |
 
-**Cumprir uma promessa** exige ter o contacto político certo ativo no dia do prazo e pagar o **Custo de Nomeação** (o político "arranja" o cargo). Cumprida, o jornalista fica com Lealdade 80 e passa a custo recorrente reduzido (50% do valor em dinheiro).
+**Fulfilling a promise** requires having the right political contact active on the deadline day and paying the **Appointment Cost** (the politician "arranges" the post). Once fulfilled, the journalist goes to Loyalty 80 and switches to a reduced recurring cost (50% of the cash value).
 
-### 8.3 Progressão por Nível de Media
+### 8.3 Progression by Media Tier
 
-| Nível | Meio | Requisito político | Suborno em dinheiro (inicial + diário) | Promessa de cargo: custo inicial / prazo / nomeação | Enterrar notícia | Publicar escândalo |
+| Tier | Outlet | Political Requirement | Cash Bribe (upfront + daily) | Promise of a Post: upfront cost / deadline / appointment | Bury a Story | Publish a Scandal |
 | :---: | --- | --- | --- | --- | --- | --- |
-| **M1** | **Blogue local** "Bruma Sem Filtro" | 1 contacto Câmara | 3.000 WKC + 150 WKC/dia | 500 WKC / 5 dias / cargo de assessor municipal: 4.000 WKC | −5 Exposição (cooldown 1 dia) | Rival local: −10 Lealdade num contacto rival ou −5 reputação de facção |
-| **M2** | **Jornal de bairro** "Correio da Bruma" | 1 contacto Câmara | 12.000 WKC + 600 WKC/dia | 2.000 WKC / 7 dias / cargo na junta: 15.000 WKC | −10 (cooldown 2 dias) | Vereador rival cai em 3 dias; facção perde 1 ponto de território |
-| **M3** | **Rádio** "Rádio Estuário FM" | 1 deputado (Nível 3) | 45.000 WKC + 2.500 WKC/dia | 8.000 WKC / 10 dias / cargo em empresa pública: 60.000 WKC | −18 (cooldown 3 dias) | Revoga 1 lei de um rival ou anula 1 voto parlamentar inimigo |
-| **M4** | **Canal de TV** "BrumaTV" | 2 deputados ou 1 lobista + 1 deputado | 150.000 WKC + 8.000 WKC/dia | 25.000 WKC / 14 dias / cargo de secretário de Estado: 200.000 WKC | −30 (cooldown 5 dias) | Derruba um político rival de qualquer nível; facção rival +Heat policial durante 3 dias |
-| **M5 (Endgame)** | **Compra do Grupo de Media** "Grupo Farol" | Ministro comprado (Nível 4) | Compra única: 1.500.000 WKC + custos operacionais 20.000 WKC/dia | Não aplicável | **−3 Exposição/dia passiva** + "Enterrar" sem cooldown (máx. 1 por dia, −20) | Escândalos ilimitados (1 por dia); jornalistas incorruptíveis deixam de ter onde publicar dentro da cidade |
+| **M1** | **Local blog** "Bruma Sem Filtro" | 1 City Hall contact | 3,000 WKC + 150 WKC/day | 500 WKC / 5 days / municipal advisor post: 4,000 WKC | −5 Exposure (1-day cooldown) | Local rival: −10 Loyalty on a rival contact or −5 faction reputation |
+| **M2** | **Neighbourhood newspaper** "Correio da Bruma" | 1 City Hall contact | 12,000 WKC + 600 WKC/day | 2,000 WKC / 7 days / parish council post: 15,000 WKC | −10 (2-day cooldown) | Rival councillor falls in 3 days; faction loses 1 territory point |
+| **M3** | **Radio** "Rádio Estuário FM" | 1 MP (Tier 3) | 45,000 WKC + 2,500 WKC/day | 8,000 WKC / 10 days / state company post: 60,000 WKC | −18 (3-day cooldown) | Repeals 1 rival law or cancels 1 enemy parliamentary vote |
+| **M4** | **TV channel** "BrumaTV" | 2 MPs, or 1 lobbyist + 1 MP | 150,000 WKC + 8,000 WKC/day | 25,000 WKC / 14 days / Secretary of State post: 200,000 WKC | −30 (5-day cooldown) | Topples a rival politician of any tier; rival faction gets +police Heat for 3 days |
+| **M5 (Endgame)** | **Media group buyout** "Grupo Farol" | Bought minister (Tier 4) | One-off purchase: 1,500,000 WKC + operating costs 20,000 WKC/day | Not applicable | **−3 Exposure/day passive** + "Bury" with no cooldown (max 1 per day, −20) | Unlimited scandals (1 per day); incorruptible journalists no longer have anywhere to publish within the city |
 
-**Exposição gerada pelo próprio controlo dos media** (soma à base diária de §4.1):
+**Exposure generated by media control itself** (added to the daily base in §4.1):
 
-| Nível | Exposição por contacto comprado | Exposição por escândalo publicado |
+| Tier | Exposure per bought contact | Exposure per published scandal |
 | :---: | :---: | :---: |
-| M1 | +1/dia | +2 |
-| M2 | +2/dia | +4 |
-| M3 | +4/dia | +6 |
-| M4 | +6/dia | +10 |
-| M5 | +8/dia (compra visível ao público) | +5 |
+| M1 | +1/day | +2 |
+| M2 | +2/day | +4 |
+| M3 | +4/day | +6 |
+| M4 | +6/day | +10 |
+| M5 | +8/day (purchase is public) | +5 |
 
-> **Regra de design:** enterrar notícias tem de **compensar** quando bem usado (a redução por uso é sempre maior do que o custo diário em Exposição), mas os cooldowns impedem usá-lo como botão de "apagar tudo".
+> **Design rule:** burying stories must **pay off** when used well (the reduction per use is always larger than the daily Exposure cost), but cooldowns stop it from being an "erase everything" button.
 
-### 8.4 Jornalistas Incorruptíveis
+### 8.4 Incorruptible Journalists
 
-- Cada bairro tem **1 jornalista incorruptível** (o primeiro é **Inês Valadares**, do "Correio da Bruma"). Não aceitam dinheiro nem promessas: a opção de suborno aparece bloqueada.
-- **Fúria investigativa:** cada jornalista corrompido aumenta a força de investigação dos incorruptíveis.
-  - Força = 1 + 0,5 × (n.º de jornalistas comprados).
-  - Cada incorruptível ativo gera **+2 × Força** de Exposição por dia, e cada vez que o jogador usa "Enterrar notícia" há **10% × Força** de hipótese de ele publicar uma contra-reportagem (**+15 Exposição**, e a notícia enterrada volta).
-- **Como lidar** (escolhas morais, Consciência como em §4.3):
-  - **Dar-lhe uma história maior** sobre uma facção rival (por exemplo, a rede de "Os Correntes"): a Força desce 2 pontos durante 5 dias e a Consciência sobe +5.
-  - **Desacreditar** com um escândalo fabricado num meio M3 ou superior: o jornalista fica neutralizado por 7 dias, a Consciência desce −15 e há 25% de hipótese de a manobra ser descoberta (+20 Exposição).
-  - **Ignorar:** a pressão continua a crescer.
-- Não há violência contra jornalistas no jogo: as opções são só de informação, descrédito e pressão económica.
+- Each district has **1 incorruptible journalist** (the first is **Inês Valadares**, from "Correio da Bruma"). They don't accept money or promises: the bribe option shows as locked.
+- **Investigative fury:** each corrupted journalist increases the investigative strength of the incorruptibles.
+  - Strength = 1 + 0.5 × (number of bought journalists).
+  - Each active incorruptible generates **+2 × Strength** Exposure per day, and every time the player uses "Bury a story" there is a **10% × Strength** chance they publish a counter-report (**+15 Exposure**, and the buried story comes back).
+- **How to deal with them** (moral choices, Conscience as in §4.3):
+  - **Give her a bigger story** about a rival faction (e.g. the "Os Correntes" network): Strength drops by 2 points for 5 days and Conscience rises +5.
+  - **Discredit** with a fabricated scandal in an M3+ outlet: the journalist is neutralised for 7 days, Conscience drops −15 and there is a 25% chance the manoeuvre is uncovered (+20 Exposure).
+  - **Ignore:** the pressure keeps growing.
+- There is no violence against journalists in the game: the options are only information, discrediting and economic pressure.
 
-### 8.5 Promessas Falhadas → Denunciante
+### 8.5 Broken Promises → Whistleblower
 
-- Se o prazo de uma promessa terminar sem nomeação, o jornalista passa a **Denunciante**:
-  - **Exposição imediata:** M1 +10, M2 +18, M3 +30, M4 +45.
-  - Publica uma reportagem sobre o político que fez a ponte (a Lealdade dele desce −25 e, com Exposição ≥ 60, esse político tem 50% de hipótese de ser detido).
-  - Fica permanentemente bloqueado para suborno.
-- **Aviso de prazo:** mensagem no telemóvel 2 dias antes e 1 dia antes do fim do prazo.
-- **Adiar uma vez:** é possível pedir um adiamento de metade do prazo original, por 30% do Custo de Nomeação, com −10 de Lealdade.
+- If a promise's deadline ends without an appointment, the journalist becomes a **Whistleblower**:
+  - **Immediate Exposure:** M1 +10, M2 +18, M3 +30, M4 +45.
+  - Publishes a report on the politician who acted as the bridge (their Loyalty drops −25 and, with Exposure ≥ 60, that politician has a 50% chance of being arrested).
+  - Permanently locked for bribes.
+- **Deadline warning:** phone message 2 days and 1 day before the deadline ends.
+- **One-time postponement:** you can request an extension of half the original deadline, for 30% of the Appointment Cost, with −10 Loyalty.
 
-### 8.6 Integração
-- **HUD/UI:** separador **Media** na app Agenda, com os meios comprados, os cooldowns de "Enterrar/Publicar", os prazos das promessas (contagem decrescente a vermelho nas últimas 24 h) e a Força dos incorruptíveis.
-- **Jornal diário:** as manchetes do "Correio da Bruma" (§5.2) mudam de tom consoante o jornal esteja comprado (manchetes favoráveis), neutro ou hostil.
-- **Dados para o Engenheiro:** `game/data/influence/media_outlets.json` (id, nível, requisito, custos, cooldowns, efeitos) e `journalists.json` (id, meio, corruptível, prazo de promessa, custo de nomeação). Sinais sugeridos no autoload `InfluenceNetwork`: `story_buried(outlet_id, exposure_delta)`, `scandal_published(target_id)`, `promise_deadline_warning(journalist_id, days_left)`, `journalist_turned_whistleblower(journalist_id)`.
-- **Finais:** possuir o "Grupo Farol" (M5) é uma condição alternativa do final "O Estado Sou Eu" (substitui o requisito de Exposição < 40 por "Exposição < 60 com o Grupo Farol").
+### 8.6 Integration
+- **HUD/UI:** **Media** tab in the Contacts app, with bought outlets, "Bury/Publish" cooldowns, promise deadlines (red countdown in the final 24 h) and the incorruptibles' Strength.
+- **Daily newspaper:** "Correio da Bruma" headlines (§5.2) change tone depending on whether the paper is bought (favourable headlines), neutral or hostile.
+- **Data for the Engineer:** `game/data/influence/media_outlets.json` (id, tier, requirement, costs, cooldowns, effects) and `journalists.json` (id, outlet, corruptible, promise deadline, appointment cost). Suggested signals on the `InfluenceNetwork` autoload: `story_buried(outlet_id, exposure_delta)`, `scandal_published(target_id)`, `promise_deadline_warning(journalist_id, days_left)`, `journalist_turned_whistleblower(journalist_id)`.
+- **Endings:** owning "Grupo Farol" (M5) is an alternative condition for the "I Am the State" ending (it replaces the Exposure < 40 requirement with "Exposure < 60 with Grupo Farol").
 
-### 8.7 Métricas de Balanceamento (QA)
-- Primeiro jornalista comprado: por volta das **4–5 horas** de jogo (pouco depois do 1.º vereador).
-- Compra do "Grupo Farol": **não antes das 12 horas**, e nunca é obrigatória para acabar o jogo.
-- Pelo menos **1 em cada 3 promessas** deve sentir-se apertada no prazo quando o jogador tem 3 ou mais promessas ativas.
-- Um jogador que corrompa 4 ou mais jornalistas sem gerir os incorruptíveis deve chegar à **Exposição 60** em menos de 5 dias in-game.
+### 8.7 Balancing Metrics (QA)
+- First journalist bought: around **4–5 hours** of play (shortly after the first councillor).
+- "Grupo Farol" buyout: **not before 12 hours**, and never required to finish the game.
+- At least **1 in 3 promises** should feel tight on deadline when the player has 3 or more active promises.
+- A player who corrupts 4 or more journalists without managing the incorruptibles should reach **Exposure 60** in under 5 in-game days.
