@@ -3,6 +3,7 @@ name: Build macOS & Windows Executables
 on:
   push:
     branches: [main]
+    tags: ["v*"]
     paths:
       - "game/**"
       - ".github/workflows/build-executables.yml"
@@ -12,6 +13,22 @@ on:
       - "game/**"
       - ".github/workflows/build-executables.yml"
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to create/update and attach builds to (e.g. v0.1.0). Leave empty to only build."
+        required: false
+        default: ""
+      title:
+        description: "Release title"
+        required: false
+        default: ""
+      prerelease:
+        description: "Mark the release as a pre-release"
+        type: boolean
+        required: false
+        default: true
+  release:
+    types: [published]
 
 env:
   GODOT_VERSION: "4.3"
@@ -101,6 +118,10 @@ jobs:
           check builds/macos/TopDownCrimeSim-macOS.zip 10000000
           unzip -l builds/macos/TopDownCrimeSim-macOS.zip | grep -q "\.app/" || { echo "::error::The macOS .zip does not contain a .app."; exit 1; }
 
+      - name: List macOS bundle contents
+        if: steps.project.outputs.exists == 'true'
+        run: unzip -l builds/macos/TopDownCrimeSim-macOS.zip | awk '{print $4}' | grep -E "\.app/?$" | head -5; unzip -l builds/macos/TopDownCrimeSim-macOS.zip | head -30
+
       - name: Upload Windows executable artifact
         if: steps.project.outputs.exists == 'true'
         uses: actions/upload-artifact@v4
@@ -116,3 +137,71 @@ jobs:
           name: TopDownCrimeSim-macOS
           path: builds/macos/
           if-no-files-found: error
+
+  release:
+    name: Attach builds to GitHub Release
+    needs: export
+    if: >-
+      github.event_name == 'release' ||
+      startsWith(github.ref, 'refs/tags/v') ||
+      (github.event_name == 'workflow_dispatch' && github.event.inputs.tag != '')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download Windows build
+        uses: actions/download-artifact@v4
+        with:
+          name: TopDownCrimeSim-Windows
+          path: dl/windows
+
+      - name: Download macOS build
+        uses: actions/download-artifact@v4
+        with:
+          name: TopDownCrimeSim-macOS
+          path: dl/macos
+
+      - name: Prepare release assets
+        run: |
+          set -e
+          mkdir -p release
+          (cd dl/windows && zip -9 ../../release/TopDownCrimeSim-Windows.zip TopDownCrimeSim.exe)
+          cp dl/macos/TopDownCrimeSim-macOS.zip release/TopDownCrimeSim-macOS.zip
+          ls -l release
+
+      - name: Resolve tag
+        id: tag
+        run: |
+          if [ "${{ github.event_name }}" = "release" ]; then
+            echo "name=${{ github.event.release.tag_name }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "name=${{ github.event.inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check for release notes file
+        id: notes
+        run: |
+          if [ -f "docs/release-notes/${{ steps.tag.outputs.name }}.md" ]; then
+            echo "path=docs/release-notes/${{ steps.tag.outputs.name }}.md" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          target_commitish: ${{ github.sha }}
+          name: ${{ github.event.inputs.title }}
+          prerelease: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.prerelease == 'true' }}
+          body_path: ${{ steps.notes.outputs.path }}
+          generate_release_notes: ${{ steps.notes.outputs.path == '' }}
+          fail_on_unmatched_files: true
+          files: |
+            release/TopDownCrimeSim-macOS.zip
+            release/TopDownCrimeSim-Windows.zip
