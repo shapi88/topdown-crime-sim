@@ -1,230 +1,232 @@
-# GDD MVP — *Cais Cinzento* (Top-Down Crime Sim)
+# MVP Game Design Document — Top-Down Crime Sim
 
-> **Versão:** 0.1 (Sprint 1 — MVP Bairro 1)  
-> **Responsável:** Game Designer & Narrativa  
-> **Motor / Alvo:** Godot 4.3 (2D Top-Down) · Steam (Windows x86_64 & macOS Universal)  
-> **Referências de Design:** *GTA 2* (condução arcade top-down, caos urbano, nível de procura, facções) × *Schedule I* (produção, embalagem, gestão de clientes, upgrades e expansão de império).
-
----
-
-## 1. Visão Geral & Pilares de Design
-
-**High Concept:** Começa sem nada num armazém húmido das Docas Velhas, fabrica e embala mercadoria clandestina, rasga o asfalto em fugas arcade vistas de cima para entregar pedidos sob pressão policial e transforma uma operação de sobrevivência num império criminoso.
-
-### Pilares do MVP
-1. **Condução & Fuga Visceral (*GTA 2*):** Entrar num carro, fazer drift numa esquina estreita e despistar uma patrulha tem de ser divertido nos primeiros 30 segundos.
-2. **Loop Tátil de Produção & Lucro (*Schedule I*):** Produzir, embalar, negociar entregas e reinvestir cada Woke Coin em melhorias visíveis cria ritmo viciante.
-3. **Risco vs. Recompensa Constante:** Rotas rápidas passam pela esquadra; produtos de maior margem geram mais *Heat*; transportar demasiado stock de uma vez multiplica o risco de confisco.
-4. **Escopo Fechado para Steam:** Um único bairro denso e rejogável (**Docas Velhas**) que prova todo o ciclo do jogo antes de escalar para a cidade completa.
+> **Version:** 0.2 (Sprint 1 — MVP District 1) · English edition  
+> **Owner:** Game Designer & Narrative  
+> **Engine / Target:** Godot 4.3 (2D top-down) · Steam (Windows x86_64 & macOS Universal)  
+> **Design references:** *GTA 2* (top-down arcade driving, urban chaos, wanted level, factions) × *Schedule I* (production, packaging, customer management, upgrades and empire expansion).
 
 ---
 
-## 2. Core Loop do MVP (Bairro 1: Docas Velhas)
+## 1. Overview & Design Pillars
+
+**High concept:** Start with nothing in a damp warehouse in Docas Velhas, cook and package contraband, tear through the streets in top-down arcade getaways to deliver orders under police pressure, and turn a survival hustle into a criminal empire.
+
+### MVP Pillars
+1. **Visceral driving & escapes (*GTA 2*):** Jumping into a car, drifting round a tight corner and shaking off a patrol has to be fun within the first 30 seconds.
+2. **Tactile production & profit loop (*Schedule I*):** Producing, packaging, negotiating deliveries and reinvesting every Woke Coin into visible upgrades creates an addictive rhythm.
+3. **Constant risk vs. reward:** Fast routes run past the police station; higher-margin products generate more *Heat*; carrying too much stock at once multiplies the risk of confiscation.
+4. **Tight scope for Steam:** A single dense, replayable district (**Docas Velhas**) that proves the whole game loop before scaling up to the full city.
+
+---
+
+## 2. MVP Core Loop (District 1: Docas Velhas)
 
 ```text
-[1. ABASTECER] ──► [2. PRODUZIR & EMBALAR] ──► [3. RECEBER PEDIDOS]
-       ▲                                                │
-       │                                                ▼
-[6. REINVESTIR] ◄── [5. ESCAPAR / ARREFECER] ◄── [4. DISTRIBUIR NA RUA]
+[1. RESTOCK] ──► [2. PRODUCE & PACKAGE] ──► [3. TAKE ORDERS]
+     ▲                                             │
+     │                                             ▼
+[6. REINVEST] ◄── [5. ESCAPE / COOL DOWN] ◄── [4. STREET DISTRIBUTION]
 ```
 
-### Detalhe de Cada Etapa
-1. **Abastecer:** Comprar matérias-primas e embalagens no **Fornecedor do Cais** (ou recolher caixotes de contrabando soltos no cais com risco policial).
-2. **Produzir & Embalar (Esconderijo — Armazém 4B):**
-   - **Estação de Produção:** Converte matéria-prima em produto bruto (temporizador curto; no Sprint 1 pode começar com interação direta + barra de progresso).
-   - **Estação de Embalagem:** Embala lotes em doses prontas para venda (+30% de valor comercial e venda instantânea na rua).
-3. **Receber Pedidos (Telemóvel / Pager no HUD):**
-   - Clientes nas Docas Velhas enviam pedidos periódicos (produto, quantidade, oferta em WKC, ponto de encontro no minimapa e tempo limite).
-   - O jogador aceita ou recusa (recusar demais reduz lealdade do cliente; aceitar sem cumprir gera penalização ligeira).
-4. **Distribuir (A pé ou de Carro):**
-   - Deslocação até ao ponto de entrega; interação rápida com o cliente (1–2s) para trocar mercadoria por dinheiro vivo.
-   - Entregas à noite pagam **+20% de bónus de risco**, mas há mais patrulhas nas avenidas.
-5. **Escapar & Gerir Procura:**
-   - Transações vistas pela polícia, atropelamentos ou colisões com carros patrulha aumentam o **Nível de Procura (1–3)**.
-   - Cortar linha de visão por becos estreitos ou regressar ao esconderijo (quando não perseguido de perto) arrefece o alerta.
-6. **Reinvestir & Progredir:**
-   - Comprar upgrades no Armazém 4B (velocidade de produção, capacidade da mochila/bagageira, veículo mais rápido, redução de *Heat*) e acumular capital/reputação para liquidar a dívida do prólogo e dominar as Docas Velhas.
+### Step Breakdown
+1. **Restock:** Buy raw materials and packaging from the **Dock Supplier** (or pick up loose contraband crates on the quay, at police risk).
+2. **Produce & Package (Hideout — Warehouse 4B):**
+   - **Production Station:** Converts raw materials into bulk product (short timer; in Sprint 1 this can start as a direct interaction + progress bar).
+   - **Packaging Station:** Packs batches into ready-to-sell doses (+30% market value and instant street sale).
+3. **Take Orders (Phone / Pager in the HUD):**
+   - Customers in Docas Velhas send periodic orders (product, quantity, offer in WKC, meeting point on the minimap and time limit).
+   - The player accepts or declines (declining too often lowers customer loyalty; accepting and failing to deliver incurs a light penalty).
+4. **Distribute (on foot or by car):**
+   - Travel to the drop-off point; quick interaction with the customer (1–2 s) to swap goods for cash.
+   - Night deliveries pay a **+20% risk bonus**, but there are more patrols on the avenues.
+5. **Escape & Manage Wanted Level:**
+   - Deals seen by the police, running people over or ramming patrol cars raise the **Wanted Level (1–3)**.
+   - Breaking line of sight through narrow alleys or returning to the hideout (when not closely pursued) cools the alert down.
+6. **Reinvest & Progress:**
+   - Buy upgrades at Warehouse 4B (production speed, backpack/trunk capacity, faster vehicle, Heat reduction) and build capital/reputation to pay off the prologue debt and take over Docas Velhas.
 
-### Ciclo Dia / Noite (MVP)
-- **Duração:** 1 dia in-game = **8 minutos reais** (5 min Dia / 3 min Noite).
-- **Dia:** Mais trânsito civil, visibilidade total, menos patrulhas nos becos, procura estável.
-- **Noite:** Iluminação de faróis/néon, **+20% no valor das entregas**, patrulhas mais atentas nas avenidas principais, maior atividade dos rivais (*Os Ferrugem*).
+### Day / Night Cycle (MVP)
+- **Length:** 1 in-game day = **8 real minutes** (5 min day / 3 min night).
+- **Day:** More civilian traffic, full visibility, fewer patrols in the alleys, stable demand.
+- **Night:** Headlight/neon lighting, **+20% delivery value**, more alert patrols on the main avenues, more rival activity (*Os Ferrugem*).
 
 ---
 
-## 3. Economia, Receitas & Curva de Progressão
+## 3. Economy, Recipes & Progression Curve
 
-> **Moeda:** Woke Coin (abreviatura `WKC`, escrita depois do valor: `150 WKC`). Moeda fictícia de Porto-Bruma; os valores mantêm-se.  
-> **Alvo de Duração do MVP:** 30–45 minutos para ir de `150 WKC` iniciais até liquidar a dívida de `2.500 WKC` e desbloquear o estado "Dono das Docas".
+> **Currency:** Woke Coin (abbreviation `WKC`, written after the amount: `150 WKC`). Fictional currency of Porto-Bruma.  
+> **MVP length target:** 30–45 minutes to go from the starting `150 WKC` to paying off the `2,500 WKC` debt and unlocking the "Dockmaster" status.
 
-### 3.1 Matérias-Primas & Consumíveis
+### 3.1 Raw Materials & Consumables
 
-| ID | Item | Custo (WKC) | Onde Obter | Uso |
+| ID | Item | Cost (WKC) | Where to Get | Use |
 | --- | --- | ---: | --- | --- |
-| `mat_folha` | Sementes / Folha Bruta | 20 WKC | Fornecedor do Cais | Receita Tier 1 |
-| `mat_solvente` | Solvente Industrial | 45 WKC | Fornecedor do Cais | Receita Tier 2 |
-| `mat_cristal` | Reagente Portuário | 90 WKC | Sindicato do Cais (Rep. ≥ 20) | Receita Tier 3 |
-| `mat_saco` | Pack de Embalagens (×5) | 15 WKC | Fornecedor do Cais | Embalar qualquer produto (3 WKC/un.) |
+| `mat_folha` | Seeds / Raw Leaf | 20 WKC | Dock Supplier | Tier 1 recipe |
+| `mat_solvente` | Industrial Solvent | 45 WKC | Dock Supplier | Tier 2 recipe |
+| `mat_cristal` | Harbor Reagent | 90 WKC | Dock Syndicate (Rep. ≥ 20) | Tier 3 recipe |
+| `mat_saco` | Packaging Pack (×5) | 15 WKC | Dock Supplier | Package any product (3 WKC/unit) |
 
-### 3.2 Tabela de Receitas & Produtos (MVP)
+### 3.2 Recipes & Products (MVP)
 
-| ID | Produto | Tier | Ingredientes | Tempo Prod. | Preço Base (Granel) | Preço Embalado (+30%) | Margem Líquida (Embalado) | Heat por Venda | Desbloqueio |
+| ID | Product | Tier | Ingredients | Prod. Time | Base Price (Bulk) | Packaged Price (+30%) | Net Margin (Packaged) | Heat per Sale | Unlock |
 | --- | --- | :---: | --- | :---: | ---: | ---: | ---: | :---: | --- |
-| `prod_erva` | **Erva do Cais** | 1 | `1× mat_folha` | 8 s | 45 WKC | 60 WKC | **+37 WKC** | +5 | Início |
-| `prod_ferrugem` | **Pó de Ferrugem** | 2 | `1× mat_folha` + `1× mat_solvente` | 14 s | 120 WKC | 155 WKC | **+87 WKC** | +12 | Upgrade Bancada Nv. 2 |
-| `prod_gelo` | **Gelo de Porto** | 3 | `1× mat_solvente` + `1× mat_cristal` | 20 s | 240 WKC | 310 WKC | **+172 WKC** | +22 | Reputação Sindicato ≥ 20 |
+| `prod_erva` | **Dock Weed** | 1 | `1× mat_folha` | 8 s | 45 WKC | 60 WKC | **+37 WKC** | +5 | Start |
+| `prod_ferrugem` | **Rust Dust** | 2 | `1× mat_folha` + `1× mat_solvente` | 14 s | 120 WKC | 155 WKC | **+87 WKC** | +12 | Workbench Lv. 2 upgrade |
+| `prod_gelo` | **Harbor Ice** | 3 | `1× mat_solvente` + `1× mat_cristal` | 20 s | 240 WKC | 310 WKC | **+172 WKC** | +22 | Syndicate Reputation ≥ 20 |
 
-*Nota para Sprint 1 (Protótipo Base):* Para acelerar o primeiro build jogável, o Engenheiro pode ativar apenas `prod_erva` na Estação 1 e manter os IDs de Tier 2/3 preparados na tabela de dados.
+*Sprint 1 note (base prototype):* To speed up the first playable build, the Engineer can enable only `prod_erva` at Station 1 and keep the Tier 2/3 IDs ready in the data table. Item IDs stay as they are (they are code identifiers, not player-facing text).
 
-### 3.3 Upgrades do MVP (Armazém 4B & Logística)
+### 3.3 MVP Upgrades (Warehouse 4B & Logistics)
 
-| ID | Upgrade | Custo (WKC) | Efeito Mecânico |
+| ID | Upgrade | Cost (WKC) | Mechanical Effect |
 | --- | --- | ---: | --- |
-| `upg_mochila_1` | Mochila Reforçada | 250 WKC | Inventário a pé passa de 6 para 12 unidades |
-| `upg_bancada_2` | Bancada Química Nv. 2 | 450 WKC | Desbloqueia *Pó de Ferrugem* e reduz tempo de produção em 25% |
-| `upg_embalagem_2` | Seladora Rápida | 350 WKC | Embalagem instantânea em lotes de 5 doses |
-| `upg_carro_furgao` | Carrinha "Baleia" (Comercial) | 800 WKC | Bagageira com 30 slots, maior resistência a colisões |
-| `upg_carro_coupe` | Coupé "Faísca" (Desportivo) | 1.200 WKC | +35% velocidade máxima, drift ágil para fugas Nv. 2–3 |
-| `upg_pintura` | Garagem de Chapa Fria | 900 WKC | Permite limpar Nível de Procura 1–2 no esconderijo por 150 WKC |
-| `upg_corredor_1` | Corredor de Rua (NPC) | 1.500 WKC | Entrega automaticamente 1 lote de *Erva do Cais* a cada 60 s (fica com 20% de comissão) |
+| `upg_mochila_1` | Reinforced Backpack | 250 WKC | On-foot inventory goes from 6 to 12 units |
+| `upg_bancada_2` | Chem Workbench Lv. 2 | 450 WKC | Unlocks *Rust Dust* and cuts production time by 25% |
+| `upg_embalagem_2` | Fast Sealer | 350 WKC | Instant packaging in batches of 5 doses |
+| `upg_carro_furgao` | "Whale" Van (Commercial) | 800 WKC | 30-slot trunk, higher collision resistance |
+| `upg_carro_coupe` | "Spark" Coupé (Sports) | 1,200 WKC | +35% top speed, nimble drift for Lv. 2–3 escapes |
+| `upg_pintura` | Cold Body Shop | 900 WKC | Lets you clear Wanted Level 1–2 at the hideout for 150 WKC |
+| `upg_corredor_1` | Street Runner (NPC) | 1,500 WKC | Automatically delivers 1 batch of *Dock Weed* every 60 s (keeps a 20% cut) |
 
-### 3.4 Curva de Progressão Esperada (Bairro 1)
-- **Minutos 0–10 (Sobrevivência):** Começa com `150 WKC`, carro velho (Sedan "Sucata") e Armazém 4B. Faz 4–6 entregas de *Erva do Cais*, compra `upg_mochila_1`.
-- **Minutos 10–25 (Escalada):** Desbloqueia `upg_bancada_2`, começa a vender *Pó de Ferrugem*, enfrenta as primeiras perseguições de Nível 1–2 e escolhe entre a Carrinha (volume) ou o Coupé (velocidade).
-- **Minutos 25–45 (Domínio):** Atinge Reputação ≥ 20 com o Sindicato, vende *Gelo de Porto*, contrata o 1.º Corredor e liquida a dívida de `2.500 WKC` ao Tio Brito, concluindo o arco do MVP.
+### 3.4 Expected Progression Curve (District 1)
+- **Minutes 0–10 (Survival):** Start with `150 WKC`, an old car (the "Junker" sedan) and Warehouse 4B. Make 4–6 *Dock Weed* deliveries, buy `upg_mochila_1`.
+- **Minutes 10–25 (Escalation):** Unlock `upg_bancada_2`, start selling *Rust Dust*, face the first Lv. 1–2 chases and choose between the Van (volume) or the Coupé (speed).
+- **Minutes 25–45 (Domination):** Reach Reputation ≥ 20 with the Syndicate, sell *Harbor Ice*, hire the first Runner and pay off the `2,500 WKC` debt to Uncle Brito, completing the MVP arc.
 
 ---
 
-## 4. Sistema de Procura Policial (Wanted Level 1–3)
+## 4. Police Wanted System (Wanted Level 1–3)
 
-O sistema combina um medidor interno de **Heat (0–100)** com **3 Estrelas/Níveis de Procura** visíveis no HUD.
+The system combines an internal **Heat meter (0–100)** with **3 Wanted Stars/Levels** shown in the HUD.
 
-### 4.1 Gatilhos de Heat / Procura
+### 4.1 Heat / Wanted Triggers
 
-| Ação do Jogador | Efeito Imediato |
+| Player Action | Immediate Effect |
 | --- | --- |
-| Venda à vista de um agente/carro patrulha | Sobe imediatamente para **Nível 1** (ou +35 Heat) |
-| Colisão forte com carro da polícia | Sobe para **Nível 1** (mínimo) ou **+1 Nível** |
-| Atropelar civil / condução destrutiva repetida | +20 Heat por incidente |
-| Venda de *Pó de Ferrugem* / *Gelo de Porto* em zona vigiada | +12 / +22 Heat acumulado |
-| Entrar em zona restrita (Esquadra / Cais Militarizado) | **Nível 2** imediato |
+| Sale in view of an officer/patrol car | Jumps straight to **Level 1** (or +35 Heat) |
+| Hard collision with a police car | Rises to **Level 1** (minimum) or **+1 Level** |
+| Running over a civilian / repeated destructive driving | +20 Heat per incident |
+| Selling *Rust Dust* / *Harbor Ice* in a watched zone | +12 / +22 accumulated Heat |
+| Entering a restricted zone (Police Station / Militarized Quay) | Immediate **Level 2** |
 
-### 4.2 Comportamento por Nível
+### 4.2 Behaviour per Level
 
-| Nível | Título | Resposta Policial | Velocidade / Agressividade | Tempo de Arrefecimento (fora de visão) |
+| Level | Title | Police Response | Speed / Aggression | Cool-Down Time (out of sight) |
 | :---: | --- | --- | --- | :---: |
-| **0** | Limpo | Patrulhas seguem rotas fixas, ignoram o jogador se não houver infração | Normal | — |
-| **1** | **Suspeito** | 1 carro patrulha persegue com sirene ligada; tenta encostar o jogador | Moderada (85% vel. do Coupé) | **15 segundos** |
-| **2** | **Procurado** | 2 carros patrulha ativos + 1 bloqueio ligeiro na Avenida da Esquadra | Alta (95% vel. do Coupé); tenta manobras PIT | **30 segundos** |
-| **3** | **Operação Relâmpago** | 3 carros rápidos + bloqueios nas pontes/saídas das Docas Velhas | Muito Alta (105% vel. Sedan); perseguição coordenada | **45 segundos** (ou Garagem de Chapa Fria) |
+| **0** | Clean | Patrols follow fixed routes and ignore the player unless there's an offence | Normal | — |
+| **1** | **Suspect** | 1 patrol car gives chase with siren on; tries to pull the player over | Moderate (85% of Coupé speed) | **15 seconds** |
+| **2** | **Wanted** | 2 active patrol cars + 1 light roadblock on Station Avenue | High (95% of Coupé speed); attempts PIT manoeuvres | **30 seconds** |
+| **3** | **Lightning Raid** | 3 fast cars + roadblocks on the bridges/exits of Docas Velhas | Very high (105% of Sedan speed); coordinated pursuit | **45 seconds** (or Cold Body Shop) |
 
-### 4.3 Como Escapar & Penalização de Detenção
-- **Linha de Visão (LoS):** Enquanto nenhum carro/agente tiver linha de visão direta para o jogador, o temporizador de arrefecimento conta em decrescente (ícone de estrelas a piscar no HUD).
-- **Esconderijos & Becos:** Becos de 2 tiles de largura bloqueiam carros patrulha largos; entrar no Armazém 4B só é permitido fora de linha de visão.
-- **Detenção ("PRESO"):** Acontece se o jogador ficar imobilizado (a pé ou carro parado) junto a um agente durante **3 segundos seguidos**.
-  - **Penalização:** Confisco do stock transportado no inventário/bagageira (o stock guardado no Armazém 4B fica seguro) + multa de **20% do dinheiro em mão** (mínimo `100 WKC`, nunca deixa o saldo negativo) + respawn à porta da Esquadra das Docas.
+### 4.3 Escaping & Arrest Penalty
+- **Line of Sight (LoS):** While no car/officer has direct line of sight to the player, the cool-down timer counts down (star icon flashing in the HUD).
+- **Hideouts & Alleys:** 2-tile-wide alleys block wide patrol cars; entering Warehouse 4B is only allowed out of line of sight.
+- **Arrest ("BUSTED"):** Happens if the player is pinned (on foot or in a stopped car) next to an officer for **3 consecutive seconds**.
+  - **Penalty:** Confiscation of the stock carried in inventory/trunk (stock stored in Warehouse 4B stays safe) + a fine of **20% of cash on hand** (minimum `100 WKC`, never takes the balance negative) + respawn at the door of the Docks Police Station.
 
 ---
 
-## 5. Mundo, Facções & Narrativa
+## 5. World, Factions & Narrative
 
-### 5.1 Cenário: Porto-Bruma — Bairro 1: Docas Velhas
-**Porto-Bruma** é uma metrópole portuária húmida, cheia de néon gasto, gruas enferrujadas, armazéns de chapa e avenidas molhadas onde os faróis refletem no asfalto. **Docas Velhas** é a zona mais pobre e caótica da cidade: o lugar perfeito para começar sem dar nas vistas aos tubarões da Baixa.
+### 5.1 Setting: Porto-Bruma — District 1: Docas Velhas
+**Porto-Bruma** is a humid harbor metropolis full of faded neon, rusting cranes, sheet-metal warehouses and wet avenues where headlights reflect off the asphalt. **Docas Velhas** ("the Old Docks") is the poorest and most chaotic part of the city: the perfect place to start out without catching the eye of the sharks downtown.
 
-### 5.2 Facções
+> **Naming note:** Place and character names stay in Portuguese (Porto-Bruma, Docas Velhas, Os Ferrugem, Os Correntes, Grupo Farol, Vasco, Tio Brito) because the city's Portuguese flavour is part of its identity. Generic locations, items, vehicles and products are translated into English for readability.
 
-| Facção | Território (MVP) | Papel no Gameplay | Relação Inicial |
+### 5.2 Factions
+
+| Faction | Territory (MVP) | Gameplay Role | Starting Relationship |
 | --- | --- | --- | --- |
-| **Sindicato do Cais** | Cais Sul & Armazéns Portuários | Controla a entrada de reagentes e matérias-primas. Cumprir entregas rápidas para membros do Sindicato sobe reputação e desbloqueia `mat_cristal` (*Gelo de Porto*) e descontos de 15%. | Neutra (0) |
-| **Os Ferrugem** | Bairro Operário Norte & Becos | Gangue de rua jovem e barulhento. Rival direto no MVP: se o jogador vender demasiado na zona norte sem reputação, aparecem motas/carros rivais para intimidar clientes ou tentar roubar entregas. | Desconfiada (-10) |
-| **Polícia Portuária (PMP)** | Avenida da Esquadra & Pontes | Força de autoridade. Faz patrulhas previsíveis de dia e operações mais apertadas à noite. | Hostil em flagrante |
-| **Cartel da Baixa** *(Pós-MVP)* | Centro Financeiro (Bairro 2) | Mencionado nos diálogos como o próximo patamar; envia um emissário no final do MVP. | Desconhecida |
+| **Dock Syndicate** | South Quay & Harbor Warehouses | Controls the flow of reagents and raw materials. Fast deliveries to Syndicate members raise reputation and unlock `mat_cristal` (*Harbor Ice*) and 15% discounts. | Neutral (0) |
+| **Os Ferrugem** ("the Rust Crew") | North Workers' Quarter & Alleys | Young, loud street gang. Direct MVP rival: if the player sells too much in the north without reputation, rival bikes/cars show up to intimidate customers or try to steal deliveries. | Suspicious (−10) |
+| **Harbor Police (PMP)** | Station Avenue & Bridges | The law. Predictable patrols by day, tighter operations at night. | Hostile when caught in the act |
+| **Downtown Cartel** *(Post-MVP)* | Financial Center (District 2) | Mentioned in dialogue as the next tier; sends an envoy at the end of the MVP. | Unknown |
 
-### 5.3 Sinopse do Prólogo
-**Vasco "Mãos-Limpas" Mendes**, ex-despachante aduaneiro, foi usado como bode expiatório quando um contentor de químicos desapareceu no Cais Sul. Sem emprego e com uma dívida de **2.500 WKC** ao agiota **Tio Brito**, Vasco recebe um ultimato de sete dias — e uma chave enferrujada do **Armazém 4B**, uma arrecadação abandonada com uma bancada improvisada e um velho sedan à porta. Se não conseguir pôr o produto na rua, fugir à PMP e afastar *Os Ferrugem*, vai acabar no fundo do estuário.
+### 5.3 Prologue Synopsis
+**Vasco "Clean Hands" Mendes**, a former customs broker, was made the scapegoat when a container of chemicals vanished from the South Quay. Out of work and owing **2,500 WKC** to the loan shark **Tio Brito** ("Uncle Brito"), Vasco gets a seven-day ultimatum — and the rusty key to **Warehouse 4B**, an abandoned storeroom with a makeshift workbench and an old sedan parked outside. If he can't get product onto the street, dodge the PMP and keep *Os Ferrugem* at bay, he'll end up at the bottom of the estuary.
 
-### 5.4 Personagens-Chave do MVP
-- **Vasco Mendes (Protagonista):** Pragmático, sarcástico, conhece cada atalho das docas.
-- **Tio Brito (Credor / Contacto Inicial):** Dono da tasca "Âncora Torta". Dá os primeiros contactos de clientes e cobra a dívida de `2.500 WKC`.
-- **Mestre Rui (Sindicato do Cais):** Encarregado das gruas; vende matéria-prima sem fazer perguntas a quem paga a horas.
-- **Rato (Líder local dos Ferrugem):** Jovem ambicioso que tenta cobrar "taxa de esquina" ao jogador a meio do MVP.
+### 5.4 Key MVP Characters
+- **Vasco Mendes (Protagonist):** Pragmatic, sarcastic, knows every shortcut in the docks.
+- **Tio Brito / Uncle Brito (Creditor / First Contact):** Owner of the "Crooked Anchor" tavern. Provides the first customer contacts and collects the `2,500 WKC` debt.
+- **Mestre Rui (Dock Syndicate):** Crane foreman; sells raw materials, no questions asked, to anyone who pays on time.
+- **Rato (local Os Ferrugem leader):** Ambitious youngster who tries to charge the player a "corner tax" midway through the MVP.
 
-### 5.5 Missões de Onboarding (Arco do MVP)
-1. **M1 — *Primeiro Lote*:** Ir ao Fornecedor do Cais, comprar `mat_folha` e `mat_saco`, produzir e embalar 3 doses de *Erva do Cais* no Armazém 4B.
-2. **M2 — *Entrega Quente*:** Entrar no carro, aceitar 2 pedidos pelo telemóvel e entregá-los no Bairro Operário antes do tempo expirar.
-3. **M3 — *Calor nas Costas*:** Uma entrega à noite é interrompida por uma patrulha (Nível 1 forçado). Despistar a polícia pelos becos e regressar ao Armazém 4B.
-4. **M4 — *Dono do Cais*:** Comprar a Bancada Nv. 2, atingir Reputação 20 com o Sindicato e entregar `2.500 WKC` ao Tio Brito — desbloqueando o estatuto de **Dono das Docas** e o gancho narrativo para o Bairro 2.
+### 5.5 Onboarding Missions (MVP Arc)
+1. **M1 — *First Batch*:** Go to the Dock Supplier, buy `mat_folha` and `mat_saco`, then produce and package 3 doses of *Dock Weed* at Warehouse 4B.
+2. **M2 — *Hot Delivery*:** Get in the car, accept 2 orders on the phone and deliver them in the Workers' Quarter before time runs out.
+3. **M3 — *Heat on Your Back*:** A night delivery is interrupted by a patrol (forced Level 1). Lose the police through the alleys and get back to Warehouse 4B.
+4. **M4 — *Dockmaster*:** Buy the Lv. 2 Workbench, reach Reputation 20 with the Syndicate and hand `2,500 WKC` to Uncle Brito — unlocking **Dockmaster** status and the narrative hook for District 2.
 
 ---
 
-## 6. Level Design — Bairro 1: Docas Velhas
+## 6. Level Design — District 1: Docas Velhas
 
-### 6.1 Dimensões & Métricas Técnicas (Alinhamento Godot / Arte)
-- **Escala Base:** `32 × 32 px` por tile.
-- **Dimensão Protótipo Sprint 1:** `64 × 48 tiles` (`2048 × 1536 px`) — compacto o suficiente para ação imediata, expansível para `128 × 96` no Sprint 2.
-- **Largura das Vias:**
-  - **Avenida Principal:** `4 tiles` (128 px) — permite ultrapassagens, drift largo e bloqueios policiais.
-  - **Ruas Secundárias:** `3 tiles` (96 px) — fluxo normal de trânsito.
-  - **Becos / Atalhos:** `2 tiles` (64 px) — passagem apertada para carro compacto ou fuga a pé; bloqueia perseguições em grupo.
-  - **Passeios:** `1 tile` (32 px) em torno dos quarteirões para circulação segura de peões/clientes.
+### 6.1 Dimensions & Technical Metrics (Godot / Art alignment)
+- **Base scale:** `32 × 32 px` per tile.
+- **Sprint 1 prototype size:** `64 × 48 tiles` (`2048 × 1536 px`) — compact enough for instant action, expandable to `128 × 96` in Sprint 2.
+- **Road widths:**
+  - **Main Avenue:** `4 tiles` (128 px) — allows overtaking, wide drifts and police roadblocks.
+  - **Side Streets:** `3 tiles` (96 px) — normal traffic flow.
+  - **Alleys / Shortcuts:** `2 tiles` (64 px) — tight passage for a compact car or an on-foot escape; blocks group pursuits.
+  - **Sidewalks:** `1 tile` (32 px) around blocks so pedestrians/customers can move safely.
 
-### 6.2 Esquema Top-Down das Docas Velhas (Referência de Layout)
+### 6.2 Docas Velhas Top-Down Layout (Reference)
 
 ```text
-                NORTE (Bairro Operário — Clientes & Os Ferrugem)
+                NORTH (Workers' Quarter — Customers & Os Ferrugem)
     +--------------------------------------------------------------------+
-    | [Habitações] ==Rua Norte== [Praça] ==Beco== [Oficina] == [Tasca]   |
-    |      ||                       ||               ||           ||     |
-    |   (Beco 2t)                (Av. 4t)         (Rua 3t)     (Av. 4t)  |
-    |      ||                       ||               ||           ||     |
-    | [Armazém 4B] ==Rua Central== [Rotunda] === [ESQUADRA PMP] ===+     |
-    | (ESCONDERIJO)                 ||           (Alto Risco!)     ||    |
-    |      ||                       ||                             ||    |
-    | [Contentores] ==Av. Cais== [Fornecedor] == [Gruas / Cais Sul]==    |
+    | [Housing] ==North St== [Square] ==Alley== [Garage] == [Tavern]     |
+    |      ||                    ||                ||           ||       |
+    |   (Alley 2t)           (Ave 4t)          (St 3t)      (Ave 4t)     |
+    |      ||                    ||                ||           ||       |
+    | [Warehouse 4B] ==Central St== [Roundabout] === [PMP STATION] ===+  |
+    | (HIDEOUT)                  ||               (High Risk!)      ||   |
+    |      ||                    ||                                 ||   |
+    | [Containers] ==Quay Ave== [Supplier] == [Cranes / South Quay]==    |
     +~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~+
-                            ÁGUA / ESTUÁRIO (Limite Sul)
+                        WATER / ESTUARY (Southern Edge)
 ```
 
-### 6.3 Pontos de Interesse (POIs)
-1. **Armazém 4B (Oeste-Centro):** Esconderijo do jogador, Estação de Produção, Estação de Embalagem, cofre de stock e garagem de estacionamento. Tem 2 saídas (Rua Central + Beco Norte) para evitar emboscadas.
-2. **Fornecedor do Cais (Sul-Centro):** Compra de matérias-primas; próximo do Armazém 4B para reduzir tempo morto no início.
-3. **Bairro Operário & Praça (Norte):** 6–8 pontos fixos de entrega de clientes, ligados por becos que servem de rotas de fuga.
-4. **Avenida da Esquadra (Este):** Via mais rápida entre o Sul e o Norte, mas com spawn e patrulha constante da PMP — decisão clássica de risco vs. velocidade.
-5. **Tasca "Âncora Torta" (Nordeste):** Ponto de encontro com o Tio Brito para avançar missões e pagar a dívida.
+### 6.3 Points of Interest (POIs)
+1. **Warehouse 4B (West-Center):** Player hideout, Production Station, Packaging Station, stock safe and parking garage. Has 2 exits (Central St + North Alley) to avoid ambushes.
+2. **Dock Supplier (South-Center):** Raw material purchases; close to Warehouse 4B to cut early-game dead time.
+3. **Workers' Quarter & Square (North):** 6–8 fixed customer drop-off points, linked by alleys that double as escape routes.
+4. **Station Avenue (East):** Fastest route between South and North, but with constant PMP spawns and patrols — the classic risk vs. speed decision.
+5. **"Crooked Anchor" Tavern (Northeast):** Meeting point with Uncle Brito to advance missions and pay off the debt.
 
 ---
 
-## 7. Escopo MVP vs. Pós-MVP (Realismo para Steam)
+## 7. MVP vs. Post-MVP Scope (Steam Realism)
 
-| Funcionalidade | MVP (Sprint 1–2 / Demo Jogável) | Pós-MVP (Early Access / Lançamento Steam) |
+| Feature | MVP (Sprints 1–2 / Playable Demo) | Post-MVP (Early Access / Steam Launch) |
 | --- | --- | --- |
-| **Mapa** | 1 Bairro (Docas Velhas) | 3–4 Bairros (Baixa, Zona Industrial, Subúrbios Ricos) |
-| **Produtos** | 3 produtos (Tier 1–3) + Embalagem | Misturas personalizadas com efeitos nos clientes (tipo *Schedule I*) |
-| **Veículos** | 3 veículos (Sedan, Carrinha, Coupé) + Carro Polícia | 12+ veículos, motas, dano visual por zonas, personalização |
-| **Combate** | Atropelamento/colisão + fuga (foco condução) | Armas de fogo top-down estilo *GTA 2*, tiroteios entre facções |
-| **Gestão** | 1 Esconderijo + 1 Corredor automático | Múltiplas propriedades, lavagem de dinheiro, rede de distribuidores |
-| **Polícia** | Níveis 1–3 | Níveis 1–5 (SWAT, helicóptero com holofote) |
-| **Áudio** | SFX core + 1 faixa ambiente/ação dinâmica | 3 estações de rádio nos carros com locutores satíricos |
+| **Map** | 1 District (Docas Velhas) | 3–4 Districts (Downtown, Industrial Zone, Rich Suburbs) |
+| **Products** | 3 products (Tier 1–3) + Packaging | Custom mixes with effects on customers (*Schedule I* style) |
+| **Vehicles** | 3 vehicles (Sedan, Van, Coupé) + Police Car | 12+ vehicles, motorbikes, zoned visual damage, customization |
+| **Combat** | Ramming/running over + escape (driving focus) | *GTA 2*-style top-down firearms, faction shootouts |
+| **Management** | 1 Hideout + 1 automated Runner | Multiple properties, money laundering, distributor network |
+| **Police** | Levels 1–3 | Levels 1–5 (SWAT, helicopter with searchlight) |
+| **Audio** | Core SFX + 1 dynamic ambient/action track | 3 in-car radio stations with satirical hosts |
 
 ---
 
-## 8. Notas de Integração para a Equipa (Sprint 1)
+## 8. Integration Notes for the Team (Sprint 1)
 
-- **@Engenheiro Godot & Física:**
-  - Priorizar no protótipo base: movimento a pé (`CharacterBody2D`), entrar/sair do carro (`E`), condução arcade com derrapagem controlada, 1 estação funcional de produção/venda no Armazém 4B, contador de `WKC`, inventário simples e `WantedLevel` (0–3) ligado ao HUD.
-  - Guardar dados de produtos/upgrades em `Resource` (`.tres`) ou JSON em `game/data/` usando os IDs da Secção 3 para facilitar o balanceamento.
-- **@Arte 2D & Assets:**
-  - Tile base `32×32 px`, estética industrial neo-noir tipo *GTA 2* (asfalto escuro, marcações amarelas/brancas, telhados com leve profundidade 2.5D, luzes quentes nos candeeiros).
-  - Prioridade Sprint 1: tiles de estrada/passeio/parede/água, sprite do Vasco, Sedan "Sucata", Carro Patrulha PMP e ícones de HUD (`WKC`, estrela de procura, produto, telemóvel).
-- **@Áudio & Banda Sonora:**
-  - SFX prioritários: notificação de pedido (pager/telemóvel), caixa registadora/venda, motor/aceleração, derrapagem/colisão e sirene policial com efeito posicional 2D.
-- **@QA & Lançamento Steam:**
-  - Validar no Sprint 1 que o loop completo (comprar/produzir → conduzir → vender → subir dinheiro → testar procura policial) fecha sem bloqueios e exporta limpo em Windows x86_64 e macOS Universal.
+- **@Godot & Physics Engineer:**
+  - Prioritise in the base prototype: on-foot movement (`CharacterBody2D`), entering/exiting the car (`E`), arcade driving with controlled drift, 1 working production/sale station at Warehouse 4B, a `WKC` counter, simple inventory and `WantedLevel` (0–3) wired to the HUD.
+  - Store product/upgrade data in `Resource` (`.tres`) or JSON under `game/data/` using the IDs from Section 3 to make balancing easier.
+- **@2D Art & Assets:**
+  - Base tile `32×32 px`, *GTA 2*-style industrial neo-noir look (dark asphalt, yellow/white markings, rooftops with slight 2.5D depth, warm streetlights).
+  - Sprint 1 priority: road/sidewalk/wall/water tiles, Vasco sprite, "Junker" sedan, PMP patrol car and HUD icons (`WKC`, wanted star, product, phone).
+- **@Audio & Soundtrack:**
+  - Priority SFX: order notification (pager/phone), cash register/sale, engine/acceleration, skid/collision and police siren with 2D positional effect.
+- **@QA & Steam Launch:**
+  - In Sprint 1, validate that the full loop (buy/produce → drive → sell → grow cash → test police wanted level) closes without blockers and exports cleanly on Windows x86_64 and macOS Universal.
 
 ---
 
-## 9. Sistemas Pós-MVP (Documentos Ligados)
+## 9. Post-MVP Systems (Linked Documents)
 
-| Sistema | Fase | Documento | Resumo |
+| System | Phase | Document | Summary |
 | --- | :---: | --- | --- |
-| **Rede de Influência** (corrupção & poder político) | 4 | [`SYSTEM_INFLUENCE.md`](./SYSTEM_INFLUENCE.md) | 4 níveis (Rua → Câmara → Parlamento → Governo), medidor global de Exposição, Lealdade por contacto, escolhas morais e finais. O jogador nunca lucra com tráfico de pessoas. |
+| **Influence Network** (corruption & political power) | 4 | [`SYSTEM_INFLUENCE.md`](./SYSTEM_INFLUENCE.md) | 4 tiers (Street → City Hall → Parliament → Government), global Exposure meter, per-contact Loyalty, Media Control, moral choices and endings. The player never profits from human trafficking. |
