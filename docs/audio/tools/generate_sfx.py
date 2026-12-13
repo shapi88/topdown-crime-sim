@@ -378,6 +378,200 @@ def gen_traffic_ambience_loop(sr: int = 16000) -> list[float]:
         SAMPLE_RATE = saved
 
 
+# ---------------------------------------------------------------------------
+# Sprint 2: combat (weapons, player damage)
+# ---------------------------------------------------------------------------
+
+def _noise_burst(rng: random.Random, n: int, decay_s: float, cutoff: float) -> list[float]:
+    raw = [rng.uniform(-1.0, 1.0) * math.exp(-(i / SAMPLE_RATE) / decay_s) for i in range(n)]
+    return lowpass_1pole(raw, cutoff)
+
+
+def _click(out: list[float], start: float, amp: float, freq: float, decay: float, rng: random.Random) -> None:
+    i0 = int(start * SAMPLE_RATE)
+    for k in range(int(0.04 * SAMPLE_RATE)):
+        if i0 + k >= len(out):
+            break
+        t = k / SAMPLE_RATE
+        env = math.exp(-t / decay)
+        out[i0 + k] += amp * env * (0.6 * math.sin(TWO_PI * freq * t) + 0.4 * rng.uniform(-1, 1))
+
+
+def _gunshot(seed: int, dur: float, crack_cut: float, body_hz: float, body_decay: float,
+             tail_decay: float, tail_cut: float, mech_hz: float) -> list[float]:
+    rng = random.Random(seed)
+    n = int(SAMPLE_RATE * dur)
+    crack = _noise_burst(rng, n, 0.006, crack_cut)
+    tail = _noise_burst(rng, n, tail_decay, tail_cut)
+    out = [0.0] * n
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        sweep = body_hz * (1.0 + 1.5 * math.exp(-t / 0.01))
+        body = math.sin(TWO_PI * sweep * t) * math.exp(-t / body_decay)
+        out[i] = 1.4 * crack[i] + 0.9 * body + 0.8 * tail[i]
+        out[i] = math.tanh(1.8 * out[i])
+    _click(out, 0.012, 0.35, mech_hz, 0.004, rng)
+    return apply_fade(normalize(out, 0.95), 0.5, 40)
+
+
+def gen_pistol_shot() -> list[float]:
+    """Pistol: sharp crack, short punchy body, small mechanical slide click."""
+    return _gunshot(201, 0.45, 7000, 140, 0.03, 0.09, 2500, 3200)
+
+
+def gen_smg_shot() -> list[float]:
+    """SMG single round: lighter and shorter so it can retrigger fast (~12 rps)."""
+    return _gunshot(202, 0.22, 8000, 180, 0.018, 0.04, 3200, 3800)
+
+
+def gen_shotgun_shot() -> list[float]:
+    """Shotgun: heavy low boom, long rolling tail."""
+    return _gunshot(203, 0.85, 4500, 80, 0.07, 0.22, 1400, 2200)
+
+
+def gen_reload() -> list[float]:
+    """Magazine out, magazine in, slide rack (0.9 s)."""
+    rng = random.Random(210)
+    n = int(SAMPLE_RATE * 0.9)
+    out = [0.0] * n
+    _click(out, 0.02, 0.6, 1800, 0.006, rng)      # release
+    # mag slides out (short scrape)
+    for k in range(int(0.07 * SAMPLE_RATE)):
+        i = int(0.05 * SAMPLE_RATE) + k
+        out[i] += 0.25 * rng.uniform(-1, 1) * (1 - k / (0.07 * SAMPLE_RATE))
+    _click(out, 0.38, 0.9, 1200, 0.010, rng)      # mag seated
+    _click(out, 0.395, 0.5, 2600, 0.005, rng)
+    for k in range(int(0.06 * SAMPLE_RATE)):      # slide back scrape
+        i = int(0.62 * SAMPLE_RATE) + k
+        out[i] += 0.3 * rng.uniform(-1, 1)
+    _click(out, 0.68, 1.0, 1500, 0.012, rng)      # slide forward
+    _click(out, 0.69, 0.6, 3000, 0.006, rng)
+    out = lowpass_1pole(out, 7000)
+    return apply_fade(normalize(out, 0.85), 1, 30)
+
+
+def gen_dry_fire() -> list[float]:
+    """Empty trigger click: tiny, dry, metallic (0.15 s)."""
+    rng = random.Random(220)
+    n = int(SAMPLE_RATE * 0.15)
+    out = [0.0] * n
+    _click(out, 0.005, 1.0, 2400, 0.004, rng)
+    _click(out, 0.02, 0.4, 4200, 0.003, rng)
+    return apply_fade(normalize(out, 0.7), 0.5, 20)
+
+
+def gen_player_hurt() -> list[float]:
+    """Player takes damage: body thump + short low 'oof' formant, non-verbal (0.35 s)."""
+    rng = random.Random(230)
+    n = int(SAMPLE_RATE * 0.35)
+    thump = _noise_burst(rng, n, 0.03, 600)
+    out = [0.0] * n
+    phase = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        f0 = 150 * (1.0 - 0.35 * t / 0.35)
+        phase += TWO_PI * f0 / SAMPLE_RATE
+        # crude vowel 'o' via weighted harmonics (formants ~450/800 Hz)
+        voice = 0.0
+        for h in range(1, 9):
+            fh = f0 * h
+            w = math.exp(-((fh - 450) / 180) ** 2) + 0.6 * math.exp(-((fh - 800) / 220) ** 2)
+            voice += w * math.sin(h * phase)
+        env = min(1.0, t / 0.015) * math.exp(-max(0.0, t - 0.05) / 0.08)
+        out[i] = 1.2 * thump[i] + 0.55 * voice * env
+    return apply_fade(normalize(out, 0.85), 1, 30)
+
+
+# ---------------------------------------------------------------------------
+# Sprint 2: arcade UI (Metal Slug 2 style HUD)
+# ---------------------------------------------------------------------------
+
+def _square(phase: float) -> float:
+    return 1.0 if math.sin(phase) >= 0 else -1.0
+
+
+def gen_ui_click() -> list[float]:
+    """Button press: chunky metal tick + square blip (0.08 s)."""
+    rng = random.Random(300)
+    n = int(SAMPLE_RATE * 0.08)
+    out = [0.0] * n
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        out[i] = 0.35 * _square(TWO_PI * 880 * t) * math.exp(-t / 0.02)
+    _click(out, 0.0, 0.8, 2000, 0.005, rng)
+    return apply_fade(normalize(lowpass_1pole(out, 6000), 0.7), 0.3, 15)
+
+
+def gen_ui_focus() -> list[float]:
+    """Hover/focus move: soft short square tick (0.05 s)."""
+    n = int(SAMPLE_RATE * 0.05)
+    out = [0.3 * _square(TWO_PI * 1320 * i / SAMPLE_RATE) * math.exp(-(i / SAMPLE_RATE) / 0.012) for i in range(n)]
+    return apply_fade(normalize(lowpass_1pole(out, 5000), 0.45), 0.3, 10)
+
+
+def gen_ui_back() -> list[float]:
+    """Back/cancel: two descending square blips (0.14 s)."""
+    n = int(SAMPLE_RATE * 0.14)
+    out = [0.0] * n
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        f = 880 if t < 0.06 else 587
+        tt = t if t < 0.06 else t - 0.06
+        out[i] = 0.35 * _square(TWO_PI * f * t) * math.exp(-tt / 0.03)
+    return apply_fade(normalize(lowpass_1pole(out, 5000), 0.6), 0.3, 15)
+
+
+def gen_ui_wkc_gain() -> list[float]:
+    """Woke Coin gained: arcade coin 'ka-ching' (B5 -> E6 square + shimmer, 0.45 s)."""
+    n = int(SAMPLE_RATE * 0.45)
+    out = [0.0] * n
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        if t < 0.07:
+            v = 0.4 * _square(TWO_PI * 987.77 * t)
+        else:
+            tt = t - 0.07
+            v = 0.4 * _square(TWO_PI * 1318.51 * t) * math.exp(-tt / 0.18)
+            v += 0.15 * math.sin(TWO_PI * 2637.0 * t) * math.exp(-tt / 0.12)
+        out[i] = v
+    return apply_fade(normalize(lowpass_1pole(out, 7000), 0.75), 0.3, 40)
+
+
+def gen_ui_wanted_up() -> list[float]:
+    """Wanted level up: dry triple alarm stab (0.55 s)."""
+    n = int(SAMPLE_RATE * 0.55)
+    out = [0.0] * n
+    for b in range(3):
+        start = b * 0.16
+        for k in range(int(0.12 * SAMPLE_RATE)):
+            i = int(start * SAMPLE_RATE) + k
+            if i >= n:
+                break
+            t = k / SAMPLE_RATE
+            env = min(1.0, t / 0.004) * math.exp(-t / 0.06)
+            gt = i / SAMPLE_RATE
+            out[i] += env * (0.5 * _square(TWO_PI * 740 * gt) + 0.35 * _square(TWO_PI * 1110 * gt))
+    return apply_fade(normalize(lowpass_1pole(out, 4500), 0.8), 0.3, 30)
+
+
+def gen_phone_vibrate() -> list[float]:
+    """Phone vibration: two buzzes of a 170 Hz motor with rattle (0.6 s)."""
+    rng = random.Random(330)
+    n = int(SAMPLE_RATE * 0.6)
+    out = [0.0] * n
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        on = (0.0 <= t < 0.22) or (0.32 <= t < 0.54)
+        if not on:
+            continue
+        local = t if t < 0.22 else t - 0.32
+        env = min(1.0, local / 0.01) * min(1.0, (0.22 - local) / 0.01)
+        buzz = math.sin(TWO_PI * 170 * t)
+        rattle = rng.uniform(-1, 1) * (0.5 + 0.5 * math.sin(TWO_PI * 170 * t)) * 0.4
+        out[i] = env * (math.tanh(2.0 * buzz) * 0.7 + rattle)
+    return apply_fade(normalize(lowpass_1pole(out, 2500), 0.6), 1, 20)
+
+
 def floats_to_pcm16_bytes(samples: list[float]) -> bytes:
     ints = [int(clamp(s) * 32767.0) for s in samples]
     return struct.pack(f"<{len(ints)}h", *ints)
@@ -413,7 +607,7 @@ def write_wav(path: str, samples: list[float], mix_rate: int = SAMPLE_RATE) -> N
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generates the Sprint 1 base SFX for Godot 4.3.")
+    parser = argparse.ArgumentParser(description="Generates the game SFX, UI sounds and ambience for Godot 4.3.")
     parser.add_argument("--out-dir", default="sfx", help="Output folder for the .tres files")
     parser.add_argument("--wav-dir", default="", help="Optional folder to export .wav copies")
     args = parser.parse_args()
@@ -434,13 +628,27 @@ def main() -> None:
         ("sfx_firetruck_siren_loop", gen_firetruck_siren_loop, True),
         ("sfx_ambulance_siren_loop", gen_ambulance_siren_loop, True),
         ("amb_traffic_loop", gen_traffic_ambience_loop, True),
+        # Sprint 2: combat
+        ("sfx_pistol_shot", gen_pistol_shot, False),
+        ("sfx_smg_shot", gen_smg_shot, False),
+        ("sfx_shotgun_shot", gen_shotgun_shot, False),
+        ("sfx_reload", gen_reload, False),
+        ("sfx_dry_fire", gen_dry_fire, False),
+        ("sfx_player_hurt", gen_player_hurt, False),
+        # Sprint 2: arcade UI
+        ("ui_click", gen_ui_click, False),
+        ("ui_focus", gen_ui_focus, False),
+        ("ui_back", gen_ui_back, False),
+        ("ui_wkc_gain", gen_ui_wkc_gain, False),
+        ("ui_wanted_up", gen_ui_wanted_up, False),
+        ("ui_phone_vibrate", gen_phone_vibrate, False),
     ]
     rates = {"amb_traffic_loop": 16000}
 
     for name, fn, loop in specs:
         samples = fn()
         rate = rates.get(name, SAMPLE_RATE)
-        sub = "ambience" if name.startswith("amb_") else ""
+        sub = "ambience" if name.startswith("amb_") else ("ui" if name.startswith("ui_") else "")
         target_dir = os.path.join(args.out_dir, "..", sub) if sub else args.out_dir
         os.makedirs(target_dir, exist_ok=True)
         tres_path = os.path.normpath(os.path.join(target_dir, f"{name}.tres"))
