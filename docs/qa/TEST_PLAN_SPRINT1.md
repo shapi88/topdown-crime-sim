@@ -1,136 +1,142 @@
-# Plano de Testes — Sprint 1 (MVP: Bairro 1 — Docas Velhas)
+# Test Plan — Sprint 1 (MVP: District 1 — Docas Velhas)
 
-**Projeto:** Top-Down Crime Sim (GTA 2 × Schedule I)  
-**Motor:** Godot 4.3  
-**Responsável:** QA & Lançamento Steam  
-**Alvos de Build:** Windows Desktop (`x86_64`) e macOS (`Universal`)  
-
----
-
-## 1. Objetivo do Sprint 1
-
-Validar que o protótipo jogável do **Bairro 1 (Docas Velhas)** cumpre o mínimo viável de diversão, estabilidade e exportação multiplataforma, garantindo que:
-
-1. O projeto abre e corre em **Godot 4.3** sem erros de script, nós partidos ou recursos em falta.
-2. O loop base (*andar a pé → conduzir → produzir/vender → ver progresso no HUD*) funciona de ponta a ponta sem bloqueios.
-3. O pipeline de CI (`.github/workflows/build-executables.yml`) gera executáveis funcionais para **Windows** e **macOS** a partir da branch `main`.
+**Project:** Top-Down Crime Sim (GTA 2 × Schedule I)  
+**Engine:** Godot 4.3  
+**Owner:** QA & Steam Launch  
+**Build targets:** Windows Desktop (`x86_64`) and macOS (`Universal`)  
 
 ---
 
-## 2. Critérios de Aceitação e Casos de Teste (MVP)
+## 1. Sprint 1 Goal
 
-### 2.1 Arranque, Integridade do Projeto e Performance
+Validate that the playable prototype of **District 1 (Docas Velhas)** meets the minimum bar for fun, stability and cross-platform export, ensuring that:
 
-| ID | Área | Caso de Teste | Critério de Aceitação | Prioridade |
-| --- | --- | --- | --- | --- |
-| `TC-S1-001` | Arranque | Abrir `game/project.godot` em Godot 4.3 e lançar a cena principal | Zero erros no Debugger/Output; zero caminhos `res://` quebrados (validado com case-sensitivity Linux). | Blocker |
-| `TC-S1-002` | Performance | Jogar 5 minutos contínuos no Bairro 1 (a pé + carro) em 1920×1080 | Frame rate estável ≥ 60 FPS; sem spikes de frame time > 33 ms ao entrar/sair de veículos ou atualizar HUD. | Crítico |
-| `TC-S1-003` | Resoluções | Testar janela em 1280×720, 1920×1080 e ecrã inteiro | HUD permanece legível, ancorado corretamente e sem cortes ou sobreposições. | Maior |
-
-### 2.2 Movimento a Pé e Mapa (Docas Velhas)
-
-| ID | Área | Caso de Teste | Critério de Aceitação | Prioridade |
-| --- | --- | --- | --- | --- |
-| `TC-S1-010` | Movimento | Deslocação em 8 direções (WASD / setas) | Velocidade diagonal normalizada (não anda ~41% mais rápido na diagonal); resposta imediata sem deslize involuntário. | Crítico |
-| `TC-S1-011` | Colisões | Caminhar contra edifícios, passeios, obstáculos e limites do mapa | Jogador desliza suavemente nas paredes; impossível atravessar edifícios, sair do mapa ou ficar preso em cantos. | Blocker |
-| `TC-S1-012` | Câmara | Seguir jogador a pé por ruas e esquinas | Câmara top-down suave, sem jitter em subpixels nem perda de visibilidade do jogador. | Maior |
-
-### 2.3 Condução Arcade 2D (Game Feel GTA 2)
-
-| ID | Área | Caso de Teste | Critério de Aceitação | Prioridade |
-| --- | --- | --- | --- | --- |
-| `TC-S1-020` | Entrar/Sair | Aproximar-se do carro, entrar, conduzir e sair (inclusive junto a paredes) | Transição limpa de controlo e câmara; ao sair junto a uma parede, o jogador nunca fica preso dentro da colisão do edifício ou do carro. | Blocker |
-| `TC-S1-021` | Física Arcade | Acelerar, travar, marcha-atrás, virar a baixa/alta velocidade e fazer drift | Direção responsiva; drift controlável e divertido; carro não gira sobre o próprio eixo parado (salvo se intencional por design). | Crítico |
-| `TC-S1-022` | Colisões | Colidir frontal e lateralmente contra edifícios em velocidade máxima | Sem tunelamento (atravessar paredes), sem vibração infinita da física e sem crash. | Crítico |
-
-### 2.4 Core Loop Económico Mínimo (Schedule I)
-
-| ID | Área | Caso de Teste | Critério de Aceitação | Prioridade |
-| --- | --- | --- | --- | --- |
-| `TC-S1-030` | Produção | Interagir com a estação de produção para gerar produto | Ciclo completo funciona; feedback visual/sonoro claro; produto entra no inventário/estado sem erros. | Blocker |
-| `TC-S1-031` | Venda | Vender produto gerado no ponto de venda/cliente | Stock reduz na quantidade exata e dinheiro no HUD aumenta no valor definido no `GDD_MVP.md`. | Blocker |
-| `TC-S1-032` | Edge Cases | Spammar tecla de interação (produção/venda) ou tentar vender com stock 0 | Sem duplicação de dinheiro/itens, sem valores negativos e sem erro de script. | Crítico |
-
-### 2.5 Integração de Arte 2D, UI e Áudio
-
-| ID | Área | Caso de Teste | Critério de Aceitação | Prioridade |
-| --- | --- | --- | --- | --- |
-| `TC-S1-040` | Arte 2D | Verificar sprites/tilesets 32×32 em `game/assets/art/` | Escala coerente entre jogador, carro e estradas; sem blur indesejado (filtro Nearest se pixel art) e sem transparências partidas. | Maior |
-| `TC-S1-041` | Áudio | Verificar `AudioBus` e SFX (motor, colisão, venda, notificação, sirene) | Sons disparam no momento certo; sem clipping/distorção; ausência de erros de stream em falta; volume do motor para ao sair do carro. | Maior |
-| `TC-S1-042` | Licenças | Confirmar origem dos assets em `docs/audio/` e `docs/art/` | Todos os ficheiros listados têm licença comercial limpa para distribuição na Steam. | Crítico |
+1. The project opens and runs in **Godot 4.3** with no script errors, broken nodes or missing resources.
+2. The base loop (*walk → drive → produce/sell → see progress on the HUD*) works end to end with no blockers.
+3. The CI pipeline (`.github/workflows/build-executables.yml`) produces working **Windows** and **macOS** executables from the `main` branch.
 
 ---
 
-## 3. Validação do Workflow CI de Executáveis (Windows e macOS)
+## 2. Acceptance Criteria and Test Cases (MVP)
 
-### 3.1 Auditoria Técnica Atual (`.github/workflows/build-executables.yml` e `game/export_presets.cfg`)
+### 2.1 Startup, Project Integrity and Performance
 
-Estado atual verificado no repositório:
-- **Trigger:** `push` em `main` com alterações em `game/**` ou no próprio workflow, mais `workflow_dispatch` manual.
-- **Container:** `barichello/godot-ci:4.3` em `ubuntu-latest`.
-- **Presets definidos em `game/export_presets.cfg`:**
+| ID | Area | Test Case | Acceptance Criteria | Priority |
+| --- | --- | --- | --- | --- |
+| `TC-S1-001` | Startup | Open `game/project.godot` in Godot 4.3 and run the main scene | Zero errors in Debugger/Output; zero broken `res://` paths (validated with Linux case sensitivity). | Blocker |
+| `TC-S1-002` | Performance | Play 5 continuous minutes in District 1 (on foot + car) at 1920×1080 | Stable ≥ 60 FPS; no frame time spikes > 33 ms when entering/exiting vehicles or updating the HUD. | Critical |
+| `TC-S1-003` | Resolutions | Test windowed 1280×720, 1920×1080 and fullscreen | HUD stays readable, correctly anchored, with no clipping or overlap. Large money values use the short form (e.g. `1.5 M WKC`) and never get cut off at 1280×720 or 1280×800 (Steam Deck). | Major |
+
+### 2.2 On-Foot Movement and Map (Docas Velhas)
+
+| ID | Area | Test Case | Acceptance Criteria | Priority |
+| --- | --- | --- | --- | --- |
+| `TC-S1-010` | Movement | 8-direction movement (WASD / arrows) | Normalised diagonal speed (not ~41% faster diagonally); immediate response with no unintended sliding. | Critical |
+| `TC-S1-011` | Collisions | Walk into buildings, sidewalks, obstacles and map edges | Player slides smoothly along walls; impossible to pass through buildings, leave the map or get stuck in corners. | Blocker |
+| `TC-S1-012` | Camera | Follow the player on foot through streets and corners | Smooth top-down camera, no sub-pixel jitter, player always visible. | Major |
+
+### 2.3 Arcade 2D Driving (GTA 2 Game Feel)
+
+| ID | Area | Test Case | Acceptance Criteria | Priority |
+| --- | --- | --- | --- | --- |
+| `TC-S1-020` | Enter/Exit | Approach the car, enter, drive and exit (including next to walls) | Clean handover of control and camera; when exiting next to a wall the player never ends up inside the building or car collision. | Blocker |
+| `TC-S1-021` | Arcade physics | Accelerate, brake, reverse, turn at low/high speed and drift | Responsive steering; drift is controllable and fun; the car does not spin in place when stopped (unless intended by design). | Critical |
+| `TC-S1-022` | Collisions | Hit buildings head-on and sideways at top speed | No tunnelling through walls, no endless physics jitter and no crash. | Critical |
+
+### 2.4 Minimum Economy Core Loop (Schedule I)
+
+| ID | Area | Test Case | Acceptance Criteria | Priority |
+| --- | --- | --- | --- | --- |
+| `TC-S1-030` | Production | Interact with the production station to make product | Full cycle works; clear visual/audio feedback; product enters inventory/state without errors. | Blocker |
+| `TC-S1-031` | Sales | Sell the produced product at the sale point/customer | Stock drops by the exact amount and the HUD money rises by the value defined in `GDD_MVP.md` (shown as `<value> WKC`). | Blocker |
+| `TC-S1-032` | Edge cases | Spam the interact key (production/sale) or try to sell with 0 stock | No money/item duplication, no negative values and no script errors. | Critical |
+
+### 2.5 2D Art, UI, Audio and Localisation Integration
+
+| ID | Area | Test Case | Acceptance Criteria | Priority |
+| --- | --- | --- | --- | --- |
+| `TC-S1-040` | 2D art | Check 32×32 sprites/tilesets in `game/assets/art/` | Consistent scale between player, car and roads; no unwanted blur (Nearest filter) and no broken transparency. | Major |
+| `TC-S1-041` | Audio | Check the `AudioBus` layout and SFX (engine, collision, sale, notification, siren) | Sounds fire at the right moment; no clipping/distortion; no missing stream errors; engine sound stops when exiting the car. | Major |
+| `TC-S1-042` | Licences | Confirm asset sources in `docs/audio/` and `docs/art/` | Every listed file has a clean commercial licence for distribution on Steam. | Critical |
+| `TC-S1-043` | Localisation | Play with English as default and switch to PT-PT (when available) | Every HUD, prompt, notification and menu string goes through `tr()`; no raw translation keys or hard-coded Portuguese text visible in English. | Major |
+| `TC-S1-044` | Clean exit | Close the window (Alt+F4 / Cmd+Q) and use "Quit" from the pause menu with engine and siren playing | Process exits with code 0 and no "resources still in use at exit" error. | Major |
+
+---
+
+## 3. CI Executable Workflow Validation (Windows and macOS)
+
+### 3.1 Current Technical Audit (`.github/workflows/build-executables.yml` and `game/export_presets.cfg`)
+
+State verified in the repository:
+- **Trigger:** `push` to `main` with changes in `game/**` or the workflow itself, plus manual `workflow_dispatch`.
+- **Container:** `barichello/godot-ci:4.3` on `ubuntu-latest`.
+- **Presets in `game/export_presets.cfg`:**
   - `Windows Desktop` (`x86_64`, `binary_format/embed_pck=true`) → `builds/windows/TopDownCrimeSim.exe`
   - `macOS` (`universal`, `codesign=0`, `notarization=0`) → `builds/macos/TopDownCrimeSim-macOS.zip`
 
-### 3.2 Pontos de Atenção Identificados no CI (A Validar no Primeiro Build Real)
+### 3.2 CI Risks (To Validate on the First Real Build)
 
-1. **Importação Headless de Recursos (Risco Alto):**  
-   O workflow chama diretamente `godot --headless --verbose --export-release ...` sem um passo prévio de importação (`godot --headless --import`). Assim que `game/assets/art/` (PNG) e `game/assets/audio/` (WAV/OGG) existirem no repositório, o primeiro export num runner limpo (sem `.godot/imported/`) pode falhar ou omitir recursos se a importação prévia não correr.  
-   - *Ação QA:* Assim que `game/project.godot` entrar em `main`, validar os logs do job `Export Godot 4 (Windows & macOS)`. Se houver falhas de importação, abrir PR para adicionar `godot --headless --import` antes dos exports.
-2. **Validação de Artifacts Não Vazios:**  
-   Atualmente o workflow faz upload da pasta `builds/windows/` e `builds/macos/` sem validar que os ficheiros `.exe` e `.zip` existem e têm tamanho > 0 bytes. Recomendado adicionar um step de verificação após o export.
-3. **macOS Gatekeeper no MVP:**  
-   Como `codesign/codesign=0` e `notarization/notarization=0`, os binários de Sprint 1 são válidos para testes internos (no macOS pode ser necessário remover quarentena via `xattr -cr TopDownCrimeSim.app` ou abrir com clique direito → *Abrir*). Assinatura Apple Developer e notarização entram na fase pré-Steam.
-4. **Windows `.pck` embutido:**  
-   `embed_pck=true` facilita a partilha de 1 único `.exe` durante os sprints. Para a Steam (SteamPipe), avaliar antes do lançamento manter `.pck` separado se os updates ficarem grandes, para otimizar patches diferenciais.
+1. **Headless resource import (high risk):**  
+   The original workflow calls `godot --headless --verbose --export-release ...` with no prior import step (`godot --headless --import`). On a clean runner (no `.godot/imported/`) the export can fail or omit resources.  
+   - *Status:* Fixed in branch `ci/headless-import` (PR pending). Art and audio are currently native `.tres` resources, which need no import, but the step protects future PNG/OGG assets.
+2. **Export templates path:**  
+   In GitHub Actions containers `HOME` is `/github/home`, while the `godot-ci` image installs templates under `/root`. Without copying them the export fails with "No export template found". Fixed in `ci/headless-import`.
+3. **Non-empty artifact validation:**  
+   Godot can exit with code 0 even when an export fails. `ci/headless-import` checks that the `.exe` and `.zip` exist, are at least 10 MB, and that the `.zip` contains a `.app`.
+4. **macOS Gatekeeper during the MVP:**  
+   With `codesign/codesign=0` and `notarization/notarization=0`, Sprint 1 binaries are for internal testing only (macOS may require `xattr -cr TopDownCrimeSim.app` or right-click → *Open*). Apple Developer signing and notarisation come in the pre-Steam phase.
+5. **Embedded Windows `.pck`:**  
+   `embed_pck=true` makes sharing a single `.exe` easy during sprints. Before launch, evaluate a separate `.pck` for SteamPipe if updates get large, to keep patches small.
 
-### 3.3 Checklist de Smoke Test aos Binários do CI
+### 3.3 Smoke Test Checklist for CI Binaries
 
-Sempre que o workflow gerar novos artifacts em `main`:
-- [ ] Workflow concluiu com estado **verde** sem erros críticos nos logs do Godot.
-- [ ] Artifact `TopDownCrimeSim-Windows` contém `TopDownCrimeSim.exe` e arranca no Windows 10/11 sem DLLs em falta.
-- [ ] Artifact `TopDownCrimeSim-macOS` contém `TopDownCrimeSim-macOS.zip` com `.app` Universal que arranca em Apple Silicon (M1–M4) e Intel.
-- [ ] Em ambos os sistemas: cena principal carrega, input responde, condução funciona, 1 ciclo produção→venda completa e o jogo fecha de forma limpa (sem processos órfãos).
+Every time the workflow produces new artifacts on `main`:
+- [ ] Workflow finished **green** with no critical errors in the Godot logs.
+- [ ] `TopDownCrimeSim-Windows` artifact contains `TopDownCrimeSim.exe` and it starts on Windows 10/11 with no missing DLLs.
+- [ ] `TopDownCrimeSim-macOS` artifact contains `TopDownCrimeSim-macOS.zip` with a Universal `.app` that starts on Apple Silicon (M1–M4) and Intel.
+- [ ] On both systems: main scene loads, input responds, driving works, one full production → sale cycle completes and the game exits cleanly (no orphan processes).
 
 ---
 
-## 4. Protocolo de Reporte de Bugs e Severidade
+## 4. Bug Reporting Protocol and Severity
 
-### Níveis de Severidade
-- **S0 — Blocker:** Crash no arranque, export CI partido, corrupção de save ou bloqueio total do core loop. Impede fecho do sprint.
-- **S1 — Crítico:** Quebra major de gameplay (ex.: jogador preso fora do mapa, dinheiro infinito/negativo, carro impossível de controlar).
-- **S2 — Maior:** Funcionalidade funciona mas com degradação séria (ex.: HUD cortado em 720p, SFX ausente ou em loop infinito, quedas de FPS).
-- **S3 — Menor:** Detalhe visual/sonoro pequeno, typo, desalinhamento ligeiro de UI.
+### Severity Levels
+- **S0 — Blocker:** Crash on startup, broken CI export, save corruption or full core loop blocker. Prevents closing the sprint.
+- **S1 — Critical:** Major gameplay break (e.g. player stuck outside the map, infinite/negative money, uncontrollable car).
+- **S2 — Major:** Feature works but seriously degraded (e.g. HUD clipped at 720p, missing or endlessly looping SFX, FPS drops).
+- **S3 — Minor:** Small visual/audio detail, typo, slight UI misalignment.
 
-### Template de Bug Report (GitHub Issues / Grupo Equipa GameDev)
+### Bug Report Template (GitHub Issues / Equipa GameDev group)
 
 ```markdown
-### [S1] Título curto e objetivo do bug
-- **Build / Commit:** `<sha>` (Editor Godot 4.3 / Windows .exe / macOS .app)
-- **Área:** Física / Condução / Economia / UI / Áudio / CI
-- **Frequência:** Sempre / Intermitente (ex.: 3 em 5)
+### [S1] Short, objective bug title
+- **Build / Commit:** `<sha>` (Godot 4.3 editor / Windows .exe / macOS .app)
+- **Area:** Physics / Driving / Economy / UI / Audio / Localisation / CI
+- **Frequency:** Always / Intermittent (e.g. 3 in 5)
 
-**Passos de Reprodução:**
+**Steps to reproduce:**
 1. ...
 2. ...
 3. ...
 
-**Resultado Obtido:**
+**Actual result:**
 ...
 
-**Resultado Esperado:**
+**Expected result:**
 ...
 
-**Causa Provável / Notas Técnicas:**
-(Opcional — ficheiro, cena ou sinal suspeito)
+**Likely cause / technical notes:**
+(Optional — suspected file, scene or signal)
 ```
 
 ---
 
-## 5. Critério de Saída de QA — Sprint 1 (Definition of Done)
+## 5. QA Exit Criteria — Sprint 1 (Definition of Done)
 
-O Sprint 1 só é dado como validado por QA quando:
-- [ ] 100% dos casos de teste **Blocker** (`TC-S1-001`, `TC-S1-011`, `TC-S1-020`, `TC-S1-030`, `TC-S1-031`) passam.
-- [ ] Zero bugs **S0** abertos e todos os **S1** corrigidos ou explicitamente adiados pelo `gamedev` (Produtor).
-- [ ] Build automática do GitHub Actions gera artifacts válidos para **Windows** e **macOS** a partir de `main`.
-- [ ] Smoke test confirmado nos binários exportados.
+Sprint 1 is only signed off by QA when:
+- [ ] 100% of **Blocker** test cases (`TC-S1-001`, `TC-S1-011`, `TC-S1-020`, `TC-S1-030`, `TC-S1-031`) pass.
+- [ ] Zero open **S0** bugs, and every **S1** fixed or explicitly deferred by `gamedev` (Producer).
+- [ ] The GitHub Actions build produces valid **Windows** and **macOS** artifacts from `main`.
+- [ ] Smoke test confirmed on the exported binaries.
+
+> Save/load (atomic write to `user://save.json` via `.tmp` + `.bak`, autosave on each sale, on exiting a car and every 2 minutes) is scheduled for Sprint 2 and will get its own test cases there.

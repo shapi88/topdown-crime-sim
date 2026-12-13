@@ -1,107 +1,110 @@
-# Checklist de Lançamento Steam (Steamworks)
+# Steam Launch Checklist (Steamworks)
 
-**Projeto:** Top-Down Crime Sim (GTA 2 × Schedule I)  
-**Motor:** Godot 4.3  
-**Plataformas Alvo:** Windows (`x86_64`), macOS (`Universal`) e avaliação de Linux / Steam Deck (Proton ou nativo)  
-**Responsável:** QA & Lançamento Steam  
-
----
-
-## Fase 1 — Conta Steamworks, AppID e Enquadramento Legal
-
-- [ ] Registar conta de parceiro **Steamworks** (entidade/empresa do Homolander).
-- [ ] Pagar taxa **Steam Direct** ($100 USD) e reservar o **AppID** oficial do jogo.
-- [ ] Completar formulários fiscais (W-8BEN / W-8BEN-E para Portugal/UE) e dados bancários.
-- [ ] Preencher o **Questionário de Conteúdo Maduro (Content Survey)** da Valve com rigor:
-  - *Atenção:* Por ser um jogo com temática de crime urbano, polícia e produção/distribuição ilícita (estilo *GTA 2* × *Schedule I*), declarar claramente referências a drogas/substâncias fictícias ou reais, violência estilizada 2D e linguagem, para evitar rejeição na revisão ou bloqueios regionais inesperados (ex.: Alemanha/Austrália).
-- [ ] Verificar disponibilidade comercial do nome final do jogo (Steam, domínios e marcas registadas).
+**Project:** Top-Down Crime Sim (GTA 2 × Schedule I)  
+**Engine:** Godot 4.3  
+**Target platforms:** Windows (`x86_64`), macOS (`Universal`), with Linux / Steam Deck (Proton or native) under evaluation  
+**Owner:** QA & Steam Launch  
 
 ---
 
-## Fase 2 — Página de Loja ("Coming Soon") e Estratégia de Wishlists
+## Phase 1 — Steamworks Account, AppID and Legal Setup
 
-*Objetivo: Publicar a página "Brevemente" o mais cedo possível (assim que houver Vertical Slice visualmente coeso) para começar a acumular wishlists.*
+- [ ] Register the **Steamworks** partner account (Homolander's company/entity).
+- [ ] Pay the **Steam Direct** fee ($100 USD) and reserve the game's official **AppID**.
+- [ ] Complete tax forms (W-8BEN / W-8BEN-E for Portugal/EU) and bank details.
+- [ ] Fill in Valve's **Mature Content Survey** accurately:
+  - *Note:* The game deals with urban crime, police, and illicit production/distribution (*GTA 2* × *Schedule I* style). Clearly declare references to drugs (fictional or real), stylised 2D violence, language, political corruption and the off-screen human trafficking theme tied to the rival faction (see `docs/design/SYSTEM_INFLUENCE.md` §6), to avoid review rejection or unexpected regional blocks (e.g. Germany/Australia).
+  - Plan for PEGI / ESRB / IARC ratings with the same declarations.
+- [ ] Check commercial availability of the final game name (Steam, domains and trademarks).
+- [ ] Review the in-game currency name ("Woke Coin", `WKC`) for trademark conflicts and for its tone on the store page and in reviews.
 
-### Materiais Gráficos Obrigatórios (coordenação com Arte 2D & Assets)
-- [ ] **Header Capsule:** 920 × 430 px (sem texto promocional/descontos/prémios).
-- [ ] **Small Capsule:** 462 × 174 px (logo muito legível em tamanho reduzido).
+---
+
+## Phase 2 — Store Page ("Coming Soon") and Wishlist Strategy
+
+*Goal: Publish the "Coming Soon" page as early as possible (once there is a visually coherent vertical slice) to start collecting wishlists.*
+
+### Required Graphics (coordinated with 2D Art & Assets)
+- [ ] **Header Capsule:** 920 × 430 px (no promotional text, discounts or awards).
+- [ ] **Small Capsule:** 462 × 174 px (logo very readable at small size).
 - [ ] **Main Capsule:** 1232 × 706 px.
 - [ ] **Vertical Capsule:** 748 × 896 px.
 - [ ] **Library Capsule:** 600 × 900 px.
-- [ ] **Library Hero:** 3840 × 1240 px (sem texto no centro).
-- [ ] **Library Logo:** PNG transparente (largura máx. 1280 px).
-- [ ] **Screenshots:** Mínimo 5 capturas reais de gameplay em **1920×1080** (mostrar condução, gestão/produção, perseguição policial, cidade à noite/dia e progressão do império).
-- [ ] **Trailer Principal:** 45–60 segundos; primeiros 5 segundos já em gameplay real (sem logos lentos de estúdio); música 100% livre de copyright para streaming/YouTube.
+- [ ] **Library Hero:** 3840 × 1240 px (no text in the centre).
+- [ ] **Library Logo:** transparent PNG (max width 1280 px).
+- [ ] **Screenshots:** at least 5 real gameplay captures at **1920×1080** (driving, management/production, police chase, city by night/day and empire progression).
+- [ ] **Main trailer:** 45–60 seconds; first 5 seconds already in real gameplay (no slow studio logos); music 100% copyright-free for streaming/YouTube.
 
-### Copy, Metadados e Descoberta
-- [ ] Descrição curta (≤ 300 caracteres) focada no gancho principal (*condução arcade top-down + gestão de império criminoso*).
-- [ ] Descrição longa com 2–3 GIFs curtos (< 5 MB) mostrando core loop, condução e fugas à polícia.
-- [ ] **Tags Steam** bem escolhidas (as primeiras 5 têm maior peso no algoritmo): ex. *Top-Down*, *Crime*, *Management*, *Driving*, *Sandbox*, *Action*, *Indie*, *2D*.
-- [ ] Idiomas suportados definidos e testados (mínimo recomendado para alcance comercial: **Inglês** + **Português**; avaliar Espanhol, Alemão, Francês, Chinês Simplificado).
-- [ ] Requisitos de sistema (Mínimos e Recomendados) medidos em hardware real para Windows e macOS.
+### Copy, Metadata and Discovery
+- [ ] Short description (≤ 300 characters) focused on the main hook (*top-down arcade driving + criminal empire management*).
+- [ ] Long description with 2–3 short GIFs (< 5 MB) showing the core loop, driving and police escapes.
+- [ ] Well-chosen **Steam tags** (the first 5 carry the most weight): e.g. *Top-Down*, *Crime*, *Management*, *Driving*, *Sandbox*, *Action*, *Indie*, *2D*.
+- [ ] Supported languages defined and tested: **English** (default) and **Portuguese (Portugal)** as second language; evaluate Brazilian Portuguese, Spanish, German, French and Simplified Chinese. Only list a language on the store once it is fully translated in-game.
+- [ ] System requirements (Minimum and Recommended) measured on real Windows and macOS hardware.
 
 ---
 
-## Fase 3 — Integração Técnica Steamworks & Compatibilidade
+## Phase 3 — Steamworks Technical Integration & Compatibility
 
-- [ ] Definir integração Steamworks para Godot 4.3 (ex.: **GodotSteam** compatível com exportações Windows/macOS/Linux sem quebrar o CI).
-- [ ] Configurar **SteamPipe** com depots separados por plataforma (`Windows x64`, `macOS Universal`, opcional `Linux x64`) e branches (`default`, `beta`, `qa-staging`).
-- [ ] **Steam Cloud Saves:**
-  - Guardar saves em `user://saves/` com formato versionado (JSON/Resource com número de versão e migração segura).
-  - Configurar Auto-Cloud no Steamworks e testar sincronização entre Windows e macOS (incluindo nomes de ficheiros case-sensitive).
-  - Garantir salvaguarda contra corrupção de save (escrita atómica: gravar `.tmp` → validar → substituir save principal + backup `.bak`).
+- [ ] Choose the Steamworks integration for Godot 4.3 (e.g. **GodotSteam**, compatible with Windows/macOS/Linux exports without breaking CI).
+- [ ] Configure **SteamPipe** with per-platform depots (`Windows x64`, `macOS Universal`, optional `Linux x64`) and branches (`default`, `beta`, `qa-staging`).
+- [ ] **Steam Cloud saves:**
+  - Store saves in `user://` with a versioned format (JSON/Resource with a version number and safe migration).
+  - Configure Auto-Cloud in Steamworks and test sync between Windows and macOS (including case-sensitive file names).
+  - Protect against save corruption (atomic write: write `.tmp` → validate → replace main save + keep `.bak`).
 - [ ] **Steam Achievements:**
-  - Definir 15–30 conquistas equilibradas (progressão de bairros, primeira venda, fuga nível 3 de procura, upgrades, desafios de condução).
-  - Garantir ícones desbloqueados (a cores) e bloqueados (escala de cinzentos) em 256×256 px.
-- [ ] **Suporte a Comando & Steam Deck:**
-  - Suporte completo a gamepad (Xbox / DualSense / Steam Deck) sem necessidade de rato nos menus.
-  - Glifos dinâmicos (teclado/rato vs. comando).
-  - Checklist **Steam Deck Verified**: resolução nativa 1280×800, texto legível sem lupa, 60 FPS estáveis, sem launcher externo, suporte a Steam Cloud.
+  - Define 15–30 balanced achievements (district progression, first sale, escaping wanted level 3, upgrades, driving challenges).
+  - Provide unlocked (colour) and locked (greyscale) icons at 256×256 px.
+- [ ] **Controller & Steam Deck support:**
+  - Full gamepad support (Xbox / DualSense / Steam Deck) with no mouse needed in menus.
+  - Dynamic glyphs (keyboard/mouse vs. controller).
+  - **Steam Deck Verified** checklist: native 1280×800, text readable without zoom, stable 60 FPS, no external launcher, Steam Cloud support.
+  - Steam Deck "Exit game" may kill the process without a close request: autosave must keep progress loss within the autosave interval.
 
 ---
 
-## Fase 4 — Qualidade de Build, Assinatura e Licenciamento
+## Phase 4 — Build Quality, Signing and Licensing
 
-- [ ] **macOS Code Signing & Notarization:** Configurar certificado *Developer ID Application* da Apple e notarização no pipeline de release (obrigatório para evitar bloqueios do Gatekeeper nos jogadores macOS).
-- [ ] **Windows Build:** Testar em Windows 10 e Windows 11 limpos; validar ausência de falsos positivos críticos no Windows Defender; avaliar assinatura Authenticode.
-- [ ] **Auditoria de Release:**
-  - Remover teclas de debug, cheats de teste, logs excessivos e assets não utilizados.
-  - Confirmar que o jogo arranca offline (sem depender de ligação ativa à internet).
-  - Confirmar que definições de vídeo, áudio (Master/Música/SFX) e controlos persistem entre sessões.
-- [ ] **Auditoria Legal de Assets:** Registo completo de licenças comerciais de toda a arte, fontes tipográficas, SFX, música e bibliotecas de terceiros.
-
----
-
-## Fase 5 — Playtest, Demo e Steam Next Fest
-
-- [ ] **Steam Playtest (Fechado):** Recolher feedback externo de 20–50 jogadores sobre curva de dificuldade da polícia, balanceamento económico e game feel da condução.
-- [ ] **Demo Pública (AppID de Demo associado):**
-  - 30–45 minutos de conteúdo polido no Bairro 1 (Docas Velhas), terminando com gancho claro + botão de *Adicionar à Lista de Desejos*.
-  - Separar ficheiros de save da Demo vs. Jogo Completo (ou suportar importação limpa).
-- [ ] **Steam Next Fest:** Inscrever na edição imediatamente anterior ao lançamento (só é permitido participar uma vez por jogo).
-- [ ] Acompanhar métricas antes de marcar data final: taxa de conversão de wishlists, retenção da demo (mediana de tempo jogado) e feedback comunitário.
+- [ ] **macOS code signing & notarisation:** Set up an Apple *Developer ID Application* certificate and notarisation in the release pipeline (required to avoid Gatekeeper blocks for macOS players).
+- [ ] **Windows build:** Test on clean Windows 10 and Windows 11; check for critical Windows Defender false positives; evaluate Authenticode signing.
+- [ ] **Release audit:**
+  - Remove debug keys, test cheats, excessive logging and unused assets.
+  - Confirm the game starts offline (no active internet connection required).
+  - Confirm video, audio (Master/Music/SFX) and control settings persist between sessions.
+- [ ] **Legal asset audit:** Full record of commercial licences for all art, fonts, SFX, music and third-party libraries.
 
 ---
 
-## Fase 6 — Revisão da Valve (Store & Build Review)
+## Phase 5 — Playtest, Demo and Steam Next Fest
 
-*Regra crítica: Submeter página e build para revisão da Valve com pelo menos **2 a 3 semanas de antecedência** em relação à data de lançamento.*
-
-- [ ] Página da loja em estado "Ready for Review" aprovada pela Valve (sem links externos proibidos para outras lojas).
-- [ ] Build final carregada via SteamPipe e testada através do próprio cliente Steam (não apenas fora da Steam).
-- [ ] Validar que todas as funcionalidades declaradas na página da loja (Cloud Saves, Achievements, Controller Support, idiomas) estão efetivamente ativas na build submetida.
-- [ ] Configurar preço base (USD + preços regionais recomendados pela Valve, ajustados para EUR/BRL/etc.) e desconto de lançamento (tipicamente 10%–15% durante 7–14 dias).
+- [ ] **Steam Playtest (closed):** Gather feedback from 20–50 external players on police difficulty curve, economy balance and driving feel.
+- [ ] **Public demo (linked Demo AppID):**
+  - 30–45 minutes of polished content in District 1 (Docas Velhas), ending with a clear hook + *Add to Wishlist* button.
+  - Keep demo and full game save files separate (or support a clean import).
+- [ ] **Steam Next Fest:** Enter the edition right before launch (a game can only take part once).
+- [ ] Track metrics before setting the final date: wishlist conversion, demo retention (median playtime) and community feedback.
 
 ---
 
-## Fase 7 — Lançamento e Pós-Lançamento
+## Phase 6 — Valve Review (Store & Build Review)
 
-- [ ] **Dia 0 (Lançamento):**
-  - Verificar download e arranque limpo a partir da Steam em Windows e macOS logo após clicar em *Release*.
-  - Monitorizar fóruns Steam, relatórios de crash e primeiras reviews em tempo real.
-- [ ] **Semana 1 (Hotfixes):**
-  - Ter pipeline pronto para publicar patches rápidos (branch `beta` de validação QA → promover para `default`).
-  - Publicar patch notes transparentes nas Steam News/Events.
-- [ ] **Mês 1:**
-  - Analisar gargalos de balanceamento reportados pelos jogadores (economia, curva policial, custos de upgrade).
-  - Avaliar tradução adicional, Steam Trading Cards (quando elegível) e atualizações de conteúdo.
+*Critical rule: Submit the store page and build for Valve review at least **2–3 weeks** before the launch date.*
+
+- [ ] Store page "Ready for Review" approved by Valve (no forbidden external links to other stores).
+- [ ] Final build uploaded via SteamPipe and tested through the Steam client itself (not only outside Steam).
+- [ ] Every feature declared on the store page (Cloud Saves, Achievements, Controller Support, languages) is actually active in the submitted build.
+- [ ] Set base price (USD + Valve's recommended regional prices, adjusted for EUR/BRL/etc.) and launch discount (typically 10%–15% for 7–14 days).
+
+---
+
+## Phase 7 — Launch and Post-Launch
+
+- [ ] **Day 0 (launch):**
+  - Verify clean download and startup from Steam on Windows and macOS right after pressing *Release*.
+  - Monitor Steam forums, crash reports and first reviews in real time.
+- [ ] **Week 1 (hotfixes):**
+  - Have the pipeline ready for fast patches (QA `beta` branch → promote to `default`).
+  - Publish transparent patch notes in Steam News/Events.
+- [ ] **Month 1:**
+  - Analyse balance bottlenecks reported by players (economy, police curve, upgrade costs).
+  - Evaluate extra translations, Steam Trading Cards (when eligible) and content updates.
