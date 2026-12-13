@@ -25,6 +25,7 @@ var _anim_time: float = 0.0
 func _ready() -> void:
 	_probe_shape.radius = 11.0
 	_build_visual()
+	_setup_combat()
 
 
 func is_in_vehicle() -> bool:
@@ -222,3 +223,22 @@ func _build_visual() -> void:
 	marker.polygon = PackedVector2Array([Vector2(9, -3), Vector2(14, 0), Vector2(9, 3)])
 	marker.color = Color(1, 0.85, 0.3)
 	visual.add_child(marker)
+
+
+# --- Combat (Health + Weapons children, CombatDirector in the world) ------------
+
+func _setup_combat() -> void:
+	var health: Node = preload("res://scripts/components/health.gd").new()
+	health.name = "Health"
+	add_child(health)
+	var weapons: Node = preload("res://scripts/combat/weapon_controller.gd").new()
+	add_child(weapons)
+	var director: Node = preload("res://scripts/combat/combat_director.gd").new()
+	get_parent().call_deferred("add_child", director)
+	director.ready.connect(func() -> void: director.call("attach_player", self, health, weapons), CONNECT_ONE_SHOT)
+
+
+## HUD weapon slot data (see hud.gd).
+func get_weapon_hud() -> Dictionary:
+	var w := get_node_or_null("Weapons")
+	return w.call("hud_info") if w != null else {}
