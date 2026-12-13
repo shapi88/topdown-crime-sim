@@ -57,6 +57,7 @@ func interact(_player: Node) -> void:
 	GameState.push_notification(msg, "money")
 	SfxLibrary.play_ui(self, SfxLibrary.SALE_CASH)
 	GameState.add_heat(ProductDB.heat_per_sale(product_id) * count, tr("NOTIF_SUSPICIOUS_SALE"))
+	GameState.sale_completed.emit(total)
 
 
 func _process(delta: float) -> void:

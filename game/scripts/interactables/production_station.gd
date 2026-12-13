@@ -22,6 +22,7 @@ func _ready() -> void:
 	_setup_interactable()
 	_make_world_label(get_display_name(), -62.0, Color(1, 0.85, 0.55))
 	_status_label = _make_world_label("", 20.0, Color(0.8, 1, 0.8))
+	add_to_group("persistent_state") # saved by SaveManager
 
 
 func get_prompt(_player: Node) -> String:
@@ -57,6 +58,21 @@ func interact(_player: Node) -> void:
 		return
 	_queue += 1
 	GameState.push_notification(tr("NOTIF_PRODUCTION_STARTED") % [product_name, GameState.format_money(cost)], "info")
+
+
+## Production state for SaveManager.
+func get_save_state() -> Dictionary:
+	return {"product_id": product_id, "queue": _queue, "progress": _progress}
+
+
+func apply_save_state(state: Variant) -> void:
+	if not (state is Dictionary):
+		return
+	var d: Dictionary = state
+	var q: Variant = d.get("queue", 0)
+	var p: Variant = d.get("progress", 0.0)
+	_queue = clampi(int(q) if (typeof(q) == TYPE_INT or typeof(q) == TYPE_FLOAT) else 0, 0, max_queue)
+	_progress = clampf(float(p) if (typeof(p) == TYPE_INT or typeof(p) == TYPE_FLOAT) else 0.0, 0.0, 0.999)
 
 
 func _process(delta: float) -> void:
