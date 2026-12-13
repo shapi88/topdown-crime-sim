@@ -9,12 +9,23 @@ const CAR_COLLISION := SFX_DIR + "sfx_car_collision.tres"
 const SALE_CASH := SFX_DIR + "sfx_sale_cash.tres"
 const ORDER_NOTIFY := SFX_DIR + "sfx_order_notify.tres"
 const POLICE_SIREN_LOOP := SFX_DIR + "sfx_police_siren_loop.tres"
+# Sprint 2 (AUDIO_DIRECTION §5b). Optional: a missing file just means no sound.
+const AMB_TRAFFIC_LOOP := "res://assets/audio/ambience/amb_traffic_loop.tres" # Ambience bus, loop, -18..-6 dB by density
+const SHOP_DOOR_BELL := SFX_DIR + "sfx_shop_door_bell.tres" # SFX bus, 2D, max_distance 400 (shops: later)
+const CASH_REGISTER := SFX_DIR + "sfx_cash_register.tres" # SFX bus, 2D, max_distance 400 (shops: later)
+const FIRETRUCK_SIREN_LOOP := SFX_DIR + "sfx_firetruck_siren_loop.tres" # Police bus, 2D, max_distance 1600 (later)
+const AMBULANCE_SIREN_LOOP := SFX_DIR + "sfx_ambulance_siren_loop.tres" # Police bus, 2D, max_distance 1600 (later)
+const SFX_CAR_HORN := SFX_DIR + "sfx_car_horn.tres" # Vehicles bus, 2D, max_distance 700 (NPC cars; at most 2 at once)
+const HORN_MAX_DISTANCE := 700.0
+const SHOP_MAX_DISTANCE := 400.0
+const EMERGENCY_MAX_DISTANCE := 1600.0
 
 const BUS_MASTER := "Master"
 const BUS_SFX := "SFX"
 const BUS_VEHICLES := "Vehicles"
 const BUS_POLICE := "Police"
 const BUS_UI := "UI"
+const BUS_AMBIENCE := "Ambience"
 
 # 2D positional (AUDIO_DIRECTION §3)
 const MAX_DISTANCE := 900.0
@@ -68,6 +79,42 @@ static func make_player(path: String, bus_name: String) -> AudioStreamPlayer:
 	p.add_to_group(SFX_GROUP)
 	p.stream = stream
 	p.bus = bus_or_master(bus_name)
+	return p
+
+
+## Non-positional looping player (forces looping on WAV streams). Null if the file is missing.
+static func make_loop_player(path: String, bus_name: String) -> AudioStreamPlayer:
+	var p := make_player(path, bus_name)
+	if p != null and p.stream is AudioStreamWAV:
+		var wav := p.stream as AudioStreamWAV
+		if wav.loop_mode == AudioStreamWAV.LOOP_DISABLED:
+			var wav_copy := wav.duplicate() as AudioStreamWAV
+			wav_copy.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			wav_copy.loop_begin = 0
+			wav_copy.loop_end = _wav_frames(wav_copy)
+			p.stream = wav_copy
+	return p
+
+
+static func _wav_frames(wav: AudioStreamWAV) -> int:
+	var bytes_per_sample := 2 if wav.format == AudioStreamWAV.FORMAT_16_BITS else 1
+	var channels := 2 if wav.stereo else 1
+	return wav.data.size() / (bytes_per_sample * channels)
+
+
+## Positional player for shops (max_distance 400) — door bell / cash register.
+static func make_shop_player(path: String) -> AudioStreamPlayer2D:
+	var p := make_player_2d(path, BUS_SFX)
+	if p != null:
+		p.max_distance = SHOP_MAX_DISTANCE
+	return p
+
+
+## Positional siren for emergency vehicles (max_distance 1600) — fire truck / ambulance.
+static func make_emergency_siren(path: String) -> AudioStreamPlayer2D:
+	var p := make_player_2d(path, BUS_POLICE)
+	if p != null:
+		p.max_distance = EMERGENCY_MAX_DISTANCE
 	return p
 
 

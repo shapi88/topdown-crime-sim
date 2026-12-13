@@ -42,6 +42,10 @@ const COLLISION_SFX_COOLDOWN := 0.18
 @export var mass_factor: float = 1.0
 @export var restitution: float = 0.35
 @export var use_sprite: bool = true # the sedan uses the Art sprite; the van keeps the procedural visual
+## Sprite sheet to use (empty = the player sedan). Columns are the 3 damage frames; rows are colour variants.
+@export var sprite_path: String = ""
+@export var sprite_vframes: int = 1
+@export var sprite_row: int = 0
 
 var hp: float = 100.0
 var occupied: bool = false
@@ -64,6 +68,15 @@ var _collision_sfx: AudioStreamPlayer2D = null
 var _collision_cooldown: float = 0.0
 var _throttle_now: float = 0.0
 
+# AI inputs (civilian traffic): read instead of the player's input while ai_controlled and not occupied.
+var ai_controlled: bool = false
+var ai_throttle: float = 0.0
+var ai_brake: float = 0.0
+var ai_steer: float = 0.0
+var ai_handbrake: bool = false
+var engine_pitch_min: float = ENGINE_PITCH_MIN
+var engine_pitch_max: float = ENGINE_PITCH_MAX
+
 
 func _ready() -> void:
 	hp = max_hp
@@ -76,6 +89,9 @@ func _ready() -> void:
 
 
 func set_occupied(value: bool, new_driver: Node2D) -> void:
+	var ai_driver := get_node_or_null("AIDriver")
+	if value and ai_controlled and ai_driver != null:
+		ai_driver.call("on_hijacked", new_driver) # carjacking: the civilian driver gets out
 	occupied = value
 	driver = new_driver
 	if _engine != null:
@@ -105,6 +121,11 @@ func _physics_process(delta: float) -> void:
 		brake = Input.get_action_strength("brake")
 		steer = Input.get_axis("move_left", "move_right")
 		handbrake = Input.is_action_pressed("handbrake")
+	elif ai_controlled:
+		throttle = ai_throttle
+		brake = ai_brake
+		steer = ai_steer
+		handbrake = ai_handbrake
 	if is_destroyed():
 		throttle = 0.0
 
@@ -138,13 +159,13 @@ func _physics_process(delta: float) -> void:
 	fwd_speed -= fwd_speed * air_drag * delta
 	if handbrake:
 		fwd_speed = move_toward(fwd_speed, 0.0, handbrake_decel * delta)
-	if not occupied:
+	if not occupied and not ai_controlled:
 		fwd_speed = move_toward(fwd_speed, 0.0, 400.0 * delta)
 	fwd_speed = clampf(fwd_speed, -max_reverse_speed, max_speed)
 
 	# Lateral grip: high normally, low with the handbrake (drift).
 	var g := drift_grip if handbrake else grip
-	if not occupied:
+	if not occupied and not ai_controlled:
 		g = grip * 1.5
 	lat_speed = lerpf(lat_speed, 0.0, clampf(g * delta, 0.0, 1.0))
 
@@ -348,12 +369,13 @@ func _rect_poly(x0: float, y0: float, x1: float, y1: float) -> PackedVector2Arra
 func _build_visual() -> void:
 	var v: Node2D = $Visual
 	if use_sprite:
-		var tex := ArtLibrary.load_texture(ArtLibrary.SEDAN)
+		var tex := ArtLibrary.load_texture(sprite_path if sprite_path != "" else ArtLibrary.SEDAN)
 		if tex != null:
 			_sprite = Sprite2D.new()
 			_sprite.texture = tex
 			_sprite.hframes = 3
-			_sprite.frame = 0
+			_sprite.vframes = maxi(sprite_vframes, 1)
+			_sprite.frame = sprite_row * 3
 			v.add_child(_sprite)
 			return
 	var hx := body_size.x * 0.5
@@ -409,7 +431,7 @@ func damage_frame() -> int:
 
 func _update_damage_visual() -> void:
 	if _sprite != null:
-		_sprite.frame = damage_frame()
+		_sprite.frame = sprite_row * 3 + damage_frame()
 		return
 	if _body_poly == null:
 		return
@@ -438,11 +460,76 @@ func _update_audio(delta: float) -> void:
 	if not _engine.playing:
 		return
 	var ratio := clampf(velocity.length() / max_speed, 0.0, 1.0)
-	var target_pitch := lerpf(ENGINE_PITCH_MIN, ENGINE_PITCH_MAX, ratio)
+	var target_pitch := lerpf(engine_pitch_min, engine_pitch_max, ratio)
 	var k := clampf(ENGINE_SMOOTH * delta, 0.0, 1.0)
 	_engine.pitch_scale = lerpf(_engine.pitch_scale, target_pitch, k)
 	var target_db := ENGINE_IDLE_DB + 6.0 * maxf(_throttle_now, ratio * 0.6)
 	_engine.volume_db = lerpf(_engine.volume_db, target_db, k)
+
+
+# --- Traffic pool / AI audio -------------------------------------------------
+
+## True if the player may get in: a moving civilian car cannot be carjacked.
+func can_be_entered() -> bool:
+	var ai_driver := get_node_or_null("AIDriver")
+	if ai_controlled and ai_driver != null:
+		return bool(ai_driver.call("can_be_hijacked"))
+	return true
+
+
+func is_ai_traffic() -> bool:
+	return ai_controlled and get_node_or_null("AIDriver") != null
+
+
+func pool_enable(pos: Vector2, angle: float) -> void:
+	global_position = pos
+	rotation = angle
+	velocity = Vector2.from_angle(angle) * 120.0
+	repair_full()
+	visible = true
+	collision_layer = 4
+	collision_mask = 1 | 2 | 4 | 16
+	process_mode = Node.PROCESS_MODE_INHERIT
+
+
+func pool_disable() -> void:
+	ai_controlled = false
+	ai_throttle = 0.0
+	ai_brake = 0.0
+	ai_steer = 0.0
+	set_ai_engine(false)
+	visible = false
+	collision_layer = 0
+	collision_mask = 0
+	velocity = Vector2.ZERO
+	global_position = Vector2(-10000, -10000)
+	process_mode = Node.PROCESS_MODE_DISABLED
+
+
+## Engine loop for civilian cars (the spawner keeps at most 6 playing, nearest to the camera).
+func set_ai_engine(on: bool) -> void:
+	if _engine == null or occupied:
+		return
+	if on and not _engine.playing and not is_destroyed():
+		engine_pitch_min = 0.7
+		engine_pitch_max = 1.2
+		_engine.max_distance = 600.0
+		_engine.pitch_scale = 0.7
+		_engine.play()
+	elif not on and _engine.playing:
+		_engine.stop()
+
+
+func is_engine_playing() -> bool:
+	return _engine != null and _engine.playing
+
+
+## Back to the player's engine sound settings (after a carjacking).
+func reset_engine_audio() -> void:
+	engine_pitch_min = ENGINE_PITCH_MIN
+	engine_pitch_max = ENGINE_PITCH_MAX
+	if _engine != null:
+		_engine.max_distance = SfxLibrary.MAX_DISTANCE
 
 
 func _play_collision_sfx(impact_speed: float) -> void:

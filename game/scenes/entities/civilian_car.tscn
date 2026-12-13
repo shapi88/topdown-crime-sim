@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/entities/vehicle.tscn" id="1_vehicle"]
+[ext_resource type="Script" path="res://scripts/ai/civilian_driver.gd" id="2_driver"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cast"]
+size = Vector2(8, 24)
+
+[node name="CivilianCar" groups=["ai_traffic"] instance=ExtResource("1_vehicle")]
+vehicle_name = "VEHICLE_SPARK"
+
+[node name="AIDriver" type="Node" parent="." index="2"]
+script = ExtResource("2_driver")
+
+[node name="FrontCast" type="ShapeCast2D" parent="." index="3"]
+position = Vector2(30, 0)
+enabled = false
+shape = SubResource("RectangleShape2D_cast")
+target_position = Vector2(60, 0)
+max_results = 1
+collision_mask = 38
