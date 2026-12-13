@@ -154,7 +154,7 @@ func _on_pedestrian_died(source: Node, ped: Node) -> void:
 
 ## Witnesses: +heat (once per cooldown) when a pedestrian or civilian driver is near; nearby pedestrians flee.
 func on_player_fired(pos: Vector2) -> bool:
-	var radius := CombatData.num("heat.witness_radius", 420.0)
+	var radius := CombatData.num("heat.witness_radius", 320.0)
 	var flee_r := CombatData.num("pedestrian.flee_radius", 500.0)
 	var witnessed := false
 	for ped in get_tree().get_nodes_in_group("pedestrians"):
@@ -200,7 +200,7 @@ func _physics_process(delta: float) -> void:
 	# Regeneration up to regen_cap only.
 	var cap := CombatData.num("player.regen_cap", 30.0)
 	if health.hp < cap and Time.get_ticks_msec() / 1000.0 - health.last_damage_time > CombatData.num("player.regen_delay", 5.0):
-		health.heal(CombatData.num("player.regen_rate", 2.0) * delta, cap)
+		health.heal(CombatData.num("player.regen_rate", 1.0) * delta, cap)
 
 
 func _check_run_over() -> void:
@@ -263,7 +263,7 @@ func apply_death_penalty() -> Dictionary:
 
 ## Heat after death: one wanted level down, to the minimum of the level below (thresholds [0,30,60,85]).
 static func death_heat(level: int) -> float:
-	var th: Array = CombatData.value("wanted_thresholds", [0, 30, 60, 85])
+	var th: Array = GameState.WANTED_THRESHOLDS # single source of the wanted thresholds
 	if level <= 0:
 		return 0.0
 	return float(th[clampi(level - 1, 0, th.size() - 1)])

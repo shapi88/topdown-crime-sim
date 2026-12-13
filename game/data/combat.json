@@ -3,7 +3,7 @@
 	"player": {
 		"max_hp": 100,
 		"regen_cap": 30,
-		"regen_rate": 2,
+		"regen_rate": 1,
 		"regen_delay": 5,
 		"hurt_sfx_min_interval": 0.25
 	},
@@ -15,7 +15,7 @@
 	},
 	"heat": {
 		"fire_with_witnesses": 10,
-		"witness_radius": 420,
+		"witness_radius": 320,
 		"witness_cooldown": 3,
 		"hit_police": 25,
 		"kill_pedestrian": 15,
@@ -34,12 +34,6 @@
 		"in_car_min": 4
 	},
 	"projectile_damage_to_vehicles": 0.5,
-	"wanted_thresholds": [
-		0,
-		30,
-		60,
-		85
-	],
 	"death": {
 		"respawn_marker": "HospitalSpawn",
 		"respawn_hp": 50,
