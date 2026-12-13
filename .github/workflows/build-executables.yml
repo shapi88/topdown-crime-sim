@@ -52,12 +52,14 @@ jobs:
 
       # Num runner limpo não existe .godot/imported/. Sem importação prévia,
       # PNG/OGG/WAV podem ficar de fora do .pck ou fazer falhar o export.
+      # Os avisos de limpeza ao sair ("resources still in use at exit",
+      # "leaked at exit") são ignorados: não afetam o import nem o jogo.
       - name: Import resources (headless)
         if: steps.project.outputs.exists == 'true'
         run: |
           cd game
           godot --headless --verbose --import 2>&1 | tee ../import.log
-          if grep -E "^(ERROR|SCRIPT ERROR)" ../import.log; then
+          if grep -E "^(ERROR|SCRIPT ERROR)" ../import.log | grep -v -E "still in use at exit|leaked at exit"; then
             echo "::error::Erros durante a importação de recursos do Godot."
             exit 1
           fi
