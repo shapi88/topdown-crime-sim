@@ -224,12 +224,166 @@ def gen_police_siren_loop() -> list[float]:
     return normalize(out, 0.80)
 
 
+# ---------------------------------------------------------------------------
+# Sprint 2
+# ---------------------------------------------------------------------------
+
+def bell_partials(t: float, f0: float, decay: float) -> float:
+    """Inharmonic bell partials (small shop bell)."""
+    ratios = [(1.0, 1.0), (2.76, 0.55), (5.40, 0.30), (8.93, 0.14)]
+    out = 0.0
+    for r, a in ratios:
+        out += a * math.sin(TWO_PI * f0 * r * t) * math.exp(-t * decay * (1.0 + 0.6 * r))
+    return out
+
+
+def gen_shop_door_bell() -> list[float]:
+    """Shop door bell: two quick strikes of a small brass bell + door latch click."""
+    dur = 0.90
+    n = int(SAMPLE_RATE * dur)
+    out = [0.0] * n
+    rng = random.Random(505)
+    # Latch click
+    for k in range(int(0.02 * SAMPLE_RATE)):
+        t = k / SAMPLE_RATE
+        out[k] += 0.35 * math.exp(-t * 300.0) * rng.uniform(-1.0, 1.0)
+    for start, f0, amp in [(0.01, 1480.0, 1.0), (0.13, 1512.0, 0.7)]:
+        i0 = int(start * SAMPLE_RATE)
+        for k in range(n - i0):
+            t = k / SAMPLE_RATE
+            out[i0 + k] += amp * min(1.0, t / 0.002) * bell_partials(t, f0, 4.5)
+    return normalize(apply_fade(out, 1.0, 40.0), 0.82)
+
+
+def gen_cash_register() -> list[float]:
+    """Mechanical cash register: key clacks, drawer slide-out thud and a bright bell."""
+    dur = 0.85
+    n = int(SAMPLE_RATE * dur)
+    out = [0.0] * n
+    rng = random.Random(606)
+    # Three key clacks
+    for start in (0.00, 0.07, 0.13):
+        i0 = int(start * SAMPLE_RATE)
+        burst = [rng.uniform(-1.0, 1.0) * math.exp(-(k / SAMPLE_RATE) * 160.0) for k in range(int(0.03 * SAMPLE_RATE))]
+        burst = lowpass_1pole(burst, 3200.0)
+        for k, v in enumerate(burst):
+            out[i0 + k] += 0.55 * v + 0.25 * math.sin(TWO_PI * 900.0 * k / SAMPLE_RATE) * math.exp(-(k / SAMPLE_RATE) * 200.0)
+    # Bell "ching"
+    i0 = int(0.21 * SAMPLE_RATE)
+    for k in range(n - i0):
+        t = k / SAMPLE_RATE
+        out[i0 + k] += 0.9 * min(1.0, t / 0.002) * bell_partials(t, 2350.0, 3.2)
+    # Drawer slide + thud
+    i0 = int(0.24 * SAMPLE_RATE)
+    slide_len = int(0.22 * SAMPLE_RATE)
+    slide = lowpass_1pole([rng.uniform(-1.0, 1.0) for _ in range(slide_len)], 900.0)
+    for k in range(slide_len):
+        t = k / slide_len
+        out[i0 + k] += 0.5 * slide[k] * math.sin(math.pi * t)
+    i0 = int(0.46 * SAMPLE_RATE)
+    for k in range(int(0.12 * SAMPLE_RATE)):
+        t = k / SAMPLE_RATE
+        out[i0 + k] += 0.7 * math.exp(-t * 40.0) * math.sin(TWO_PI * (70.0 + 60.0 * math.exp(-t * 50.0)) * t)
+    return normalize(apply_fade(out, 1.0, 40.0), 0.88)
+
+
+def harmonic_tone(phase: float, harmonics: list[tuple[int, float]]) -> float:
+    return sum(a * math.sin(h * phase) for h, a in harmonics)
+
+
+def gen_firetruck_siren_loop() -> list[float]:
+    """Fire truck: slow mechanical wail 400-900 Hz, buzzy sawtooth-like timbre (seamless 2.00 s loop)."""
+    dur = 2.00
+    n = int(SAMPLE_RATE * dur)
+    out = [0.0] * n
+    # f(t) = 650 - 250*cos(pi*t); integral over 2 s = 1300 whole cycles -> click-free loop
+    saw = [(h, 0.8 / h) for h in range(1, 8)]
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        phase = TWO_PI * (650.0 * t - (250.0 / math.pi) * math.sin(math.pi * t))
+        out[i] = math.tanh(1.3 * harmonic_tone(phase, saw))
+    return normalize(lowpass_1pole(out + out, 3500.0)[n:], 0.80)
+
+
+def gen_ambulance_siren_loop() -> list[float]:
+    """Ambulance: European two-tone hi-lo 436/580 Hz, 0.5 s each (seamless 1.00 s loop)."""
+    dur = 1.00
+    n = int(SAMPLE_RATE * dur)
+    half = n // 2
+    out = [0.0] * n
+    timbre = [(1, 0.75), (3, 0.22), (5, 0.10), (7, 0.05)]
+    # 436 Hz * 0.5 s = 218 cycles, 580 Hz * 0.5 s = 290 cycles -> both segments start/end at phase 0
+    for i in range(n):
+        if i < half:
+            f, k = 436.0, i
+        else:
+            f, k = 580.0, i - half
+        t = k / SAMPLE_RATE
+        phase = TWO_PI * f * t
+        edge = min(1.0, k / 66.0, (half - k) / 66.0)  # 3 ms soft edges between tones
+        out[i] = math.tanh(1.4 * harmonic_tone(phase, timbre)) * (0.85 + 0.15 * edge)
+    return normalize(out, 0.80)
+
+
+def make_seamless(samples: list[float], fade: int) -> list[float]:
+    """Crossfade the extra tail into the head so the loop has no seam."""
+    body = samples[: len(samples) - fade]
+    tail = samples[len(samples) - fade:]
+    for k in range(fade):
+        w = k / fade
+        body[k] = body[k] * w + tail[k] * (1.0 - w)
+    return body
+
+
+def gen_traffic_ambience_loop(sr: int = 16000) -> list[float]:
+    """City traffic bed: low road rumble, passing cars (doppler-ish swooshes), distant horns (seamless 6 s loop)."""
+    global SAMPLE_RATE
+    saved = SAMPLE_RATE
+    SAMPLE_RATE = sr
+    try:
+        dur = 6.0
+        fade = int(0.5 * sr)
+        n = int(dur * sr) + fade
+        rng = random.Random(707)
+        noise = [rng.uniform(-1.0, 1.0) for _ in range(n)]
+        rumble = lowpass_1pole(lowpass_1pole(noise, 160.0), 220.0)
+        hiss = lowpass_1pole([rng.uniform(-1.0, 1.0) for _ in range(n)], 2200.0)
+        out = [0.0] * n
+        for i in range(n):
+            t = i / sr
+            out[i] = 1.8 * rumble[i] * (0.85 + 0.15 * math.sin(TWO_PI * 0.23 * t)) + 0.04 * hiss[i]
+        # Passing cars
+        for start, length, amp, cut in [(0.3, 2.2, 0.55, 900.0), (1.9, 1.6, 0.40, 1300.0), (3.4, 2.4, 0.60, 700.0), (4.9, 1.5, 0.35, 1100.0)]:
+            i0 = int(start * sr)
+            m = int(length * sr)
+            car_noise = lowpass_1pole([rng.uniform(-1.0, 1.0) for _ in range(m)], cut)
+            for k in range(m):
+                if i0 + k >= n:
+                    break
+                x = k / m
+                env = math.exp(-((x - 0.5) ** 2) / 0.03)
+                engine = math.sin(TWO_PI * (95.0 + 25.0 * (0.5 - x)) * k / sr)
+                out[i0 + k] += amp * env * (car_noise[k] + 0.25 * engine)
+        # Distant horns
+        for start, f, length in [(2.6, 415.0, 0.25), (5.2, 370.0, 0.18)]:
+            i0 = int(start * sr)
+            m = int(length * sr)
+            for k in range(m):
+                t = k / sr
+                env = min(1.0, t / 0.02, (length - t) / 0.03)
+                out[i0 + k] += 0.09 * env * math.tanh(2.0 * (math.sin(TWO_PI * f * t) + 0.6 * math.sin(TWO_PI * f * 1.26 * t)))
+        out = make_seamless(out, fade)
+        return normalize(out, 0.70)
+    finally:
+        SAMPLE_RATE = saved
+
+
 def floats_to_pcm16_bytes(samples: list[float]) -> bytes:
     ints = [int(clamp(s) * 32767.0) for s in samples]
     return struct.pack(f"<{len(ints)}h", *ints)
 
 
-def write_godot_tres(path: str, samples: list[float], loop: bool) -> None:
+def write_godot_tres(path: str, samples: list[float], loop: bool, mix_rate: int = SAMPLE_RATE) -> None:
     raw = floats_to_pcm16_bytes(samples)
     byte_str = ", ".join(str(b) for b in raw)
     loop_mode = 1 if loop else 0
@@ -242,19 +396,19 @@ def write_godot_tres(path: str, samples: list[float], loop: bool) -> None:
         f"loop_mode = {loop_mode}\n"
         "loop_begin = 0\n"
         f"loop_end = {loop_end}\n"
-        f"mix_rate = {SAMPLE_RATE}\n"
+        f"mix_rate = {mix_rate}\n"
         "stereo = false\n"
     )
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(content)
 
 
-def write_wav(path: str, samples: list[float]) -> None:
+def write_wav(path: str, samples: list[float], mix_rate: int = SAMPLE_RATE) -> None:
     raw = floats_to_pcm16_bytes(samples)
     with wave.open(path, "wb") as wf:
         wf.setnchannels(1)
         wf.setsampwidth(2)
-        wf.setframerate(SAMPLE_RATE)
+        wf.setframerate(mix_rate)
         wf.writeframes(raw)
 
 
@@ -274,19 +428,30 @@ def main() -> None:
         ("sfx_engine_loop", gen_engine_loop, True),
         ("sfx_car_collision", gen_car_collision, False),
         ("sfx_police_siren_loop", gen_police_siren_loop, True),
+        # Sprint 2
+        ("sfx_shop_door_bell", gen_shop_door_bell, False),
+        ("sfx_cash_register", gen_cash_register, False),
+        ("sfx_firetruck_siren_loop", gen_firetruck_siren_loop, True),
+        ("sfx_ambulance_siren_loop", gen_ambulance_siren_loop, True),
+        ("amb_traffic_loop", gen_traffic_ambience_loop, True),
     ]
+    rates = {"amb_traffic_loop": 16000}
 
     for name, fn, loop in specs:
         samples = fn()
-        tres_path = os.path.join(args.out_dir, f"{name}.tres")
-        write_godot_tres(tres_path, samples, loop)
+        rate = rates.get(name, SAMPLE_RATE)
+        sub = "ambience" if name.startswith("amb_") else ""
+        target_dir = os.path.join(args.out_dir, "..", sub) if sub else args.out_dir
+        os.makedirs(target_dir, exist_ok=True)
+        tres_path = os.path.normpath(os.path.join(target_dir, f"{name}.tres"))
+        write_godot_tres(tres_path, samples, loop, rate)
         if args.wav_dir:
-            write_wav(os.path.join(args.wav_dir, f"{name}.wav"), samples)
+            write_wav(os.path.join(args.wav_dir, f"{name}.wav"), samples, rate)
         peak = max(abs(s) for s in samples)
         edge_diff = abs(samples[0] - samples[-1])
         size_kb = os.path.getsize(tres_path) / 1024.0
         print(
-            f"{name}: {len(samples)} samples ({len(samples)/SAMPLE_RATE:.2f}s), "
+            f"{name}: {len(samples)} samples ({len(samples)/rate:.2f}s @ {rate} Hz), "
             f"peak={peak:.3f}, loop={loop}, edge_diff={edge_diff:.4f}, tres={size_kb:.1f} KB"
         )
 
