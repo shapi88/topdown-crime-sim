@@ -17,6 +17,8 @@ var _status_label: Label
 
 
 func _ready() -> void:
+	add_to_group("minimap_poi")
+	set_meta("minimap_icon", "lab")
 	if display_name == "":
 		display_name = "STATION_NAME_WAREHOUSE"
 	_setup_interactable()

@@ -1,11 +1,12 @@
 extends Camera2D
 ## Camera that follows the player or the active vehicle, with look-ahead in the movement direction,
-## a slight zoom-out at high speed and screen shake on collisions.
+## and screen shake on collisions. Zoom stays at 1 so 32 px art is shown 1:1 at the 640×360 base resolution
+## (integer scaling); the speed zoom-out now lives on the minimap.
 
 const FOLLOW_SPEED := 6.0
 const ZOOM_SPEED := 2.5
 const BASE_ZOOM := 1.0
-const MIN_ZOOM := 0.72
+const MIN_ZOOM := 1.0 # was 0.72: fractional zoom breaks the 1:1 pixel grid
 const LOOKAHEAD := 0.3
 const MAX_LOOKAHEAD := 180.0
 
