@@ -90,3 +90,26 @@ Suggested collisions: all of row 2 (buildings/containers) and water (7,1) block 
 3. Pre-launch: Steam store art (header 920×430, main capsule 1232×706, small capsule 462×174, vertical 748×896, library 600×900 and hero 3840×1240).
 
 > Status: the Sprint 1 assets are **functional prototype art**, coherent enough to test gameplay and to be replaced gradually without changing sizes or atlas coordinates.
+
+## 9. Sprint 2 files (branch `art/sprint2`)
+
+Same rules as Sprint 1: `.tres` `ImageTexture`, Nearest filter, every moving sprite faces right (+X). Generator: `docs/art/tools/generate_sprint2_assets.py` (imports the Sprint 1 palette).
+
+| File | Size | Layout | Notes |
+|---|---|---|---|
+| `tiles/buildings_civic.tres` | 288×96 | 3 blocks of 96×96 (3×3 tiles) | Police station, fire station (2 bay doors), hospital (helipad) |
+| `tiles/buildings_commerce.tres` | 288×96 | 3 blocks of 96×96 | Grow shop (production materials), gun shop, gas station (canopy + 3 pumps) |
+| `tiles/buildings_power.tres` | 288×96 | 3 blocks of 96×96 | Party HQ, TV station (dishes + mast), parliament (dome + columns) |
+| `tiles/city_lanes_tileset.tres` | 256×64 | 8×2 tiles | Row 0: dashed white H/V, double yellow H/V, crosswalk H/V, stop line E/S. Row 1: curb edges N/S/W/E, corners NW/NE/SW/SE |
+| `ui/production_icons.tres` | 256×32 | `hframes = 8` | 0 seeds, 1 pot, 2 soil, 3 fertilizer, 4 grow lamp, 5 baggies, 6 jar, 7 Woke Coin |
+| `ui/woke_coin_16.tres` | 16×16 | single | Inline WKC glyph for HUD text |
+| `sprites/npc_civilians.tres` | 128×128 | `hframes = 4`, `vframes = 4` | 4 pedestrian variants (rows); frames: idle, step, idle, step (walk loop) |
+| `vehicles/car_civilian.tres` | 192×96 | `hframes = 3`, `vframes = 3` | 3 colours (rows: teal, silver, green) × 3 damage states |
+| `vehicles/car_taxi.tres` | 192×32 | `hframes = 3` | 3 damage states |
+| `vehicles/van_whale.tres` | 240×32 | `hframes = 3` | "Whale" van, 80 px long, 3 damage states |
+| `vehicles/truck_fire.tres` | 192×32 | `hframes = 2` | 96 px long, 2 siren frames |
+| `vehicles/ambulance.tres` | 160×32 | `hframes = 2` | 80 px long, 2 siren frames (red/blue) |
+
+**Building blocks:** each 96×96 block is the roof (top 72 px) plus the street-facing facade (bottom 24 px, with the sign and the door). Place the facade on the sidewalk side; the door's centre (x = 48, y = 84 inside the block) is the suggested interaction/entrance point. They can be used as `Sprite2D` with `region_rect` or as a 3×3 TileMap pattern; collision covers the whole block except the gas station forecourt (top 70 px are drivable).
+
+**Colour codes reused:** green = economy (grow shop), red = danger/emergency (guns, fire, hospital), blue = police and TV, amber = light/fuel, teal = politics (party HQ, parliament dome).
