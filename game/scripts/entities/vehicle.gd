@@ -1,10 +1,10 @@
 extends CharacterBody2D
-## Veículo com condução arcade estilo GTA 2: aceleração, travão/marcha-atrás, direção dependente da velocidade,
-## decomposição de velocidade frontal/lateral com aderência, drift com travão de mão, marcas de pneus,
-## colisões com ressalto e dano. Só é conduzido quando está ocupado.
-## ARTE: Sprite2D com res://assets/art/vehicles/car_sedan_player.tres (hframes 3: intacto/danificado/crítico) se use_sprite; fallback procedural.
-## ÁUDIO: motor em loop sfx_engine_loop.tres (bus Vehicles, só ocupado, pitch 0.8→2.2 pela velocidade);
-##        colisão sfx_car_collision.tres (bus SFX) acima do limiar, com variação de pitch/volume.
+## Vehicle with GTA 2-style arcade driving: acceleration, brake/reverse, speed-dependent steering,
+## forward/lateral velocity decomposition with grip, handbrake drift, skid marks,
+## bouncing collisions and damage. Only driven while occupied.
+## ART: Sprite2D with res://assets/art/vehicles/car_sedan_player.tres (hframes 3: intact/damaged/critical) if use_sprite; procedural fallback.
+## AUDIO: looping engine sfx_engine_loop.tres (Vehicles bus, only while occupied, pitch 0.8→2.2 by speed);
+##        collision sfx_car_collision.tres (SFX bus) above the threshold, with pitch/volume variation.
 
 const PIXELS_PER_METER := 16.0
 const SKID_LATERAL_THRESHOLD := 95.0
@@ -23,7 +23,8 @@ const ENGINE_SMOOTH := 5.0
 const ENGINE_IDLE_DB := -9.0
 const COLLISION_SFX_COOLDOWN := 0.18
 
-@export var vehicle_name: String = "Sedan \"Sucata\""
+## Translation key (or plain text) of the vehicle's display name; use get_display_name() to read it.
+@export var vehicle_name: String = "VEHICLE_SEDAN_SUCATA"
 @export var body_color: Color = Color(0.58, 0.22, 0.18)
 @export var body_size: Vector2 = Vector2(56, 28)
 @export var max_speed: float = 520.0
@@ -40,7 +41,7 @@ const COLLISION_SFX_COOLDOWN := 0.18
 @export var max_hp: float = 100.0
 @export var mass_factor: float = 1.0
 @export var restitution: float = 0.35
-@export var use_sprite: bool = true # Sedan usa o sprite da Arte; a Carrinha mantém o visual procedural
+@export var use_sprite: bool = true # the sedan uses the Art sprite; the van keeps the procedural visual
 
 var hp: float = 100.0
 var occupied: bool = false
@@ -49,7 +50,7 @@ var driver: Node2D = null
 var _forward_speed: float = 0.0
 var _lateral_speed: float = 0.0
 var _braking: bool = false
-var _skid_lines: Array = [null, null] # Line2D ativas (roda traseira esq./dir.)
+var _skid_lines: Array = [null, null] # active Line2D skid marks (rear left/right wheel)
 var _skid_container: Node2D = null
 var _reset_timer: float = 0.0
 var _smoke_timer: float = 0.0
@@ -107,7 +108,7 @@ func _physics_process(delta: float) -> void:
 	if is_destroyed():
 		throttle = 0.0
 
-	# Direção: nula parado, máxima a velocidade média, reduzida a alta velocidade.
+	# Steering: none when stopped, maximum at medium speed, reduced at high speed.
 	var fwd_speed := velocity.dot(Vector2.from_angle(rotation))
 	var speed_ratio := clampf(absf(fwd_speed) / max_speed, 0.0, 1.0)
 	var steer_factor := clampf(absf(fwd_speed) / 120.0, 0.0, 1.0) * lerpf(1.0, 0.55, speed_ratio)
@@ -116,7 +117,7 @@ func _physics_process(delta: float) -> void:
 	var direction_sign := 1.0 if fwd_speed >= 0.0 else -1.0
 	rotation += steer * steer_speed * steer_factor * direction_sign * delta
 
-	# Decomposição na nova orientação.
+	# Decomposition in the new orientation.
 	var forward := Vector2.from_angle(rotation)
 	var right := Vector2(-forward.y, forward.x)
 	fwd_speed = velocity.dot(forward)
@@ -141,7 +142,7 @@ func _physics_process(delta: float) -> void:
 		fwd_speed = move_toward(fwd_speed, 0.0, 400.0 * delta)
 	fwd_speed = clampf(fwd_speed, -max_reverse_speed, max_speed)
 
-	# Aderência lateral: alta normalmente, baixa com travão de mão (drift).
+	# Lateral grip: high normally, low with the handbrake (drift).
 	var g := drift_grip if handbrake else grip
 	if not occupied:
 		g = grip * 1.5
@@ -166,7 +167,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-# --- Colisões e dano ------------------------------------------------------
+# --- Collisions and damage ------------------------------------------------
 
 func _handle_collisions(pre_velocity: Vector2) -> void:
 	var count := get_slide_collision_count()
@@ -185,7 +186,7 @@ func _handle_collisions(pre_velocity: Vector2) -> void:
 			other = col.get_collider()
 	if strongest < IMPACT_MIN_SPEED:
 		return
-	# Ressalto: componente normal invertida e amortecida, tangencial travada.
+	# Bounce: normal component reversed and damped, tangential component reduced.
 	var tangent := pre_velocity - normal * pre_velocity.dot(normal)
 	velocity = tangent * 0.7 + normal * strongest * restitution
 	apply_damage((strongest - IMPACT_MIN_SPEED) * 0.09 / mass_factor)
@@ -207,7 +208,12 @@ func apply_damage(amount: float) -> void:
 	hp = maxf(hp - amount, 0.0)
 	_update_damage_visual()
 	if hp <= 0.0 and occupied:
-		GameState.push_notification("O %s ficou desfeito! Sai e arranja outro carro." % vehicle_name, "warning")
+		GameState.push_notification(tr("NOTIF_VEHICLE_WRECKED") % get_display_name(), "warning")
+
+
+## Translated display name of the vehicle.
+func get_display_name() -> String:
+	return tr(vehicle_name)
 
 
 func repair_full() -> void:
@@ -215,7 +221,7 @@ func repair_full() -> void:
 	_update_damage_visual()
 
 
-## R: repõe o carro (desencalha) num ponto livre próximo, alinhado a 90°.
+## R: repositions the vehicle (gets it unstuck) on a nearby free spot, snapped to 90°.
 func reset_vehicle() -> void:
 	if _reset_timer > 0.0:
 		return
@@ -241,12 +247,12 @@ func reset_vehicle() -> void:
 		if space.intersect_shape(params, 1).is_empty():
 			global_position = p
 			rotation = snapped_rot
-			GameState.push_notification("Carro reposto.", "info")
+			GameState.push_notification(tr("NOTIF_VEHICLE_RESET"), "info")
 			return
-	GameState.push_notification("Não há espaço para repor o carro aqui.", "warning")
+	GameState.push_notification(tr("NOTIF_VEHICLE_NO_RESET_SPACE"), "warning")
 
 
-# --- Marcas de pneus e fumo ----------------------------------------------
+# --- Skid marks and smoke -------------------------------------------------
 
 func _get_skid_container() -> Node2D:
 	if _skid_container == null or not is_instance_valid(_skid_container):
@@ -289,7 +295,7 @@ func _update_skids(handbrake: bool) -> void:
 				container.get_child(0).queue_free()
 		if line.get_point_position(line.get_point_count() - 1).distance_to(point) >= SKID_POINT_SPACING:
 			line.add_point(point)
-	# HOOK ÁUDIO: loop de derrapagem (res://assets/audio/sfx/skid_loop.ogg)
+	# AUDIO HOOK: skid loop (res://assets/audio/sfx/skid_loop.ogg)
 
 
 func _valid_line(i: int) -> Line2D:
@@ -325,7 +331,7 @@ func _spawn_smoke() -> void:
 	tw.chain().tween_callback(puff.queue_free)
 
 
-# --- Visual procedural ----------------------------------------------------
+# --- Procedural visual ----------------------------------------------------
 
 static func _circle_poly(radius: float, points: int) -> PackedVector2Array:
 	var poly := PackedVector2Array()
@@ -395,10 +401,10 @@ func _build_visual() -> void:
 func damage_frame() -> int:
 	var ratio := clampf(hp / max_hp, 0.0, 1.0)
 	if ratio > 0.6:
-		return 0 # intacto
+		return 0 # intact
 	if ratio > 0.3:
-		return 1 # danificado
-	return 2 # crítico
+		return 1 # damaged
+	return 2 # critical
 
 
 func _update_damage_visual() -> void:
@@ -411,7 +417,7 @@ func _update_damage_visual() -> void:
 	_body_poly.color = body_color.lerp(Color(0.16, 0.14, 0.13), (1.0 - ratio) * 0.8)
 
 
-# --- Áudio ----------------------------------------------------------------
+# --- Audio ----------------------------------------------------------------
 
 func _setup_audio() -> void:
 	_engine = SfxLibrary.make_player_2d(SfxLibrary.ENGINE_LOOP, SfxLibrary.BUS_VEHICLES)

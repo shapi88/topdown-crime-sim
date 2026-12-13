@@ -1,9 +1,9 @@
 extends "res://scripts/interactables/interactable.gd"
-## "Ponto de Venda nas Docas" — vende todo o stock transportado ao preço embalado do GDD
-## (Erva do Cais 60/un., +20% à noite) e gera Heat por unidade (+5 por venda de Erva).
-## HOOK IA: substituir por clientes/pedidos dinâmicos (telemóvel) no Sprint 2.
-## ÁUDIO: sfx_sale_cash.tres (bus UI) ao vender.
-## ARTE: cliente com res://assets/art/sprites/npc_client.tres (fallback procedural).
+## "Dockside Sale Point" — sells all carried stock at the GDD packaged price
+## (Dock Weed 60/unit, +20% at night) and generates Heat per unit (+5 per Dock Weed sale).
+## AI HOOK: replace with dynamic customers/orders (phone) in Sprint 2.
+## AUDIO: sfx_sale_cash.tres (UI bus) on sale.
+## ART: client with res://assets/art/sprites/npc_client.tres (procedural fallback).
 
 const ProductDB := preload("res://scripts/data/product_db.gd")
 const SfxLibrary := preload("res://scripts/audio/sfx_library.gd")
@@ -17,16 +17,16 @@ var _has_client_sprite: bool = false
 
 func _ready() -> void:
 	if display_name == "":
-		display_name = "Ponto de Venda nas Docas"
+		display_name = "SALE_POINT_NAME"
 	_setup_interactable()
-	_make_world_label(display_name, -64.0, Color(0.6, 1, 0.6))
+	_make_world_label(get_display_name(), -64.0, Color(0.6, 1, 0.6))
 	var client_tex := ArtLibrary.load_texture(ArtLibrary.NPC_CLIENT)
 	if client_tex != null:
 		var sprite := Sprite2D.new()
 		sprite.texture = client_tex
 		sprite.hframes = 2
-		sprite.frame = 1 # a pedir
-		sprite.rotation = -PI / 2.0 # virado para cima, de frente para quem chega do cais
+		sprite.frame = 1 # asking
+		sprite.rotation = -PI / 2.0 # facing up, towards whoever arrives from the quay
 		add_child(sprite)
 		_has_client_sprite = true
 
@@ -39,24 +39,24 @@ func get_prompt(_player: Node) -> String:
 	var count := GameState.get_product(product_id)
 	var product_name := ProductDB.display_name(product_id)
 	if count <= 0:
-		return "%s: não tens %s para vender" % [display_name, product_name]
-	return "[%s] Vender %d × %s (%s)" % [GameState.key_label("interact"), count, product_name, GameState.format_money(unit_price() * count)]
+		return tr("PROMPT_NO_STOCK") % [get_display_name(), product_name]
+	return tr("PROMPT_SELL") % [GameState.key_label("interact"), count, product_name, GameState.format_money(unit_price() * count)]
 
 
 func interact(_player: Node) -> void:
 	var product_name := ProductDB.display_name(product_id)
 	var count := GameState.remove_product(product_id, GameState.get_product(product_id))
 	if count <= 0:
-		GameState.push_notification("Não tens %s para vender." % product_name, "warning")
+		GameState.push_notification(tr("NOTIF_NO_STOCK") % product_name, "warning")
 		return
 	var total := unit_price() * count
 	GameState.add_money(total)
-	var msg := "+%s — vendeste %d × %s" % [GameState.format_money(total), count, product_name]
+	var msg := tr("NOTIF_SALE") % [GameState.format_money(total), count, product_name]
 	if GameState.is_night():
-		msg += " (bónus noturno +20%)"
+		msg += tr("SALE_NIGHT_BONUS")
 	GameState.push_notification(msg, "money")
 	SfxLibrary.play_ui(self, SfxLibrary.SALE_CASH)
-	GameState.add_heat(ProductDB.heat_per_sale(product_id) * count, "Venda suspeita!")
+	GameState.add_heat(ProductDB.heat_per_sale(product_id) * count, tr("NOTIF_SUSPICIOUS_SALE"))
 
 
 func _process(delta: float) -> void:
@@ -69,7 +69,7 @@ func _draw() -> void:
 	draw_circle(Vector2.ZERO, 34.0, Color(0.3, 1, 0.4, 0.08))
 	draw_arc(Vector2.ZERO, 34.0, 0.0, TAU, 40, Color(0.4, 1, 0.5, pulse), 2.0)
 	if not _has_client_sprite:
-		# Cliente (NPC procedural, fallback).
+		# Client (procedural NPC, fallback).
 		draw_circle(Vector2(2, 3), 12.0, Color(0, 0, 0, 0.3))
 		draw_circle(Vector2.ZERO, 10.0, Color(0.5, 0.2, 0.25))
 		draw_circle(Vector2.ZERO, 5.5, Color(0.8, 0.62, 0.48))

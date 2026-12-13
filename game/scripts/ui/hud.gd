@@ -1,15 +1,15 @@
 extends CanvasLayer
-## HUD: dinheiro, stock, relógio dia/noite, estrelas de procura + Heat, velocímetro e integridade do carro,
-## prompt de contexto ao centro em baixo, legenda de controlos e notificações (toasts) que desaparecem.
-## Construído em código para manter o .tscn mínimo.
-## ARTE: ícones de res://assets/art/ui/hud_icons.tres (dinheiro, produto, estrelas); fallback sem ícones.
-## ÁUDIO: sfx_order_notify.tres (bus UI) nas notificações; a venda toca o seu próprio som.
+## HUD: money, stock, day/night clock, wanted stars + Heat, speedometer and vehicle integrity,
+## context prompt at the bottom centre, controls legend and fading notifications (toasts).
+## Built in code to keep the .tscn minimal. All text goes through tr() (keys in res://translations/strings.csv).
+## ART: icons from res://assets/art/ui/hud_icons.tres (money, product, stars); falls back to no icons.
+## AUDIO: sfx_order_notify.tres (UI bus) on notifications; a sale plays its own sound.
 
 const ProductDB := preload("res://scripts/data/product_db.gd")
 const WantedStars := preload("res://scripts/ui/wanted_stars.gd")
 const SfxLibrary := preload("res://scripts/audio/sfx_library.gd")
 const ArtLibrary := preload("res://scripts/art/art_library.gd")
-const MONEY_MIN_WIDTH := 170.0 # cabe "999 999 WKC" a 28 px sem cortar
+const MONEY_MIN_WIDTH := 170.0 # fits "999,999 WKC" at 28 px without clipping
 const TOAST_TIME := 3.0
 const MAX_TOASTS := 5
 const KIND_COLORS := {
@@ -62,7 +62,7 @@ func _ready() -> void:
 	_on_vehicle_changed(GameState.active_vehicle)
 
 
-# --- Construção -----------------------------------------------------------
+# --- Construction ---------------------------------------------------------
 
 func _make_panel(bg: Color = Color(0, 0, 0, 0.55)) -> PanelContainer:
 	var panel := PanelContainer.new()
@@ -105,7 +105,7 @@ func _make_bar(width: float, color: Color, max_value: float) -> ProgressBar:
 	return bar
 
 
-## Linha com ícone do atlas hud_icons (se existir) + conteúdo.
+## Row with an icon from the hud_icons atlas (if it exists) + content.
 func _icon_row(icon_index: int, content: Control) -> Control:
 	var icon_tex := ArtLibrary.hud_icon(icon_index)
 	if icon_tex == null:
@@ -139,7 +139,7 @@ func _build_top_left(root: Control) -> void:
 	box.add_child(_icon_row(ArtLibrary.ICON_PRODUCT, _stock_label))
 	_clock_label = _make_label("", 14, Color(0.85, 0.85, 0.9))
 	box.add_child(_clock_label)
-	_objective_label = _make_label("Objetivo: juntar %s para pagar ao Tio Brito" % GameState.format_money(GameState.DEBT_TARGET), 13, Color(1, 0.85, 0.55))
+	_objective_label = _make_label(tr("HUD_OBJECTIVE") % GameState.format_money(GameState.DEBT_TARGET), 13, Color(1, 0.85, 0.55))
 	box.add_child(_objective_label)
 
 
@@ -155,12 +155,12 @@ func _build_top_right(root: Control) -> void:
 	var box := VBoxContainer.new()
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	panel.add_child(box)
-	var title := _make_label("PROCURA", 12, Color(0.8, 0.8, 0.8))
+	var title := _make_label(tr("HUD_WANTED"), 12, Color(0.8, 0.8, 0.8))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 	_stars = WantedStars.new()
 	box.add_child(_stars)
-	_wanted_title = _make_label("Limpo", 14)
+	_wanted_title = _make_label(GameState.wanted_title(0), 14)
 	_wanted_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(_wanted_title)
 	_heat_bar = _make_bar(102, Color(1, 0.4, 0.2), GameState.HEAT_MAX)
@@ -182,7 +182,7 @@ func _build_vehicle_panel(root: Control) -> void:
 	box.add_child(_vehicle_name_label)
 	_speed_label = _make_label("0 km/h", 30)
 	box.add_child(_speed_label)
-	box.add_child(_make_label("Integridade", 12, Color(0.8, 0.8, 0.8)))
+	box.add_child(_make_label(tr("HUD_INTEGRITY"), 12, Color(0.8, 0.8, 0.8)))
 	_hp_bar = _make_bar(170, Color(0.35, 0.9, 0.35), 100.0)
 	_hp_fill = _hp_bar.get_theme_stylebox("fill") as StyleBoxFlat
 	box.add_child(_hp_bar)
@@ -228,22 +228,21 @@ func _build_legend(root: Control) -> void:
 	panel.offset_bottom = -16
 	root.add_child(panel)
 	var legend := _make_label(
-		"WASD/Setas: mover/conduzir   E: interagir   F: entrar/sair do carro\n" +
-		"Espaço: travão de mão (drift)   R: repor carro   Esc: pausa   F5/F9: guardar/carregar",
+		tr("HUD_LEGEND_MOVE") + "\n" + tr("HUD_LEGEND_ACTIONS"),
 		12, Color(0.85, 0.85, 0.85, 0.9))
 	panel.add_child(legend)
 
 
-# --- Atualização ----------------------------------------------------------
+# --- Updates --------------------------------------------------------------
 
 func _process(_delta: float) -> void:
-	var phase := "Noite (+20% nas vendas)" if GameState.is_night() else "Dia"
-	_clock_label.text = "%s · Dia %d · %s · %s" % [GameState.current_district, GameState.day_count, GameState.clock_string(), phase]
+	var phase := tr("HUD_PHASE_NIGHT") if GameState.is_night() else tr("HUD_PHASE_DAY")
+	_clock_label.text = tr("HUD_CLOCK") % [GameState.current_district, GameState.day_count, GameState.clock_string(), phase]
 	_stars.set_blinking(GameState.is_cooling_down())
 	_heat_bar.value = GameState.heat
 	var vehicle := GameState.active_vehicle
 	if vehicle != null and is_instance_valid(vehicle):
-		_speed_label.text = "%d km/h" % int(vehicle.call("get_speed_kmh"))
+		_speed_label.text = tr("HUD_SPEED") % int(vehicle.call("get_speed_kmh"))
 		var hp := float(vehicle.get("hp"))
 		var max_hp := float(vehicle.get("max_hp"))
 		_hp_bar.max_value = max_hp
@@ -257,7 +256,7 @@ func _on_money_changed(amount: int) -> void:
 
 
 func _on_inventory_changed() -> void:
-	var lines: Array[String] = ["Mochila: %d/%d" % [GameState.carried_total(), GameState.carry_capacity]]
+	var lines: Array[String] = [tr("HUD_BACKPACK") % [GameState.carried_total(), GameState.carry_capacity]]
 	for id in ProductDB.enabled_products():
 		lines.append("%s: %d" % [ProductDB.display_name(id), GameState.get_product(id)])
 	_stock_label.text = "\n".join(lines)
@@ -276,11 +275,11 @@ func _on_prompt_changed(text: String) -> void:
 func _on_vehicle_changed(vehicle: Node2D) -> void:
 	_vehicle_panel.visible = vehicle != null
 	if vehicle != null:
-		_vehicle_name_label.text = str(vehicle.get("vehicle_name"))
+		_vehicle_name_label.text = str(vehicle.call("get_display_name"))
 
 
 func _on_notification(text: String, kind: String) -> void:
-	if kind != "money": # as vendas (kind "money") já tocam sfx_sale_cash
+	if kind != "money": # sales (kind "money") already play sfx_sale_cash
 		SfxLibrary.play_ui(self, SfxLibrary.ORDER_NOTIFY, -4.0)
 	var panel := _make_panel(Color(0, 0, 0, 0.65))
 	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

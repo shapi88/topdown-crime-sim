@@ -1,8 +1,8 @@
 extends Node2D
-## Cena principal do protótipo: Docas Velhas + jogador + veículos + estação de produção + ponto de venda + HUD.
-## Controla a cor global do ciclo dia/noite (CanvasModulate).
-## ÁUDIO: sirene sfx_police_siren_loop.tres (bus Police), baixa, com procura ≥ 2 (ainda não há carros patrulha).
-## HOOK ÁUDIO: ambiente urbano dia/noite e música dinâmica por nível de procura (AudioStreamPlayer em bus "Music").
+## Main scene of the prototype: Docas Velhas + player + vehicles + production station + sale point + HUD.
+## Controls the global day/night colour (CanvasModulate).
+## AUDIO: siren sfx_police_siren_loop.tres (Police bus), quiet, at wanted level ≥ 2 (there are no patrol cars yet).
+## AUDIO HOOK: day/night urban ambience and dynamic music by wanted level (AudioStreamPlayer on the "Music" bus).
 
 const DAY_COLOR := Color(1, 1, 1)
 const NIGHT_COLOR := Color(0.42, 0.47, 0.72)
@@ -10,7 +10,7 @@ const SfxLibrary := preload("res://scripts/audio/sfx_library.gd")
 const SIREN_MIN_LEVEL := 2
 const SIREN_DB_LEVEL_2 := -20.0
 const SIREN_DB_LEVEL_3 := -13.0
-const SIREN_FADE := 1.5 # velocidade do fade (interpolação exponencial)
+const SIREN_FADE := 1.5 # fade speed (exponential interpolation)
 
 var _siren: AudioStreamPlayer = null
 
@@ -22,7 +22,7 @@ func _ready() -> void:
 	if _siren != null:
 		_siren.volume_db = -60.0
 		add_child(_siren)
-	GameState.push_notification("Bem-vindo às Docas Velhas, Vasco. Produz no Armazém 4B e vende no cais.", "info")
+	GameState.push_notification(tr("NOTIF_WELCOME"), "info")
 
 
 func _process(delta: float) -> void:

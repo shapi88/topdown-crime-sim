@@ -25,22 +25,22 @@ z_index = 2
 
 [node name="ProductionStation" parent="Interactables" instance=ExtResource("5_station")]
 position = Vector2(400, 545)
-display_name = "Armazém clandestino"
+display_name = "STATION_NAME_WAREHOUSE"
 
 [node name="SalePoint" parent="Interactables" instance=ExtResource("6_sale")]
 position = Vector2(1500, 1340)
-display_name = "Ponto de Venda nas Docas"
+display_name = "SALE_POINT_NAME"
 
 [node name="Vehicles" type="Node2D" parent="."]
 z_index = 3
 
 [node name="SedanSucata" parent="Vehicles" instance=ExtResource("4_vehicle")]
 position = Vector2(630, 560)
-vehicle_name = "Sedan \"Sucata\""
+vehicle_name = "VEHICLE_SEDAN_SUCATA"
 
 [node name="CarrinhaBaleia" parent="Vehicles" instance=ExtResource("4_vehicle")]
 position = Vector2(1000, 1184)
-vehicle_name = "Carrinha \"Baleia\""
+vehicle_name = "VEHICLE_VAN_BALEIA"
 body_color = Color(0.82, 0.82, 0.76, 1)
 body_size = Vector2(68, 32)
 max_speed = 440.0

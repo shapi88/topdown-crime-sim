@@ -1,13 +1,13 @@
 extends RefCounted
-## Acesso protegido aos assets de arte do Sprint 1 (ImageTexture .tres nativos, ver docs/art/ART_DIRECTION.md §5).
-## Todos os sprites estão virados para a DIREITA (+X). Devolve null se o ficheiro não existir,
-## e nesse caso cada entidade mantém o visual procedural de fallback.
+## Safe access to the Sprint 1 art assets (native ImageTexture .tres, see docs/art/ART_DIRECTION.md §5).
+## All sprites face RIGHT (+X). Returns null if the file does not exist,
+## in which case each entity keeps its procedural fallback visual.
 
 const PLAYER := "res://assets/art/sprites/player_topdown.tres" # 128×32, 4 frames
 const NPC_CLIENT := "res://assets/art/sprites/npc_client.tres" # 64×32, 2 frames
-const SEDAN := "res://assets/art/vehicles/car_sedan_player.tres" # 192×32, 3 frames de dano
-const HUD_ICONS := "res://assets/art/ui/hud_icons.tres" # 160×32, 5 ícones
-const TILESET := "res://assets/art/tiles/docas_velhas_tileset.tres" # 256×128, 8×4 tiles de 32 px
+const SEDAN := "res://assets/art/vehicles/car_sedan_player.tres" # 192×32, 3 damage frames
+const HUD_ICONS := "res://assets/art/ui/hud_icons.tres" # 160×32, 5 icons
+const TILESET := "res://assets/art/tiles/docas_velhas_tileset.tres" # 256×128, 8×4 tiles of 32 px
 
 const ICON_MONEY := 0
 const ICON_PRODUCT := 1

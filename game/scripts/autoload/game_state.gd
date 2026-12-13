@@ -1,9 +1,10 @@
 extends Node
-## Estado global (autoload "GameState"): economia, inventário, procura policial (Heat 0–100 + níveis 0–3),
-## ciclo dia/noite, mapa de controlos e save/load em JSON.
-## Números alinhados com docs/design/GDD_MVP.md (§2 ciclo dia/noite, §3 economia, §4 procura).
+## Global state (autoload "GameState"): economy, inventory, police heat (Heat 0–100 + wanted levels 0–3),
+## day/night cycle, input map and JSON save/load.
+## Numbers follow docs/design/GDD_MVP.md (§2 day/night cycle, §3 economy, §4 wanted system).
+## All player-facing text goes through tr() with keys from res://translations/strings.csv.
 
-const SfxLibrary := preload("res://scripts/audio/sfx_library.gd") # script utilitário, não é um stream de áudio
+const SfxLibrary := preload("res://scripts/audio/sfx_library.gd") # utility script, not an audio stream
 var ProductDB: GDScript = load("res://scripts/data/product_db.gd")
 
 signal money_changed(amount: int)
@@ -19,30 +20,32 @@ signal game_loaded
 const SAVE_PATH := "user://savegame.json"
 const SAVE_VERSION := 1
 const STARTING_MONEY := 150
-# Moeda fictícia (decisão do Produtor). O símbolo "WKC" é provisório até o Game Designer escolher o definitivo;
-# mudar aqui atualiza HUD, prompts, toasts e menus.
+# Fictional currency (Producer decision). The "WKC" symbol is provisional until the Game Designer picks the final one;
+# changing it here updates the HUD, prompts, toasts and menus.
 const CURRENCY_NAME := "Woke Coin"
 const CURRENCY_SYMBOL := "WKC"
-const THOUSANDS_SEPARATOR := " " # PT-PT: espaço entre milhares
+const THOUSANDS_SEPARATOR := "," # English grouping: 12,500
+const DECIMAL_SEPARATOR := "."
+const DEFAULT_LOCALE := "en" # forced at startup until there is a language option
 const COMPACT_FROM := 1000000
-const DEBT_TARGET := 2500 # dívida ao Tio Brito (GDD §3.4 / §5.3)
-const BASE_CARRY_CAPACITY := 6 # mochila a pé (upg_mochila_1 -> 12)
+const DEBT_TARGET := 2500 # debt to Tio Brito (GDD §3.4 / §5.3)
+const BASE_CARRY_CAPACITY := 6 # on-foot backpack (upg_mochila_1 -> 12)
 const HEAT_MAX := 100.0
-# Limiares de Heat para cada nível (o GDD não fixa valores; ver relatório do Sprint 1).
+# Heat threshold for each wanted level (the GDD does not fix values; see the Sprint 1 report).
 const WANTED_THRESHOLDS := [0.0, 35.0, 65.0, 90.0]
-# Tempo de arrefecimento por nível em segundos (GDD §4.2).
+# Cool-down time per level, in seconds (GDD §4.2).
 const WANTED_COOLDOWNS := [0.0, 15.0, 30.0, 45.0]
-const WANTED_TITLES := ["Limpo", "Suspeito", "Procurado", "Operação Relâmpago"]
+const WANTED_TITLE_KEYS := ["WANTED_TITLE_0", "WANTED_TITLE_1", "WANTED_TITLE_2", "WANTED_TITLE_3"]
 const PASSIVE_DECAY_DELAY := 5.0
 const PASSIVE_DECAY_RATE := 0.5
-const DAY_LENGTH := 300.0 # 5 min de dia
-const NIGHT_LENGTH := 180.0 # 3 min de noite
+const DAY_LENGTH := 300.0 # 5 min of day
+const NIGHT_LENGTH := 180.0 # 3 min of night
 const DAY_NIGHT_RAMP := 20.0
-const NIGHT_SALE_BONUS := 0.2 # +20% à noite
+const NIGHT_SALE_BONUS := 0.2 # +20% at night
 const KEY_LABELS := {
 	"interact": ["E", "X"],
 	"enter_exit_vehicle": ["F", "Y"],
-	"handbrake": ["Espaço", "RB"],
+	"handbrake": ["KEY_SPACE", "RB"],
 	"reset_vehicle": ["R", "Select"],
 	"pause": ["Esc", "Start"],
 }
@@ -66,12 +69,14 @@ var _prompt_text: String = ""
 
 
 var _quitting: bool = false
-const AUDIO_RELEASE_WAIT_MS := 250 # tempo real para o audio server largar os playbacks parados
+const AUDIO_RELEASE_WAIT_MS := 250 # real time for the audio server to release stopped playbacks
 
 
 func _ready() -> void:
-	# Tratamos o fecho da janela nós próprios para parar os sons antes de sair
-	# (evita "resources still in use at exit" com AudioStreamWAV).
+	# English is forced until there is a language option (PT-PT stays available in strings.csv).
+	TranslationServer.set_locale(DEFAULT_LOCALE)
+	# We handle the window close ourselves to stop all sounds before quitting
+	# (avoids "resources still in use at exit" with AudioStreamWAV).
 	get_tree().auto_accept_quit = false
 	_register_input_actions()
 	reset_state()
@@ -115,10 +120,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		load_game()
 
 
-# --- Dinheiro -------------------------------------------------------------
+# --- Money ----------------------------------------------------------------
 
 func _group_thousands(value: int) -> String:
-	# O separador é aplicado manualmente porque ",".format não agrupa como PT-PT.
+	# The separator is applied manually because Godot has no built-in locale-aware number grouping.
 	var negative := value < 0
 	var digits := str(absi(value))
 	var out := ""
@@ -131,7 +136,7 @@ func _group_thousands(value: int) -> String:
 	return ("-" + out) if negative else out
 
 
-## Forma curta para o HUD: "150 WKC", "12 500 WKC", "1,5 M WKC" (a partir de 1 000 000).
+## Short form for the HUD: "150 WKC", "12,500 WKC", "1.5 M WKC" (from 1,000,000 upwards).
 func format_money(amount: int) -> String:
 	if absi(amount) >= COMPACT_FROM:
 		var millions := float(amount) / float(COMPACT_FROM)
@@ -139,15 +144,14 @@ func format_money(amount: int) -> String:
 		if is_equal_approx(millions, roundf(millions)) or absf(millions) >= 100.0:
 			text = _group_thousands(roundi(millions))
 		else:
-			text = ("%.1f" % millions).replace(".", ",")
+			text = ("%.1f" % millions).replace(".", DECIMAL_SEPARATOR)
 		return "%s M %s" % [text, CURRENCY_SYMBOL]
 	return "%s %s" % [_group_thousands(amount), CURRENCY_SYMBOL]
 
 
-## Forma longa para menus e diálogos: "150 Woke Coin", "12 500 Woke Coin".
+## Long form for menus and dialogs: "150 Woke Coin", "12,500 Woke Coin", "1.5 M Woke Coin".
 func format_money_long(amount: int) -> String:
-	return "%s %s" % [_group_thousands(amount), CURRENCY_NAME]
-
+	return format_money(amount).trim_suffix(" " + CURRENCY_SYMBOL) + " " + CURRENCY_NAME
 
 
 func add_money(amount: int) -> void:
@@ -167,7 +171,7 @@ func spend_money(amount: int) -> bool:
 	return true
 
 
-# --- Inventário -----------------------------------------------------------
+# --- Inventory ------------------------------------------------------------
 
 func get_product(id: String) -> int:
 	return int(product_stock.get(id, 0))
@@ -184,7 +188,7 @@ func free_carry_space() -> int:
 	return maxi(carry_capacity - carried_total(), 0)
 
 
-## Adiciona produto respeitando a capacidade; devolve quantas unidades entraram.
+## Adds product respecting the carry capacity; returns how many units were actually added.
 func add_product(id: String, amount: int) -> int:
 	var added := mini(amount, free_carry_space())
 	if added <= 0:
@@ -220,7 +224,7 @@ func consume_material(id: String, amount: int) -> bool:
 	return true
 
 
-# --- Procura policial (Heat + níveis) ------------------------------------
+# --- Wanted system (Heat + levels) ---------------------------------------
 
 func add_heat(amount: float, reason: String = "") -> void:
 	if amount <= 0.0:
@@ -231,7 +235,7 @@ func add_heat(amount: float, reason: String = "") -> void:
 	_recompute_wanted_level(reason)
 
 
-## Garante um nível mínimo (ex.: zona restrita -> Nível 2 imediato, GDD §4.1).
+## Guarantees a minimum level (e.g. restricted zone -> immediate Level 2, GDD §4.1).
 func force_min_wanted_level(level: int, reason: String = "") -> void:
 	var target := clampi(level, 0, 3)
 	_time_since_heat = 0.0
@@ -243,7 +247,7 @@ func force_min_wanted_level(level: int, reason: String = "") -> void:
 
 
 func wanted_title(level: int) -> String:
-	return str(WANTED_TITLES[clampi(level, 0, 3)])
+	return tr(str(WANTED_TITLE_KEYS[clampi(level, 0, 3)]))
 
 
 func is_cooling_down() -> bool:
@@ -266,8 +270,8 @@ func _level_for_heat(value: float) -> int:
 func _update_heat(delta: float) -> void:
 	_time_since_heat += delta
 	if wanted_level > 0:
-		# Sprint 1: ainda não há polícia com linha de visão, por isso o arrefecimento
-		# conta desde o último incidente. HOOK IA: pausar este temporizador quando uma patrulha vir o jogador.
+		# Sprint 1: there is no police line of sight yet, so the cool-down counts
+		# from the last incident. AI HOOK: pause this timer while a patrol can see the player.
 		if _time_since_heat >= float(WANTED_COOLDOWNS[wanted_level]):
 			var ceiling := float(WANTED_THRESHOLDS[wanted_level]) - 10.0
 			heat = maxf(minf(heat, ceiling), 0.0)
@@ -286,19 +290,19 @@ func _recompute_wanted_level(reason: String = "") -> void:
 	var went_up := new_level > wanted_level
 	wanted_level = new_level
 	wanted_level_changed.emit(wanted_level)
-	# HOOK ÁUDIO: sirene / stinger em res://assets/audio/sfx/wanted_up.wav
+	# AUDIO HOOK: siren / stinger at res://assets/audio/sfx/wanted_up.wav
 	if went_up:
-		var msg := "Procura Nível %d — %s" % [wanted_level, wanted_title(wanted_level)]
+		var msg := tr("NOTIF_WANTED_UP") % [wanted_level, wanted_title(wanted_level)]
 		if reason != "":
 			msg = reason + " " + msg
 		push_notification(msg, "police")
 	elif wanted_level == 0:
-		push_notification("Despistaste a polícia. Estás limpo.", "info")
+		push_notification(tr("NOTIF_WANTED_CLEARED"), "info")
 	else:
-		push_notification("A procura baixou: Nível %d — %s" % [wanted_level, wanted_title(wanted_level)], "info")
+		push_notification(tr("NOTIF_WANTED_DOWN") % [wanted_level, wanted_title(wanted_level)], "info")
 
 
-# --- Dia / noite ----------------------------------------------------------
+# --- Day / night ----------------------------------------------------------
 
 func is_night() -> bool:
 	return day_time >= DAY_LENGTH
@@ -308,7 +312,7 @@ func sale_multiplier() -> float:
 	return 1.0 + NIGHT_SALE_BONUS if is_night() else 1.0
 
 
-## 0 = dia pleno, 1 = noite plena (com transições suaves).
+## 0 = full day, 1 = full night (with smooth transitions).
 func night_factor() -> float:
 	var t := day_time
 	if t < DAY_NIGHT_RAMP:
@@ -340,12 +344,12 @@ func _update_day_night(delta: float) -> void:
 		_was_night = night
 		day_phase_changed.emit(night)
 		if night:
-			push_notification("Caiu a noite: as vendas pagam +20%, mas a PMP está mais atenta.", "info")
+			push_notification(tr("NOTIF_NIGHT_FALLS"), "info")
 		else:
-			push_notification("Amanheceu nas Docas Velhas.", "info")
+			push_notification(tr("NOTIF_DAWN"), "info")
 
 
-# --- UI / estado do jogador ----------------------------------------------
+# --- UI / player state ---------------------------------------------------
 
 func set_interaction_prompt(text: String) -> void:
 	if text == _prompt_text:
@@ -368,11 +372,11 @@ func key_label(action: String) -> String:
 	if not KEY_LABELS.has(action):
 		return action
 	var pair: Array = KEY_LABELS[action]
-	return str(pair[1] if using_gamepad else pair[0])
+	return tr(str(pair[1] if using_gamepad else pair[0])) # tr() leaves plain key names ("E", "RB") untouched
 
 
-# --- Save / Load (esqueleto JSON) ----------------------------------------
-# HOOK STEAM: apontar SAVE_PATH para a pasta sincronizada pelo Steam Cloud (Auto-Cloud).
+# --- Save / Load (JSON skeleton) -----------------------------------------
+# STEAM HOOK: point SAVE_PATH at the folder synced by Steam Cloud (Auto-Cloud).
 
 func save_game() -> bool:
 	var data := {
@@ -391,21 +395,21 @@ func save_game() -> bool:
 		data["player_position"] = [player.global_position.x, player.global_position.y]
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
-		push_notification("Erro ao guardar o jogo (%s)." % error_string(FileAccess.get_open_error()), "warning")
+		push_notification(tr("NOTIF_SAVE_ERROR") % error_string(FileAccess.get_open_error()), "warning")
 		return false
 	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
-	push_notification("Jogo guardado.", "info")
+	push_notification(tr("NOTIF_SAVED"), "info")
 	return true
 
 
 func load_game() -> bool:
 	if not FileAccess.file_exists(SAVE_PATH):
-		push_notification("Não existe nenhum jogo guardado.", "warning")
+		push_notification(tr("NOTIF_NO_SAVE"), "warning")
 		return false
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
 	if typeof(parsed) != TYPE_DICTIONARY:
-		push_notification("O ficheiro de save está corrompido.", "warning")
+		push_notification(tr("NOTIF_SAVE_CORRUPT"), "warning")
 		return false
 	var data: Dictionary = parsed
 	money = int(data.get("money", STARTING_MONEY))
@@ -439,11 +443,11 @@ func load_game() -> bool:
 	heat_changed.emit(heat)
 	wanted_level_changed.emit(wanted_level)
 	game_loaded.emit()
-	push_notification("Jogo carregado.", "info")
+	push_notification(tr("NOTIF_LOADED"), "info")
 	return true
 
 
-# --- Controlos (registados em runtime; teclado + comando) ----------------
+# --- Input (registered at runtime; keyboard + gamepad) -------------------
 
 func _register_input_actions() -> void:
 	_add_action("move_up", [KEY_W, KEY_UP], [JOY_BUTTON_DPAD_UP], [[JOY_AXIS_LEFT_Y, -1.0]])
@@ -463,7 +467,7 @@ func _register_input_actions() -> void:
 
 func _add_action(action: String, keys: Array, buttons: Array, axes: Array) -> void:
 	if InputMap.has_action(action):
-		return # respeita mapeamentos já definidos (project.godot / remapeamento futuro)
+		return # respect mappings already defined (project.godot / future remapping)
 	InputMap.add_action(action, 0.2)
 	for key: int in keys:
 		var ev := InputEventKey.new()
@@ -487,13 +491,13 @@ func _notification(what: int) -> void:
 		request_quit()
 
 
-## Único caminho de saída do jogo: para os SFX, espera ~250 ms reais (para o audio server largar os playbacks) e sai.
+## The only way out of the game: stops the SFX, waits ~250 ms of real time (so the audio server releases the playbacks) and quits.
 func request_quit(exit_code: int = 0) -> void:
 	if _quitting:
 		return
 	_quitting = true
 	var tree := get_tree()
-	tree.paused = false # os awaits têm de correr mesmo com o jogo em pausa
+	tree.paused = false # the awaits must run even while the game is paused
 	SfxLibrary.stop_all(tree)
 	var deadline := Time.get_ticks_msec() + AUDIO_RELEASE_WAIT_MS
 	while Time.get_ticks_msec() < deadline:

@@ -1,9 +1,9 @@
 extends "res://scripts/interactables/interactable.gd"
-## Estação de produção "Armazém clandestino" (Armazém 4B — GDD §2 e §3.2).
-## Cada ciclo compra os ingredientes + 1 embalagem e produz o produto já embalado.
-## Sprint 1: só "prod_erva" (1× mat_folha 20 + embalagem 3 = 23, 8 s, 1 unidade).
-## HOOK ARTE: bancada em res://assets/art/props/bancada_producao.png
-## HOOK ÁUDIO: res://assets/audio/sfx/production_start.wav / production_done.wav
+## Production station "Clandestine Warehouse" (Warehouse 4B — GDD §2 and §3.2).
+## Each cycle buys the ingredients + 1 packaging unit and produces the already-packaged product.
+## Sprint 1: only "prod_erva" (1× mat_folha 20 + packaging 3 = 23, 8 s, 1 unit).
+## ART HOOK: workbench at res://assets/art/props/bancada_producao.png
+## AUDIO HOOK: res://assets/audio/sfx/production_start.wav / production_done.wav
 
 const ProductDB := preload("res://scripts/data/product_db.gd")
 
@@ -18,9 +18,9 @@ var _status_label: Label
 
 func _ready() -> void:
 	if display_name == "":
-		display_name = "Armazém clandestino"
+		display_name = "STATION_NAME_WAREHOUSE"
 	_setup_interactable()
-	_make_world_label(display_name, -62.0, Color(1, 0.85, 0.55))
+	_make_world_label(get_display_name(), -62.0, Color(1, 0.85, 0.55))
 	_status_label = _make_world_label("", 20.0, Color(0.8, 1, 0.8))
 
 
@@ -28,35 +28,35 @@ func get_prompt(_player: Node) -> String:
 	var product_name := ProductDB.display_name(product_id)
 	var cost := ProductDB.batch_cost(product_id)
 	if not ProductDB.is_enabled(product_id):
-		return "Receita bloqueada: %s" % product_name
+		return tr("PROMPT_RECIPE_LOCKED") % product_name
 	if GameState.free_carry_space() - _queue <= 0:
-		return "Mochila cheia (%d/%d)" % [GameState.carried_total(), GameState.carry_capacity]
+		return tr("PROMPT_BACKPACK_FULL") % [GameState.carried_total(), GameState.carry_capacity]
 	if _queue >= max_queue:
-		return "Bancada ocupada (%d em produção)" % _queue
+		return tr("PROMPT_BENCH_BUSY") % _queue
 	if not GameState.can_afford(cost):
-		return "Sem dinheiro: produzir %s custa %s" % [product_name, GameState.format_money(cost)]
+		return tr("PROMPT_CANT_AFFORD_PRODUCE") % [product_name, GameState.format_money(cost)]
 	var key := GameState.key_label("interact")
 	if _queue > 0:
-		return "[%s] Produzir mais 1 %s (%s) — %d em curso" % [key, product_name, GameState.format_money(cost), _queue]
-	return "[%s] Produzir %s (%s)" % [key, product_name, GameState.format_money(cost)]
+		return tr("PROMPT_PRODUCE_MORE") % [key, product_name, GameState.format_money(cost), _queue]
+	return tr("PROMPT_PRODUCE") % [key, product_name, GameState.format_money(cost)]
 
 
 func interact(_player: Node) -> void:
 	var product_name := ProductDB.display_name(product_id)
 	var cost := ProductDB.batch_cost(product_id)
 	if not ProductDB.is_enabled(product_id):
-		GameState.push_notification("Ainda não sabes produzir %s." % product_name, "warning")
+		GameState.push_notification(tr("NOTIF_RECIPE_UNKNOWN") % product_name, "warning")
 		return
 	if GameState.free_carry_space() - _queue <= 0:
-		GameState.push_notification("A mochila está cheia. Vai vender primeiro!", "warning")
+		GameState.push_notification(tr("NOTIF_BACKPACK_FULL"), "warning")
 		return
 	if _queue >= max_queue:
 		return
 	if not GameState.spend_money(cost):
-		GameState.push_notification("Precisas de %s para produzir." % GameState.format_money(cost), "warning")
+		GameState.push_notification(tr("NOTIF_NEED_MONEY") % GameState.format_money(cost), "warning")
 		return
 	_queue += 1
-	GameState.push_notification("Produção iniciada: 1 × %s (−%s)" % [product_name, GameState.format_money(cost)], "info")
+	GameState.push_notification(tr("NOTIF_PRODUCTION_STARTED") % [product_name, GameState.format_money(cost)], "info")
 
 
 func _process(delta: float) -> void:
@@ -68,10 +68,10 @@ func _process(delta: float) -> void:
 			_queue -= 1
 			var added := GameState.add_product(product_id, ProductDB.yield_amount(product_id))
 			if added > 0:
-				GameState.push_notification("+%d × %s pronto (embalado)" % [added, ProductDB.display_name(product_id)], "money")
+				GameState.push_notification(tr("NOTIF_PRODUCT_READY") % [added, ProductDB.display_name(product_id)], "money")
 			else:
-				GameState.push_notification("Lote perdido: mochila cheia.", "warning")
-	_status_label.text = ("A produzir… %d em fila" % _queue) if _queue > 0 else ""
+				GameState.push_notification(tr("NOTIF_BATCH_LOST"), "warning")
+	_status_label.text = (tr("STATION_STATUS_PRODUCING") % _queue) if _queue > 0 else ""
 	queue_redraw()
 
 

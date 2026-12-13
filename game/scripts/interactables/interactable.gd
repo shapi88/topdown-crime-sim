@@ -1,8 +1,14 @@
 extends Area2D
-## Base para objetos interativos (camada física 4 "Interactables").
-## O jogador deteta-os com o seu Area2D "Detector" e chama get_prompt()/interact().
+## Base for interactive objects (physics layer 4 "Interactables").
+## The player detects them with its "Detector" Area2D and calls get_prompt()/interact().
 
+## Translation key (or plain text) of the name shown in the world; use get_display_name() to read it.
 @export var display_name: String = ""
+
+
+## Translated display name.
+func get_display_name() -> String:
+	return tr(display_name)
 
 
 func _setup_interactable() -> void:

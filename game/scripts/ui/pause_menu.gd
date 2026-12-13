@@ -1,17 +1,18 @@
 extends CanvasLayer
-## Menu de pausa (Esc / Start) com a lista de controlos e opções de guardar/carregar.
+## Pause menu (Esc / Start) with the controls list and save/load options. Text goes through tr().
 
 const CONTROLS: Array = [
-	["Ação", "Teclado", "Comando"],
-	["Mover / virar", "WASD / Setas", "Analógico esq. / D-pad"],
-	["Acelerar", "W / Seta cima", "RT / A"],
-	["Travar / marcha-atrás", "S / Seta baixo", "LT / B"],
-	["Travão de mão (drift)", "Espaço", "RB"],
-	["Interagir", "E", "X"],
-	["Entrar / sair do carro", "F", "Y"],
-	["Repor carro", "R", "Select"],
-	["Guardar / carregar", "F5 / F9", "—"],
-	["Pausa", "Esc", "Start"],
+	# Every cell goes through tr(); plain key names ("E", "RB") have no translation and pass through unchanged.
+	["CTRL_HEADER_ACTION", "CTRL_HEADER_KEYBOARD", "CTRL_HEADER_GAMEPAD"],
+	["CTRL_ACTION_MOVE", "CTRL_KEYS_MOVE", "CTRL_PAD_MOVE"],
+	["CTRL_ACTION_ACCELERATE", "CTRL_KEYS_ACCELERATE", "RT / A"],
+	["CTRL_ACTION_BRAKE", "CTRL_KEYS_BRAKE", "LT / B"],
+	["CTRL_ACTION_HANDBRAKE", "KEY_SPACE", "RB"],
+	["CTRL_ACTION_INTERACT", "E", "X"],
+	["CTRL_ACTION_ENTER_EXIT", "F", "Y"],
+	["CTRL_ACTION_RESET_VEHICLE", "R", "Select"],
+	["CTRL_ACTION_SAVE_LOAD", "F5 / F9", "—"],
+	["CTRL_ACTION_PAUSE", "Esc", "Start"],
 ]
 
 var _resume_button: Button
@@ -39,7 +40,7 @@ func _ready() -> void:
 	box.add_theme_constant_override("separation", 12)
 	panel.add_child(box)
 	var title := Label.new()
-	title.text = "PAUSA"
+	title.text = tr("PAUSE_TITLE")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 34)
 	title.add_theme_color_override("font_color", Color(1, 0.85, 0.4))
@@ -53,16 +54,16 @@ func _ready() -> void:
 	for row: Array in CONTROLS:
 		for cell in row:
 			var label := Label.new()
-			label.text = str(cell)
+			label.text = tr(str(cell))
 			label.add_theme_font_size_override("font_size", 15)
 			if first:
 				label.add_theme_color_override("font_color", Color(0.7, 0.75, 0.85))
 			grid.add_child(label)
 		first = false
-	_resume_button = _add_button(box, "Continuar", _on_resume)
-	_add_button(box, "Guardar jogo", _on_save)
-	_add_button(box, "Carregar jogo", _on_load)
-	_add_button(box, "Sair do jogo", _on_quit)
+	_resume_button = _add_button(box, tr("MENU_RESUME"), _on_resume)
+	_add_button(box, tr("MENU_SAVE"), _on_save)
+	_add_button(box, tr("MENU_LOAD"), _on_load)
+	_add_button(box, tr("MENU_QUIT"), _on_quit)
 
 
 func _add_button(parent: Control, text: String, callback: Callable) -> Button:

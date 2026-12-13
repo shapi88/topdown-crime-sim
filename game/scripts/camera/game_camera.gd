@@ -1,6 +1,6 @@
 extends Camera2D
-## Câmara que segue o jogador ou o carro ativo, com antecipação na direção do movimento,
-## ligeiro zoom-out a alta velocidade e "shake" nas colisões.
+## Camera that follows the player or the active vehicle, with look-ahead in the movement direction,
+## a slight zoom-out at high speed and screen shake on collisions.
 
 const FOLLOW_SPEED := 6.0
 const ZOOM_SPEED := 2.5

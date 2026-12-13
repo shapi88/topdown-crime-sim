@@ -1,10 +1,11 @@
 extends Node2D
-## Bairro 1 — Docas Velhas (GDD_MVP §6): 64×48 tiles de 32×32 px = 2048×1536 px.
-## O mapa é gerado em código a partir de uma grelha de tiles (_grid) para manter a cena .tscn pequena e válida.
-## Vias: avenidas 4 tiles, ruas 3 tiles, becos 2 tiles, passeios 1 tile à volta dos quarteirões.
-## ARTE: o chão e os telhados são desenhados com o tileset res://assets/art/tiles/docas_velhas_tileset.tres
-##        (atlas 8×4 de 32 px, coordenadas em docs/art/ART_DIRECTION.md §5), célula a célula a partir de _grid.
-##        Se o ficheiro faltar, usa-se o desenho procedural anterior. Colisões e layout não mudam.
+## District 1 — Docas Velhas (GDD_MVP §6): 64×48 tiles of 32×32 px = 2048×1536 px.
+## The map is generated in code from a tile grid (_grid) to keep the .tscn scene small and valid.
+## Roads: avenues 4 tiles, streets 3 tiles, alleys 2 tiles, sidewalks 1 tile around the blocks.
+## ART: the ground and rooftops are drawn with the tileset res://assets/art/tiles/docas_velhas_tileset.tres
+##      (8×4 atlas of 32 px, coordinates in docs/art/ART_DIRECTION.md §5), cell by cell from _grid.
+##      If the file is missing, the earlier procedural drawing is used. Collisions and layout do not change.
+## Player-facing map labels go through tr() (keys MAP_* in res://translations/strings.csv).
 
 const TILE := 32
 const MAP_W := 64
@@ -14,36 +15,36 @@ const WATER_ROW := 44
 
 enum T { LOT, BUILDING, SIDEWALK, ROAD, AVENUE, ALLEY, YARD, PLAZA, PIER, WATER }
 
-const ARMAZEM_LOT := Rect2i(8, 9, 16, 11)
-const ESQUADRA_LOT := Rect2i(43, 9, 13, 11)
-const FORNECEDOR_LOT := Rect2i(28, 23, 28, 13)
+const WAREHOUSE_LOT := Rect2i(8, 9, 16, 11)
+const POLICE_STATION_LOT := Rect2i(43, 9, 13, 11)
+const SUPPLIER_LOT := Rect2i(28, 23, 28, 13)
 const RESTRICTED_RECT := Rect2i(44, 16, 11, 3)
-const ROTUNDA_CENTER := Vector2(832, 688)
-const ROTUNDA_RADIUS := 44.0
+const ROUNDABOUT_CENTER := Vector2(832, 688)
+const ROUNDABOUT_RADIUS := 44.0
 
-# [retângulo em tiles, tipo, nome, desenhar marcas]
+# [rectangle in tiles, kind, name, draw markings]
 const ROADS: Array = [
-	[Rect2i(2, 6, 58, 3), T.ROAD, "Rua Norte", true],
-	[Rect2i(2, 20, 58, 3), T.ROAD, "Rua Central", true],
-	[Rect2i(2, 36, 58, 4), T.AVENUE, "Avenida do Cais", true],
-	[Rect2i(2, 6, 3, 34), T.ROAD, "Rua Oeste", true],
-	[Rect2i(24, 6, 4, 34), T.AVENUE, "Avenida Central", true],
-	[Rect2i(40, 6, 3, 17), T.ROAD, "Rua da Oficina", true],
-	[Rect2i(56, 6, 4, 34), T.AVENUE, "Avenida da Esquadra", true],
-	[Rect2i(22, 18, 8, 7), T.ROAD, "Rotunda", false],
-	[Rect2i(6, 9, 2, 11), T.ALLEY, "Beco do Armazém", false],
-	[Rect2i(28, 13, 12, 2), T.ALLEY, "Beco da Praça", false],
-	[Rect2i(14, 23, 2, 13), T.ALLEY, "Beco dos Contentores", false],
+	[Rect2i(2, 6, 58, 3), T.ROAD, "North Street", true],
+	[Rect2i(2, 20, 58, 3), T.ROAD, "Central Street", true],
+	[Rect2i(2, 36, 58, 4), T.AVENUE, "Quay Avenue", true],
+	[Rect2i(2, 6, 3, 34), T.ROAD, "West Street", true],
+	[Rect2i(24, 6, 4, 34), T.AVENUE, "Central Avenue", true],
+	[Rect2i(40, 6, 3, 17), T.ROAD, "Garage Street", true],
+	[Rect2i(56, 6, 4, 34), T.AVENUE, "Station Avenue", true],
+	[Rect2i(22, 18, 8, 7), T.ROAD, "Roundabout", false],
+	[Rect2i(6, 9, 2, 11), T.ALLEY, "Warehouse Alley", false],
+	[Rect2i(28, 13, 12, 2), T.ALLEY, "Square Alley", false],
+	[Rect2i(14, 23, 2, 13), T.ALLEY, "Container Alley", false],
 ]
 
-# [retângulo em tiles, tipo, nome] — áreas abertas (pátios, praça) sem colisão.
+# [rectangle in tiles, kind, name] — open areas (yards, square) without collision.
 const YARDS: Array = [
-	[Rect2i(9, 16, 13, 3), T.YARD, "Pátio do Armazém 4B"],
-	[Rect2i(20, 1, 12, 4), T.PLAZA, "Praça"],
-	[Rect2i(44, 16, 11, 3), T.YARD, "Pátio da Esquadra"],
-	[Rect2i(6, 24, 7, 11), T.YARD, "Contentores Oeste"],
-	[Rect2i(17, 24, 6, 11), T.YARD, "Contentores Este"],
-	[Rect2i(30, 31, 8, 4), T.YARD, "Cais do Fornecedor"],
+	[Rect2i(9, 16, 13, 3), T.YARD, "Warehouse 4B Yard"],
+	[Rect2i(20, 1, 12, 4), T.PLAZA, "Square"],
+	[Rect2i(44, 16, 11, 3), T.YARD, "Police Station Yard"],
+	[Rect2i(6, 24, 7, 11), T.YARD, "West Containers"],
+	[Rect2i(17, 24, 6, 11), T.YARD, "East Containers"],
+	[Rect2i(30, 31, 8, 4), T.YARD, "Supplier Quay"],
 ]
 
 const CONTAINERS: Array = [
@@ -54,22 +55,22 @@ const CONTAINER_COLORS: Array = [Color(0.62, 0.22, 0.18), Color(0.18, 0.42, 0.6)
 const CRANES: Array = [Rect2(1672, 1288, 104, 104), Rect2(1840, 1288, 104, 104)]
 const ROOF_PALETTE: Array = [Color(0.36, 0.34, 0.33), Color(0.31, 0.33, 0.36), Color(0.4, 0.36, 0.3), Color(0.3, 0.3, 0.28), Color(0.38, 0.31, 0.3)]
 
-# [texto, posição, tamanho de letra, cor]
+# [translation key, position, font size, colour]
 const LABELS: Array = [
-	["ARMAZÉM 4B\n(esconderijo)", Vector2(464, 400), 16, Color(1, 0.85, 0.55)],
-	["ESQUADRA PMP", Vector2(1584, 410), 16, Color(0.65, 0.78, 1)],
-	["ZONA RESTRITA", Vector2(1584, 560), 13, Color(1, 0.5, 0.5)],
-	["FORNECEDOR DO CAIS", Vector2(1340, 900), 15, Color(0.92, 0.9, 0.8)],
-	["PRAÇA", Vector2(832, 96), 15, Color(0.95, 0.95, 0.9)],
-	["HABITAÇÕES", Vector2(330, 80), 14, Color(0.9, 0.9, 0.9)],
-	["OFICINA", Vector2(1180, 80), 14, Color(0.9, 0.9, 0.9)],
-	["TASCA «ÂNCORA TORTA»", Vector2(1620, 80), 14, Color(1, 0.8, 0.5)],
-	["CONTENTORES", Vector2(304, 1104), 13, Color(0.9, 0.9, 0.9)],
-	["GRUAS / CAIS SUL", Vector2(1808, 1264), 14, Color(1, 0.85, 0.4)],
-	["ESTUÁRIO", Vector2(1024, 1480), 18, Color(0.6, 0.8, 1)],
-	["Rua Norte", Vector2(1150, 240), 12, Color(1, 1, 1, 0.55)],
-	["Rua Central", Vector2(1150, 688), 12, Color(1, 1, 1, 0.55)],
-	["Avenida do Cais", Vector2(1500, 1216), 12, Color(1, 1, 1, 0.55)],
+	["MAP_WAREHOUSE", Vector2(464, 400), 16, Color(1, 0.85, 0.55)],
+	["MAP_POLICE_STATION", Vector2(1584, 410), 16, Color(0.65, 0.78, 1)],
+	["MAP_RESTRICTED_ZONE", Vector2(1584, 560), 13, Color(1, 0.5, 0.5)],
+	["MAP_SUPPLIER", Vector2(1340, 900), 15, Color(0.92, 0.9, 0.8)],
+	["MAP_SQUARE", Vector2(832, 96), 15, Color(0.95, 0.95, 0.9)],
+	["MAP_HOUSING", Vector2(330, 80), 14, Color(0.9, 0.9, 0.9)],
+	["MAP_GARAGE", Vector2(1180, 80), 14, Color(0.9, 0.9, 0.9)],
+	["MAP_TAVERN", Vector2(1620, 80), 14, Color(1, 0.8, 0.5)],
+	["MAP_CONTAINERS", Vector2(304, 1104), 13, Color(0.9, 0.9, 0.9)],
+	["MAP_CRANES", Vector2(1808, 1264), 14, Color(1, 0.85, 0.4)],
+	["MAP_ESTUARY", Vector2(1024, 1480), 18, Color(0.6, 0.8, 1)],
+	["MAP_STREET_NORTH", Vector2(1150, 240), 12, Color(1, 1, 1, 0.55)],
+	["MAP_STREET_CENTRAL", Vector2(1150, 688), 12, Color(1, 1, 1, 0.55)],
+	["MAP_AVENUE_QUAY", Vector2(1500, 1216), 12, Color(1, 1, 1, 0.55)],
 ]
 
 var _grid := PackedInt32Array()
@@ -77,7 +78,7 @@ var _road_cover := PackedByteArray()
 var _building_rects: Array[Rect2i] = []
 var _tileset: Texture2D = null
 const ArtLibrary := preload("res://scripts/art/art_library.gd")
-# Coordenadas de atlas (coluna, linha) do tileset da Arte.
+# Atlas coordinates (column, row) of the Art tileset.
 const AT_ASPHALT := Vector2i(0, 0)
 const AT_ROAD_V := Vector2i(1, 0)
 const AT_ROAD_H := Vector2i(2, 0)
@@ -168,7 +169,7 @@ func _build_grid() -> void:
 			_grid[i] = T.BUILDING
 
 
-## Junta tiles iguais em retângulos (limitados em tamanho para dar variedade aos telhados).
+## Merges equal tiles into rectangles (size-limited to give the rooftops variety).
 func _merge_tiles(kind: int, max_w: int, max_h: int) -> Array[Rect2i]:
 	var used := PackedByteArray()
 	used.resize(MAP_W * MAP_H)
@@ -201,17 +202,17 @@ func _tile_rect_px(r: Rect2i) -> Rect2:
 	return Rect2(Vector2(r.position * TILE), Vector2(r.size * TILE))
 
 
-# --- Física ---------------------------------------------------------------
+# --- Physics --------------------------------------------------------------
 
 func _build_collisions() -> void:
 	var body := StaticBody2D.new()
-	body.name = "Colisoes"
+	body.name = "Collisions"
 	body.collision_layer = 1 # World
 	body.collision_mask = 0
 	add_child(body)
 	for r in _building_rects:
 		_add_rect_shape(body, _tile_rect_px(r))
-	# Água do estuário (limite sul).
+	# Estuary water (southern limit).
 	_add_rect_shape(body, Rect2(0, WATER_ROW * TILE, MAP_W * TILE, (MAP_H - WATER_ROW) * TILE))
 	for c: Rect2 in CONTAINERS:
 		_add_rect_shape(body, c)
@@ -219,12 +220,12 @@ func _build_collisions() -> void:
 		for corner: Vector2 in [Vector2.ZERO, Vector2(crane.size.x - 16, 0), Vector2(0, crane.size.y - 16), crane.size - Vector2(16, 16)]:
 			_add_rect_shape(body, Rect2(crane.position + corner, Vector2(16, 16)))
 	var circle := CircleShape2D.new()
-	circle.radius = ROTUNDA_RADIUS
+	circle.radius = ROUNDABOUT_RADIUS
 	var cs := CollisionShape2D.new()
 	cs.shape = circle
-	cs.position = ROTUNDA_CENTER
+	cs.position = ROUNDABOUT_CENTER
 	body.add_child(cs)
-	# Limites do mundo.
+	# World bounds.
 	var w := float(MAP_W * TILE)
 	var h := float(MAP_H * TILE)
 	var t := 256.0
@@ -258,17 +259,17 @@ func _on_restricted_body_entered(body: Node2D) -> void:
 	var is_player := body.is_in_group("player")
 	var is_driven := body.is_in_group("vehicles") and bool(body.get("occupied"))
 	if is_player or is_driven:
-		GameState.force_min_wanted_level(2, "Zona restrita: Esquadra PMP!")
+		GameState.force_min_wanted_level(2, tr("NOTIF_RESTRICTED_ZONE"))
 
 
 func _build_labels() -> void:
 	var holder := Node2D.new()
-	holder.name = "Etiquetas"
+	holder.name = "Labels"
 	holder.z_index = 20
 	add_child(holder)
 	for entry: Array in LABELS:
 		var label := Label.new()
-		label.text = str(entry[0])
+		label.text = tr(str(entry[0]))
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		label.add_theme_font_size_override("font_size", int(entry[2]))
@@ -282,7 +283,7 @@ func _build_labels() -> void:
 		holder.add_child(label)
 
 
-# --- Desenho procedural ---------------------------------------------------
+# --- Procedural drawing ---------------------------------------------------
 
 func _tile_color(kind: int, x: int, y: int) -> Color:
 	var checker := float((x + y) % 2) * 0.03
@@ -311,7 +312,7 @@ func _draw_atlas_tile(atlas: Vector2i, x: int, y: int) -> void:
 	draw_texture_rect_region(_tileset, Rect2(x * TILE, y * TILE, TILE, TILE), src)
 
 
-## Tile do atlas para uma célula do chão (fora dos edifícios).
+## Atlas tile for a ground cell (outside the buildings).
 func _ground_atlas(x: int, y: int) -> Vector2i:
 	var kind := get_tile(x, y)
 	match kind:
@@ -320,7 +321,7 @@ func _ground_atlas(x: int, y: int) -> Vector2i:
 		T.ALLEY:
 			return AT_ASPHALT
 		T.SIDEWALK:
-			# Lancil do lado virado para a estrada (só quando há um único lado adjacente).
+			# Curb on the side facing the road (only when exactly one side is adjacent).
 			var n := _is_road_kind(get_tile(x, y - 1))
 			var s := _is_road_kind(get_tile(x, y + 1))
 			var w := _is_road_kind(get_tile(x - 1, y))
@@ -444,16 +445,16 @@ func _draw_markings() -> void:
 func _draw_water_and_pier() -> void:
 	var w := float(MAP_W * TILE)
 	var water_y := float(WATER_ROW * TILE)
-	# Tábuas do cais.
+	# Pier planks.
 	for i in range(PIER_ROW * TILE + 16, WATER_ROW * TILE, 16):
 		draw_line(Vector2(0, i), Vector2(w, i), Color(0.3, 0.27, 0.24), 1.0)
-	# Borda de segurança amarela/preta.
+	# Yellow/black safety edge.
 	draw_rect(Rect2(0, water_y - 6, w, 6), Color(0.9, 0.75, 0.1))
 	for x in range(0, int(w), 24):
 		draw_rect(Rect2(x, water_y - 6, 10, 6), Color(0.1, 0.1, 0.1))
 	for x in range(48, int(w), 128):
 		draw_circle(Vector2(x, water_y - 16), 5.0, Color(0.2, 0.2, 0.22))
-	# Ondas.
+	# Waves.
 	var water_h := float((MAP_H - WATER_ROW) * TILE)
 	for i in 70:
 		var px := fposmod(i * 197.0, w)
@@ -471,7 +472,7 @@ func _draw_pier_edge() -> void:
 		draw_circle(Vector2(x, water_y - 16), 5.0, Color(0.2, 0.2, 0.22))
 
 
-## Contentores desenhados com os tiles de contentor do atlas (mantêm as mesmas colisões).
+## Containers drawn with the atlas container tiles (same collisions as before).
 func _draw_containers_tiled() -> void:
 	var idx := 0
 	for c: Rect2 in CONTAINERS:
@@ -486,7 +487,7 @@ func _draw_containers_tiled() -> void:
 				draw_texture_rect_region(_tileset, Rect2(c.position + Vector2(i * TILE, j * TILE), Vector2(TILE, TILE)), src)
 
 
-## Contorno escuro e sombra a sul dos edifícios, para leitura 2.5D (ART_DIRECTION §1).
+## Dark outline and a shadow to the south of the buildings, for 2.5D readability (ART_DIRECTION §1).
 func _draw_building_edges() -> void:
 	for r in _building_rects:
 		var px := _tile_rect_px(r)
@@ -502,10 +503,10 @@ func _draw_restricted() -> void:
 
 
 func _draw_rotunda() -> void:
-	draw_circle(ROTUNDA_CENTER, ROTUNDA_RADIUS + 8.0, Color(0.85, 0.85, 0.8))
-	draw_circle(ROTUNDA_CENTER, ROTUNDA_RADIUS, Color(0.2, 0.36, 0.2))
-	draw_circle(ROTUNDA_CENTER + Vector2(-12, -8), 12.0, Color(0.15, 0.3, 0.15))
-	draw_circle(ROTUNDA_CENTER + Vector2(14, 10), 10.0, Color(0.15, 0.3, 0.15))
+	draw_circle(ROUNDABOUT_CENTER, ROUNDABOUT_RADIUS + 8.0, Color(0.85, 0.85, 0.8))
+	draw_circle(ROUNDABOUT_CENTER, ROUNDABOUT_RADIUS, Color(0.2, 0.36, 0.2))
+	draw_circle(ROUNDABOUT_CENTER + Vector2(-12, -8), 12.0, Color(0.15, 0.3, 0.15))
+	draw_circle(ROUNDABOUT_CENTER + Vector2(14, 10), 10.0, Color(0.15, 0.3, 0.15))
 
 
 func _draw_containers() -> void:
@@ -522,11 +523,11 @@ func _draw_containers() -> void:
 
 
 func _roof_color(r: Rect2i) -> Color:
-	if ESQUADRA_LOT.intersects(r):
+	if POLICE_STATION_LOT.intersects(r):
 		return Color(0.26, 0.33, 0.52)
-	if ARMAZEM_LOT.intersects(r):
+	if WAREHOUSE_LOT.intersects(r):
 		return Color(0.47, 0.31, 0.22)
-	if FORNECEDOR_LOT.intersects(r):
+	if SUPPLIER_LOT.intersects(r):
 		return Color(0.42, 0.38, 0.3)
 	return ROOF_PALETTE[absi(r.position.x * 7 + r.position.y * 13) % ROOF_PALETTE.size()]
 

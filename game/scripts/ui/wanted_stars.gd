@@ -1,6 +1,6 @@
 extends Control
-## Estrelas de procura (0–3), desenhadas proceduralmente. Piscam durante o arrefecimento.
-## ARTE: ícones de estrela (ativa/inativa) de res://assets/art/ui/hud_icons.tres; fallback procedural.
+## Wanted stars (0–3), drawn procedurally. They blink during the cool-down.
+## ART: star icons (active/inactive) from res://assets/art/ui/hud_icons.tres; procedural fallback.
 
 const STAR_COUNT := 3
 const STAR_SIZE := 34.0

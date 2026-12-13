@@ -1,7 +1,7 @@
 extends CharacterBody2D
-## Vasco Mendes — movimento a pé em 8 direções, interação (E) e entrar/sair de veículos (F).
-## ARTE: Sprite2D com res://assets/art/sprites/player_topdown.tres (4 frames de 32×32, virado para +X); fallback procedural.
-## HOOK ÁUDIO: passos em res://assets/audio/sfx/footstep_*.wav
+## Vasco Mendes — 8-direction on-foot movement, interaction (E) and enter/exit vehicles (F).
+## ART: Sprite2D with res://assets/art/sprites/player_topdown.tres (4 frames of 32×32, facing +X); procedural fallback.
+## AUDIO HOOK: footsteps at res://assets/audio/sfx/footstep_*.wav
 
 const WALK_SPEED := 190.0
 const ACCELERATION := 1500.0
@@ -59,7 +59,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("interact"):
 		if current_vehicle != null:
-			GameState.push_notification("Sai do carro para interagir.", "info")
+			GameState.push_notification(tr("NOTIF_EXIT_TO_INTERACT"), "info")
 		else:
 			var target := _nearest_interactable()
 			if target != null:
@@ -67,7 +67,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-# --- Deteção --------------------------------------------------------------
+# --- Detection ------------------------------------------------------------
 
 func _nearest_interactable() -> Area2D:
 	var best: Area2D = null
@@ -98,19 +98,19 @@ func _nearest_vehicle() -> CharacterBody2D:
 func _update_prompt() -> void:
 	var text := ""
 	if current_vehicle != null:
-		text = "[%s] Sair do carro" % GameState.key_label("enter_exit_vehicle")
+		text = tr("PROMPT_EXIT_VEHICLE") % GameState.key_label("enter_exit_vehicle")
 	else:
 		var target := _nearest_interactable()
 		if target != null:
 			text = str(target.call("get_prompt", self))
 		var vehicle := _nearest_vehicle()
 		if vehicle != null:
-			var vt := "[%s] Entrar no carro (%s)" % [GameState.key_label("enter_exit_vehicle"), str(vehicle.get("vehicle_name"))]
+			var vt := tr("PROMPT_ENTER_VEHICLE") % [GameState.key_label("enter_exit_vehicle"), str(vehicle.call("get_display_name"))]
 			text = vt if text == "" else text + "    ·    " + vt
 	GameState.set_interaction_prompt(text)
 
 
-# --- Entrar / sair do veículo --------------------------------------------
+# --- Enter / exit vehicle -------------------------------------------------
 
 func _try_enter_vehicle() -> void:
 	var vehicle := _nearest_vehicle()
@@ -123,15 +123,15 @@ func _try_enter_vehicle() -> void:
 	collision_mask = 0
 	vehicle.call("set_occupied", true, self)
 	GameState.set_active_vehicle(vehicle)
-	GameState.push_notification("Ao volante: %s" % str(vehicle.get("vehicle_name")), "info")
-	# HOOK ÁUDIO: porta + arranque do motor
+	GameState.push_notification(tr("NOTIF_DRIVING") % str(vehicle.call("get_display_name")), "info")
+	# AUDIO HOOK: door + engine start
 
 
 func _try_exit_vehicle() -> void:
 	var vehicle := current_vehicle
 	var spot := _find_exit_spot(vehicle)
 	if not spot.is_finite():
-		GameState.push_notification("Sem espaço para sair do carro!", "warning")
+		GameState.push_notification(tr("NOTIF_NO_EXIT_SPACE"), "warning")
 		return
 	vehicle.call("set_occupied", false, null)
 	current_vehicle = null
@@ -145,7 +145,7 @@ func _try_exit_vehicle() -> void:
 	GameState.set_active_vehicle(null)
 
 
-## Procura um ponto livre ao lado do carro (esquerda, direita, trás, frente). Devolve Vector2.INF se não houver.
+## Looks for a free spot beside the vehicle (left, right, rear, front). Returns Vector2.INF if there is none.
 func _find_exit_spot(vehicle: CharacterBody2D) -> Vector2:
 	var size: Vector2 = vehicle.get("body_size")
 	var side := size.y * 0.5 + 16.0
@@ -169,7 +169,7 @@ func _find_exit_spot(vehicle: CharacterBody2D) -> Vector2:
 	return Vector2.INF
 
 
-# --- Visual procedural ----------------------------------------------------
+# --- Procedural visual ----------------------------------------------------
 
 static func _ellipse(rx: float, ry: float, points: int) -> PackedVector2Array:
 	var poly := PackedVector2Array()
@@ -184,10 +184,10 @@ func _animate_sprite(delta: float) -> void:
 		return
 	if velocity.length() > 12.0:
 		_anim_time += delta
-		_sprite.frame = 1 + int(_anim_time / WALK_FRAME_TIME) % 2 # frames 1–2: andar
+		_sprite.frame = 1 + int(_anim_time / WALK_FRAME_TIME) % 2 # frames 1–2: walking
 	else:
 		_anim_time = 0.0
-		_sprite.frame = 0 # parado
+		_sprite.frame = 0 # standing still
 
 
 func _build_visual() -> void:
@@ -206,7 +206,7 @@ func _build_visual() -> void:
 	visual.add_child(shadow)
 	var body := Polygon2D.new()
 	body.polygon = _ellipse(9.0, 12.0, 16)
-	body.color = Color(0.22, 0.32, 0.5) # casaco
+	body.color = Color(0.22, 0.32, 0.5) # jacket
 	visual.add_child(body)
 	var head := Polygon2D.new()
 	head.polygon = _ellipse(6.0, 6.0, 12)

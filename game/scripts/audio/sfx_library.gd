@@ -1,7 +1,7 @@
 extends RefCounted
-## Utilitários de áudio: carregamento protegido de streams, escolha de bus com fallback e reprodução com variação.
-## Ficheiros e buses definidos em docs/audio/AUDIO_DIRECTION.md (equipa de Áudio).
-## Se um ficheiro faltar, nada rebenta: simplesmente não há som.
+## Audio utilities: guarded stream loading, bus selection with fallback and playback with variation.
+## Files and buses are defined in docs/audio/AUDIO_DIRECTION.md (Audio team).
+## If a file is missing nothing breaks: there is simply no sound.
 
 const SFX_DIR := "res://assets/audio/sfx/"
 const ENGINE_LOOP := SFX_DIR + "sfx_engine_loop.tres"
@@ -16,12 +16,12 @@ const BUS_VEHICLES := "Vehicles"
 const BUS_POLICE := "Police"
 const BUS_UI := "UI"
 
-# Posicional 2D (AUDIO_DIRECTION §3)
+# 2D positional (AUDIO_DIRECTION §3)
 const MAX_DISTANCE := 900.0
 const ATTENUATION := 1.5
-const SFX_GROUP := "sfx" # todos os leitores de SFX ficam neste grupo para serem parados ao sair
+const SFX_GROUP := "sfx" # all SFX players join this group so they can be stopped on quit
 
-# Cache de streams carregados (variável, não const preload, para poder ser limpa ao sair).
+# Cache of loaded streams (a variable, not a const preload, so it can be cleared on quit).
 static var _cache: Dictionary = {}
 
 
@@ -71,7 +71,7 @@ static func make_player(path: String, bus_name: String) -> AudioStreamPlayer:
 	return p
 
 
-## Variação anti-repetição (AUDIO_DIRECTION §4): pitch ±pitch_range, volume entre -vol_range_db e 0 dB.
+## Anti-repetition variation (AUDIO_DIRECTION §4): pitch ±pitch_range, volume between -vol_range_db and 0 dB.
 static func vary(player: Node, base_volume_db: float = 0.0, pitch_range: float = 0.06, vol_range_db: float = 2.0) -> void:
 	var pitch := randf_range(1.0 - pitch_range, 1.0 + pitch_range)
 	var vol := base_volume_db + randf_range(-vol_range_db, 0.0)
@@ -83,7 +83,7 @@ static func vary(player: Node, base_volume_db: float = 0.0, pitch_range: float =
 		(player as AudioStreamPlayer).volume_db = vol
 
 
-## Para todos os leitores do grupo "sfx", larga os streams e limpa a cache.
+## Stops all players in the "sfx" group, releases their streams and clears the cache.
 static func stop_all(tree: SceneTree) -> void:
 	if tree == null:
 		return
@@ -100,7 +100,7 @@ static func stop_all(tree: SceneTree) -> void:
 	clear_cache()
 
 
-## One-shot posicional que se liberta sozinho no fim.
+## Positional one-shot that frees itself when finished.
 static func play_at(parent: Node, path: String, bus_name: String, position: Vector2, base_volume_db: float = 0.0) -> void:
 	if parent == null or not parent.is_inside_tree():
 		return
@@ -114,7 +114,7 @@ static func play_at(parent: Node, path: String, bus_name: String, position: Vect
 	p.play()
 
 
-## One-shot não posicional (UI) que se liberta sozinho no fim.
+## Non-positional (UI) one-shot that frees itself when finished.
 static func play_ui(parent: Node, path: String, base_volume_db: float = 0.0, bus_name: String = BUS_UI) -> void:
 	if parent == null or not parent.is_inside_tree():
 		return
