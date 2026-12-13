@@ -1,0 +1,106 @@
+# Test Plan — Sprint 2 (target: v0.2.0)
+
+Owner: QA & Steam Launch. Engine: Godot 4.3 (Compatibility). Platforms: Windows x86_64, macOS Universal; Linux / Steam Deck as best-effort smoke.
+
+Sprint 2 scope (from Homolander's v0.1.0 feedback): production supplies bought in shops, supply & demand pricing, many more clients, story missions, **save/load**, **traffic and NPC AI**, new buildings, democracy mechanic.
+
+**Focus of this plan:** save robustness and performance with traffic and many NPCs. Gameplay systems (economy, democracy, missions) get functional cases here; balancing targets will be added once `SYSTEM_ECONOMY_MARKET.md` and `SYSTEM_DEMOCRACY.md` land.
+
+All Sprint 1 cases (`TEST_PLAN_SPRINT1.md`) remain as the regression suite.
+
+---
+
+## 1. Entry criteria
+
+- Branch builds green in CI (headless import with no `ERROR:` lines, both artifacts >= 10 MB, macOS zip contains a `.app`).
+- Smoke test passes headless (existing suite + new save/traffic checks).
+- Debug overlay available in dev builds: FPS, frame time, active NPC count, active vehicle count, nav agents, physics bodies (toggle key, stripped or hidden in release).
+
+## 2. Save / load robustness
+
+Reference design: `user://save.json`, atomic write (`save.json.tmp` -> rename), previous copy kept as `save.json.bak`, autosave on sale, on exiting a vehicle and every 2 minutes. Save contains a `version` field.
+
+| ID | Case | Steps | Expected | Sev if fail |
+|---|---|---|---|---|
+| TC-S2-001 | Round trip | Play 5 min (cash, inventory, supplies, upgrades, wanted level 0, position, time of day). Save, quit, relaunch, load. | Every saved field identical; player spawns at saved position on a walkable tile, not inside geometry or a car. | S0 |
+| TC-S2-002 | Autosave triggers | Make a sale; exit a car; wait 2 min idle. | `save.json` mtime updates on each trigger; no visible hitch > 50 ms. | S1 |
+| TC-S2-003 | Kill during write | Script: start save then kill process (SIGKILL / Task Manager end task) at random points, 50 iterations. | Game always loads: either new save or `.bak`. Never a corrupt or empty `save.json` that blocks loading. | S0 |
+| TC-S2-004 | Corrupt file | Truncate `save.json`, write invalid JSON, write empty file, write `{}`. | Falls back to `.bak` with a non-blocking message; if both bad, offers New Game. No crash, no silent wipe of `.bak`. | S0 |
+| TC-S2-005 | Version migration | Load a save with an older `version` and with missing/extra keys. | Missing keys get defaults; unknown keys ignored; save re-written with current version. | S1 |
+| TC-S2-006 | Steam Deck exit | On Deck (or Linux, SIGTERM then SIGKILL after 1 s): play, make a sale, press Exit game from Steam overlay. | Progress up to the last autosave is kept. | S1 |
+| TC-S2-007 | Clean quit saves | Quit via pause menu, Alt+F4, Cmd+Q. | Save written before exit; exit code 0 (regression of TC-S1-044). | S1 |
+| TC-S2-008 | Save during edge states | Save while: wanted level > 0, inside car, mid-production, mid-mission, shop UI open. | Defined behaviour per state (blocked with message, or saved and restored correctly). No duplicated or lost items/cash. | S1 |
+| TC-S2-009 | Economy state persistence | Saturate a zone, trigger an event, save, reload. | Zone prices, saturation, demand and active events restore exactly; no price reset exploit. | S1 |
+| TC-S2-010 | Democracy / mission state | Advance poll, change a law, progress a story mission; save/reload. | All restored; mission not restartable for duplicate rewards. | S1 |
+| TC-S2-011 | Save/load exploit | Buy supplies, save, sell, reload; repeat. | No money or item duplication via save scumming paths (autosave order is correct). | S2 |
+| TC-S2-012 | File location & size | Check `user://` path on Windows, macOS, Linux. | Expected OS path, no special chars issues (user names with accents/spaces), file < 1 MB after 2 h play. | S2 |
+| TC-S2-013 | Cloud-ready layout | Inspect save folder. | Only save files in the save folder (no logs/cache) so it maps cleanly to Steam Cloud later. | S3 |
+
+## 3. Performance with traffic and many NPCs
+
+**Budget (release build, 1280x720 and 1920x1080, vsync on):**
+
+- Target 60 FPS; 1% low >= 50 FPS; no frame > 33 ms during normal play.
+- Reference machines: low-end Windows laptop (integrated GPU), Apple Silicon MacBook Air, Steam Deck (LCD) when available.
+- Memory: < 1 GB RSS after 30 min, growth < 5% between minute 10 and minute 30 (no leaks).
+
+| ID | Case | Steps | Expected | Sev if fail |
+|---|---|---|---|---|
+| TC-S2-020 | Baseline density | Spawn default density (designer target) of pedestrians, civilian cars, clients and police in Docas Velhas. Drive a full lap. | Meets budget. Record avg FPS, 1% low, max frame time. | S1 |
+| TC-S2-021 | Stress x2 / x4 | Debug spawn 2x and 4x default density. | 2x still >= 50 FPS avg on low-end; 4x must not crash or freeze (degrade gracefully). Report the knee point. | S2 |
+| TC-S2-022 | Despawn / culling | Drive away and back repeatedly for 10 min. | Agents outside the active radius are despawned or put to sleep; node count stays bounded (log every 30 s). | S1 |
+| TC-S2-023 | Navigation cost | Profile with 100+ NavigationAgent2D. | Path requests are throttled or staggered; no frame spikes when many agents repath at once (e.g. after a crash blocks a road). | S1 |
+| TC-S2-024 | Long session | 60 min idle-ish play with traffic. | No memory growth trend, no orphan nodes (`Performance.OBJECT_ORPHAN_NODE_COUNT` stable). | S1 |
+| TC-S2-025 | Audio voices | Dense traffic + sirens + shops. | Voice limit respected, no crackle; engine loops of far cars culled. | S2 |
+| TC-S2-026 | Autosave under load | Trigger autosave at 2x density. | Save hitch < 50 ms (consider thread or deferred write). | S2 |
+
+## 4. Traffic and NPC AI behaviour
+
+| ID | Case | Expected | Sev |
+|---|---|---|---|
+| TC-S2-030 | Cars follow lanes, stop at junctions, don't drive on sidewalks except when fleeing/crashed. | S2 |
+| TC-S2-031 | No permanent jams: blocked cars reroute or despawn after N seconds off-screen. | S1 |
+| TC-S2-032 | Pedestrians avoid cars, react to player driving on sidewalk (flee), no getting stuck on corners. | S2 |
+| TC-S2-033 | Player can carjack a civilian car; civilian NPC reacts and police notice according to wanted rules. | S2 |
+| TC-S2-034 | Spawns never happen on screen or inside geometry/other bodies. | S2 |
+| TC-S2-035 | Emergency vehicles (police, fire, ambulance) get priority; traffic yields. | S3 |
+
+## 5. Clients, shops and production supplies
+
+| ID | Case | Expected | Sev |
+|---|---|---|---|
+| TC-S2-040 | Client spawner fills the map up to the target count and respects zone limits. | S1 |
+| TC-S2-041 | Buying supplies: cash deducted once, items added once, cannot buy with insufficient cash, cannot exceed inventory capacity. | S0 |
+| TC-S2-042 | Production consumes the exact supplies defined in the recipe; no production without supplies. | S1 |
+| TC-S2-043 | Shop opening hours / closed shops behave as designed. | S3 |
+| TC-S2-044 | All new UI strings through `tr()` (no raw keys in `en` or `pt_PT`), currency format `150 WKC`. | S2 |
+
+## 6. Supply & demand (functional; balance targets TBD with Game Designer)
+
+| ID | Case | Expected | Sev |
+|---|---|---|---|
+| TC-S2-050 | Repeated sales in one zone lower price per the saturation curve; price recovers over time. | S1 |
+| TC-S2-051 | Prices stay within min/max bounds; no negative or zero prices; no overflow at large values. | S0 |
+| TC-S2-052 | Events modify demand only for their duration and zone. | S2 |
+| TC-S2-053 | No arbitrage loop that buys from a shop and sells to clients for unlimited profit without risk. | S1 |
+
+Balance telemetry to log (dev builds): sales per zone, price per sale, saturation, cash per in-game hour. Targets from `SYSTEM_INFLUENCE.md` still apply (8–12 h to Level 4, network upkeep 40–60% of daily revenue).
+
+## 7. Buildings, story missions and democracy (functional)
+
+- TC-S2-060: Each building on the list is enterable or interactable as specced, with correct collision and no soft-locks at the door.
+- TC-S2-061: Story missions: start, fail, retry, complete; rewards granted once; mission state survives save/load (see TC-S2-010).
+- TC-S2-062: Democracy: poll values bounded 0–100%, elections resolve deterministically for a given state, laws apply and revert correctly.
+- TC-S2-063: Content rule check: trafficking stays off-screen and text-only (Os Correntes); satire targets institutions, not groups of people. Flag anything to update in the Steam Mature Content Survey.
+
+## 8. Exit criteria for v0.2.0
+
+**Blockers (must pass):** TC-S2-001, 003, 004, 041, 051, plus Sprint 1 blockers (TC-S1-001, 011, 020, 030, 031).
+
+**Required:** all S1 cases pass or have an accepted workaround; performance budget met at default density on Apple Silicon and low-end Windows.
+
+**Release artifacts:** headless smoke test of the `.pck` / `.exe` from the GitHub release (translation keys, boot without `ERROR`), then a manual play on a real Mac.
+
+## 9. Bug report template
+
+Same as Sprint 1 (severity S0–S3, build/commit, platform, steps, expected vs actual, frequency, logs, save file attached when relevant).
