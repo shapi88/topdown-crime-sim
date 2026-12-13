@@ -1,0 +1,18 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Exported builds
+builds/
+*.exe
+*.pck
+*.dmg
+*.app/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,55 @@
+name: Build macOS & Windows Executables
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "game/**"
+      - ".github/workflows/build-executables.yml"
+  workflow_dispatch:
+
+jobs:
+  export:
+    name: Export Godot 4 (Windows & macOS)
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Godot project exists
+        run: |
+          if [ ! -f game/project.godot ]; then
+            echo "game/project.godot ainda não foi criado. A aguardar commit inicial do Engenheiro Godot & Física."
+            exit 0
+          fi
+
+      - name: Create build output directories
+        run: mkdir -p builds/windows builds/macos
+
+      - name: Export Windows Desktop (.exe)
+        if: hashFiles('game/project.godot') != ''
+        run: |
+          cd game
+          godot --headless --verbose --export-release "Windows Desktop" "../builds/windows/TopDownCrimeSim.exe"
+
+      - name: Export macOS (.zip / .app)
+        if: hashFiles('game/project.godot') != ''
+        run: |
+          cd game
+          godot --headless --verbose --export-release "macOS" "../builds/macos/TopDownCrimeSim-macOS.zip"
+
+      - name: Upload Windows executable artifact
+        if: hashFiles('game/project.godot') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: TopDownCrimeSim-Windows
+          path: builds/windows/
+
+      - name: Upload macOS executable artifact
+        if: hashFiles('game/project.godot') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: TopDownCrimeSim-macOS
+          path: builds/macos/
