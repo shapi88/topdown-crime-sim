@@ -1,23 +1,23 @@
-# Direção Sonora — Top-Down Crime Sim (Sprint 1)
+# Audio Direction — Top-Down Crime Sim (Sprint 1)
 
-## 1. Identidade sonora
+## 1. Sonic identity
 
-Cidade portuária suja e noturna, com o humor seco do GTA 2 e a tensão de "negócio clandestino" do Schedule I. SFX **arcade e legíveis** (o jogador tem de perceber o que aconteceu sem olhar), ambiente **denso mas discreto**, música **lo-fi / synth urbano / hip-hop instrumental** com rádios no carro.
+A grimy, nocturnal port city with the dry humour of GTA 2 and the "underground business" tension of Schedule I. SFX are **arcade and readable** (players must understand what happened without looking), ambience is **dense but unobtrusive**, and music is **lo-fi / urban synth / instrumental hip-hop**, with in-car radio stations.
 
-Princípios:
-1. **Feedback primeiro:** cada ação de gameplay (pedido, venda, colisão, polícia) tem um som curto e inconfundível.
-2. **Nada se repete igual:** variação aleatória de pitch (±5–8%) e volume (±2 dB) em todos os SFX frequentes.
-3. **A polícia manda na mistura:** sirenes e sinais de procura têm prioridade sobre música e ambiente (ducking).
-4. **Licenciamento limpo:** só assets originais ou CC0/licença comercial documentada (ver `game/assets/audio/LICENSES.md`).
+Principles:
+1. **Feedback first:** every gameplay action (order, sale, collision, police) has a short, unmistakable sound.
+2. **Nothing repeats identically:** random pitch (±5–8%) and volume (±2 dB) variation on every frequent SFX.
+3. **The police rule the mix:** sirens and wanted-level cues take priority over music and ambience (ducking).
+4. **Clean licensing:** only original assets or CC0 / documented commercial licences (see `game/assets/audio/LICENSES.md`).
 
-## 2. Arquitetura de AudioBus (Godot 4.3)
+## 2. AudioBus architecture (Godot 4.3)
 
-Ficheiro: `res://assets/audio/buses/default_bus_layout.tres`
+File: `res://assets/audio/buses/default_bus_layout.tres`
 
 ```text
-Master  (HardLimiter, teto -1 dB)
+Master  (HardLimiter, ceiling -1 dB)
 ├── Music      (-6 dB)
-│   └── Radio  (-4 dB, BandPass "rádio de carro" desligado por defeito)
+│   └── Radio  (-4 dB, "car radio" BandPass, disabled by default)
 ├── SFX        (0 dB)
 │   ├── Vehicles (-3 dB, Compressor)
 │   └── Police   (-2 dB)
@@ -25,19 +25,19 @@ Master  (HardLimiter, teto -1 dB)
 └── UI         (-2 dB)
 ```
 
-**Integração (Engenheiro Godot):** em `project.godot` definir
+**Integration (Godot Engineer):** in `project.godot` set
 `audio/buses/default_bus_layout="res://assets/audio/buses/default_bus_layout.tres"`
-ou, num autoload, `AudioServer.set_bus_layout(load("res://assets/audio/buses/default_bus_layout.tres"))`.
-Os sliders de opções (Master/Música/SFX/Ambiente) devem usar `AudioServer.set_bus_volume_db()` com `linear_to_db()`.
+or, in an autoload, `AudioServer.set_bus_layout(load("res://assets/audio/buses/default_bus_layout.tres"))`.
+Options sliders (Master/Music/SFX/Ambience) should use `AudioServer.set_bus_volume_db()` with `linear_to_db()`.
 
-## 3. Som posicional 2D
+## 3. 2D positional audio
 
-- SFX do mundo (motores, colisões, sirenes, passos) usam `AudioStreamPlayer2D`; UI e notificações do telemóvel usam `AudioStreamPlayer` (não posicional).
-- Valores iniciais (escala 32×32 px por tile): `max_distance = 900`, `attenuation = 1.5`, `panning_strength = 1.0`.
-- Sirene: `max_distance = 1600` para o jogador ouvir a polícia a chegar antes de a ver.
-- Limitar vozes simultâneas: `max_polyphony = 4` em colisões; motores de NPCs só tocam dentro do ecrã + margem.
+- World SFX (engines, collisions, sirens, footsteps) use `AudioStreamPlayer2D`; UI and phone notifications use `AudioStreamPlayer` (non-positional).
+- Starting values (32×32 px tile scale): `max_distance = 900`, `attenuation = 1.5`, `panning_strength = 1.0`.
+- Siren: `max_distance = 1600` so the player hears the police coming before seeing them.
+- Cap simultaneous voices: `max_polyphony = 4` on collisions; NPC engines only play on screen plus a margin.
 
-## 4. Variação anti-repetição
+## 4. Anti-repetition variation
 
 ```gdscript
 func play_varied(player: AudioStreamPlayer2D, pitch_range := 0.06, vol_range_db := 2.0) -> void:
@@ -46,33 +46,37 @@ func play_varied(player: AudioStreamPlayer2D, pitch_range := 0.06, vol_range_db 
     player.play()
 ```
 
-Motor do carro: `pitch_scale = lerp(0.8, 2.2, velocidade / velocidade_max)` e `volume_db` sobe com o acelerador.
+Car engine: `pitch_scale = lerp(0.8, 2.2, speed / max_speed)`, with `volume_db` rising with throttle.
 
-## 5. Lista de SFX do Sprint 1 (entregues)
+## 5. Sprint 1 SFX list (delivered)
 
-| Evento | Ficheiro | Bus | Tipo | Notas |
+| Event | File | Bus | Type | Notes |
 | --- | --- | --- | --- | --- |
-| Novo pedido de cliente (telemóvel) | `sfx/sfx_order_notify.tres` | UI | One-shot | Duplo chime B5→E6, 0,36 s |
-| Venda concluída / dinheiro | `sfx/sfx_sale_cash.tres` | UI | One-shot | Clique + tilintar de caixa, 0,48 s |
-| Motor do carro | `sfx/sfx_engine_loop.tres` | Vehicles | Loop | Idle 50 Hz, pitch via velocidade |
-| Colisão de veículo | `sfx/sfx_car_collision.tres` | Vehicles | One-shot | Volume proporcional ao impacto |
-| Sirene policial | `sfx/sfx_police_siren_loop.tres` | Police | Loop | Wail 640–1040 Hz, 1 s |
+| New customer order (phone) | `sfx/sfx_order_notify.tres` | UI | One-shot | Double chime B5→E6, 0.36 s |
+| Sale completed / cash | `sfx/sfx_sale_cash.tres` | UI | One-shot | Click + till jingle, 0.48 s |
+| Car engine | `sfx/sfx_engine_loop.tres` | Vehicles | Loop | 50 Hz idle, pitch driven by speed |
+| Vehicle collision | `sfx/sfx_car_collision.tres` | Vehicles | One-shot | Volume proportional to impact |
+| Police siren | `sfx/sfx_police_siren_loop.tres` | Police | Loop | 640–1040 Hz wail, 1 s |
 
-Todos são recursos `AudioStreamWAV` nativos (16-bit, 22 050 Hz, mono), carregáveis diretamente com `preload("res://assets/audio/sfx/<nome>.tres")`, sem passo de importação. Para regenerar ou afinar: `python3 docs/audio/tools/generate_sfx.py --out-dir game/assets/audio/sfx`.
+All are native `AudioStreamWAV` resources (16-bit, 22,050 Hz, mono), loadable directly with `preload("res://assets/audio/sfx/<name>.tres")`, with no import step. To regenerate or tweak: `python3 docs/audio/tools/generate_sfx.py --out-dir game/assets/audio/sfx`.
 
-## 6. Mistura dinâmica e procura policial
+## 6. Dynamic mix and wanted level
 
-| Nível de procura | Música | Ambiente | Sirene |
+| Wanted level | Music | Ambience | Siren |
 | --- | --- | --- | --- |
-| 0 | Rádio/zona normal | 100% | — |
-| 1 | Rádio a -3 dB, camada de percussão tensa | 90% | Distante, ocasional |
-| 2 | Faixa de perseguição substitui o rádio | 70% | 1–2 sirenes posicionais |
-| 3 | Perseguição intensa, low-pass no rádio | 50% | Várias + helicóptero (Sprint futuro) |
+| 0 | Normal radio/zone track | 100% | — |
+| 1 | Radio at -3 dB, tense percussion layer | 90% | Distant, occasional |
+| 2 | Chase track replaces the radio | 70% | 1–2 positional sirens |
+| 3 | Intense chase, low-pass on the radio | 50% | Several + helicopter (future sprint) |
 
-Implementação prevista: um autoload `MusicDirector` que escuta o sinal de mudança de procura e faz crossfade entre stems (`AudioStreamSynchronized` / `AudioStreamInteractive` do Godot 4.3).
+Planned implementation: a `MusicDirector` autoload that listens for the wanted-level change signal and crossfades between stems (Godot 4.3 `AudioStreamSynchronized` / `AudioStreamInteractive`).
 
-## 7. Roadmap de áudio
+## 7. Clean shutdown
 
-- **Sprint 2:** passos (betão/metal/água), porta do carro, derrapagem em loop, produção/embalagem, ambiente das Docas Velhas (dia/noite), botões de UI.
-- **Sprint 3:** primeira estação de rádio (3–4 faixas originais + jingles), stems de perseguição para procura 1–3.
-- **Pré-lançamento:** passe de mistura final, loudness alvo de -16 LUFS integrado, teste em Steam Deck e auscultadores.
+Stop every playing player and release streams before `get_tree().quit()` (handled by `GameState` on `NOTIFICATION_WM_CLOSE_REQUEST`), otherwise Godot logs "resources still in use at exit".
+
+## 8. Audio roadmap
+
+- **Sprint 2:** footsteps (concrete/metal/water), car door, looping tyre skid, production/packaging, Docas Velhas ambience (day/night), UI buttons.
+- **Sprint 3:** first radio station (3–4 original tracks + jingles), chase stems for wanted levels 1–3.
+- **Pre-launch:** final mix pass, -16 LUFS integrated loudness target, testing on Steam Deck and headphones.
