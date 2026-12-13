@@ -25,6 +25,7 @@ Every file in `game/assets/audio/` listed below is **original**, procedurally ge
 | `sfx/sfx_player_hurt.tres` | Procedural (original) | CC0 | No |
 | `sfx/sfx_fist_swing.tres` | Procedural (original) | CC0 | No |
 | `sfx/sfx_fist_punch.tres` | Procedural (original) | CC0 | No |
+| `sfx/sfx_car_horn.tres` | Procedural (original) | CC0 | No |
 | `ui/ui_click.tres` | Procedural (original) | CC0 | No |
 | `ui/ui_focus.tres` | Procedural (original) | CC0 | No |
 | `ui/ui_back.tres` | Procedural (original) | CC0 | No |

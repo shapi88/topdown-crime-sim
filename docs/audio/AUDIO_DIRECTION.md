@@ -68,6 +68,7 @@ All are native `AudioStreamWAV` resources (16-bit, 22,050 Hz, mono), loadable di
 | Buying supplies at a shop | `sfx/sfx_cash_register.tres` | SFX | One-shot | Key clacks, bell, drawer slide and thud, 0.85 s. Distinct from `sfx_sale_cash` (player selling) |
 | Fire truck siren | `sfx/sfx_firetruck_siren_loop.tres` | Police | Loop | Slow mechanical wail 400–900 Hz, 2 s |
 | Ambulance siren | `sfx/sfx_ambulance_siren_loop.tres` | Police | Loop | European two-tone hi-lo 436/580 Hz, 1 s |
+| Car horn (player and NPC) | `sfx/sfx_car_horn.tres` | Vehicles | One-shot | 0.45 s two-note horn. NPC cars: `AudioStreamPlayer2D`, `max_distance = 700`, pitch ±8 % per car (set once at spawn so each car has its own horn), max 2 horns at once |
 | City traffic bed | `ambience/amb_traffic_loop.tres` | Ambience | Loop | Road rumble, passing cars, distant horns, 6 s @ 16 kHz |
 
 Integration notes:

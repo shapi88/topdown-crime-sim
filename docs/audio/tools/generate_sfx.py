@@ -603,6 +603,26 @@ def gen_phone_vibrate() -> list[float]:
     return apply_fade(normalize(lowpass_1pole(out, 2500), 0.6), 1, 20)
 
 
+def gen_car_horn() -> list[float]:
+    """Car horn: classic two-note dual horn (F#4 + A#4), buzzy, 0.45 s. Hold = retrigger."""
+    n = int(SAMPLE_RATE * 0.45)
+    out = [0.0] * n
+    p1 = p2 = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        wob = 1.0 + 0.004 * math.sin(TWO_PI * 6 * t)
+        p1 += TWO_PI * 370.0 * wob / SAMPLE_RATE
+        p2 += TWO_PI * 466.0 * wob / SAMPLE_RATE
+        v = 0.0
+        for h in range(1, 10):
+            w = 1.0 / h
+            v += w * (math.sin(h * p1) + 0.85 * math.sin(h * p2))
+        env = min(1.0, t / 0.012) * min(1.0, (0.45 - t) / 0.04)
+        out[i] = math.tanh(1.6 * v * 0.4) * env
+    out = lowpass_1pole(out, 3500)
+    return apply_fade(normalize(out, 0.8), 1, 10)
+
+
 def floats_to_pcm16_bytes(samples: list[float]) -> bytes:
     ints = [int(clamp(s) * 32767.0) for s in samples]
     return struct.pack(f"<{len(ints)}h", *ints)
@@ -668,6 +688,7 @@ def main() -> None:
         ("sfx_player_hurt", gen_player_hurt, False),
         ("sfx_fist_swing", gen_fist_swing, False),
         ("sfx_fist_punch", gen_fist_punch, False),
+        ("sfx_car_horn", gen_car_horn, False),
         # Sprint 2: arcade UI
         ("ui_click", gen_ui_click, False),
         ("ui_focus", gen_ui_focus, False),
