@@ -17,6 +17,8 @@ var _has_client_sprite: bool = false
 
 
 func _ready() -> void:
+	add_to_group("minimap_poi")
+	set_meta("minimap_icon", "client")
 	if display_name == "":
 		display_name = "SALE_POINT_NAME"
 	_setup_interactable()

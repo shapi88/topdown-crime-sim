@@ -1,21 +1,21 @@
 extends Control
-## Wanted stars (0–3), drawn procedurally. They blink during the cool-down.
-## ART: star icons (active/inactive) from res://assets/art/ui/hud_icons.tres; procedural fallback.
+## Wanted stars: 5 slots in the 75×16 HUD rect (levels 0–3 today, 4–5 reserved). They blink during the cool-down.
+## ART: star on/off icons (16×16) from res://assets/art/ui/hud_icons_ms2.tres via UiSkin (generated placeholder if missing).
 
-const STAR_COUNT := 3
-const STAR_SIZE := 34.0
-const ArtLibrary := preload("res://scripts/art/art_library.gd")
+const STAR_COUNT := 5
+const STAR_SIZE := 15.0
+const UiSkin := preload("res://scripts/art/ui_skin.gd")
 
 var level: int = 0
 var blinking: bool = false
 var _time: float = 0.0
-var _star_on: AtlasTexture = null
-var _star_off: AtlasTexture = null
+var _star_on: Texture2D = null
+var _star_off: Texture2D = null
 
 
 func _ready() -> void:
-	_star_on = ArtLibrary.hud_icon(ArtLibrary.ICON_STAR_ON)
-	_star_off = ArtLibrary.hud_icon(ArtLibrary.ICON_STAR_OFF)
+	_star_on = UiSkin.icon(UiSkin.HUD_ICONS_MS2, UiSkin.ICON_STAR_ON)
+	_star_off = UiSkin.icon(UiSkin.HUD_ICONS_MS2, UiSkin.ICON_STAR_OFF)
 	custom_minimum_size = Vector2(STAR_SIZE * STAR_COUNT, STAR_SIZE)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
@@ -49,7 +49,7 @@ func _star_points(center: Vector2, outer: float, inner: float) -> PackedVector2A
 func _draw() -> void:
 	if _star_on != null and _star_off != null:
 		for i in STAR_COUNT:
-			var rect := Rect2(Vector2(STAR_SIZE * i + 1.0, 1.0), Vector2(STAR_SIZE - 2.0, STAR_SIZE - 2.0))
+			var rect := Rect2(Vector2(STAR_SIZE * i - 0.0, 0.0), Vector2(16.0, 16.0)) # 1 px overlap keeps 16 px icons at 1:1
 			var filled := i < level
 			var tex: Texture2D = _star_on if filled else _star_off
 			var modulate := Color.WHITE

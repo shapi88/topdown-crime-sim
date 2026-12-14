@@ -32,6 +32,15 @@ const MAX_DISTANCE := 900.0
 const ATTENUATION := 1.5
 const SFX_GROUP := "sfx" # all SFX players join this group so they can be stopped on quit
 
+# UI sounds (UI bus, non-positional, keep playing while the game is paused)
+const UI_DIR := "res://assets/audio/ui/"
+const UI_CLICK := UI_DIR + "ui_click.tres"
+const UI_FOCUS := UI_DIR + "ui_focus.tres"
+const UI_BACK := UI_DIR + "ui_back.tres"
+const UI_WKC_GAIN := UI_DIR + "ui_wkc_gain.tres"
+const UI_WANTED_UP := UI_DIR + "ui_wanted_up.tres"
+const UI_PHONE_VIBRATE := UI_DIR + "ui_phone_vibrate.tres" # registered; used by the phone slot
+
 # Cache of loaded streams (a variable, not a const preload, so it can be cleared on quit).
 static var _cache: Dictionary = {}
 
@@ -168,6 +177,7 @@ static func play_ui(parent: Node, path: String, base_volume_db: float = 0.0, bus
 	var p := make_player(path, bus_name)
 	if p == null:
 		return
+	p.process_mode = Node.PROCESS_MODE_ALWAYS # menus play clicks while the tree is paused
 	parent.add_child(p)
 	vary(p, base_volume_db, 0.05, 2.0)
 	p.finished.connect(p.queue_free)
