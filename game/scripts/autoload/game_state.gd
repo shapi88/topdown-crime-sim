@@ -38,8 +38,8 @@ const HEAT_MAX := 100.0
 ## Largest visible world area across supported windows (1280x800 on the Steam Deck). Off-screen spawn checks
 ## use this rect centred on the camera, never the current viewport, so nothing pops in on any resolution.
 const MAX_VIEW_WORLD := Vector2(1280, 800)
-# Heat threshold for each wanted level (the GDD does not fix values; see the Sprint 1 report).
-const WANTED_THRESHOLDS := [0.0, 35.0, 65.0, 90.0]
+# Heat threshold for each wanted level (Sprint 2: 30/60/85, SPRINT2_SCOPE §2 task 9 / GDD §4).
+const WANTED_THRESHOLDS := [0.0, 30.0, 60.0, 85.0]
 # Cool-down time per level, in seconds (GDD §4.2).
 const WANTED_COOLDOWNS := [0.0, 15.0, 30.0, 45.0]
 const WANTED_TITLE_KEYS := ["WANTED_TITLE_0", "WANTED_TITLE_1", "WANTED_TITLE_2", "WANTED_TITLE_3"]
@@ -118,6 +118,7 @@ func register_translations() -> void:
 func reset_state() -> void:
 	money = STARTING_MONEY
 	raw_materials = ProductDB.empty_material_dict()
+	_add_starting_kit()
 	product_stock = ProductDB.empty_product_dict()
 	carry_capacity = BASE_CARRY_CAPACITY
 	unlocked_upgrades = []
@@ -131,6 +132,14 @@ func reset_state() -> void:
 	inventory_changed.emit()
 	heat_changed.emit(heat)
 	wanted_level_changed.emit(wanted_level)
+
+
+## Sprint 2 starting kit from res://data/materials.json (e.g. 2 bags of soil; the 2 free pots live in the grow station).
+func _add_starting_kit() -> void:
+	var economy_data: GDScript = load("res://scripts/economy/economy_data.gd")
+	var kit: Dictionary = economy_data.call("starting_kit")
+	for id: String in kit.keys():
+		raw_materials[id] = int(raw_materials.get(id, 0)) + int(kit[id])
 
 
 func _process(delta: float) -> void:

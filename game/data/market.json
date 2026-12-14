@@ -1,0 +1,698 @@
+{
+	"_doc": "Tunable market data (SYSTEM_ECONOMY_MARKET.md §2-3, §9.1). Zone rects are in tiles (x, y, w, h) of the Sprint 1 Old Docks map (64x48); the first matching zone wins and the last one is the fallback. Demand arrays are Morning / Afternoon / Evening / Night.",
+	"products": {
+		"prod_erva": {
+			"p_base": 60,
+			"k": 0.03
+		},
+		"prod_ferrugem": {
+			"p_base": 155,
+			"k": 0.05
+		},
+		"prod_gelo": {
+			"p_base": 310,
+			"k": 0.08
+		}
+	},
+	"price_clamp": [
+		0.5,
+		1.6
+	],
+	"offer_round": 5,
+	"night_bonus": 1.2,
+	"saturation": {
+		"tau_hours": 6,
+		"cap": 0.5,
+		"hint_threshold": 0.25,
+		"tick_s": 1
+	},
+	"demand": {
+		"start": 1,
+		"daily_walk": 0.03,
+		"min": 0.85,
+		"max": 1.2
+	},
+	"competition": {
+		"strength": 0.2,
+		"rep_divisor": 40,
+		"min": 0.75,
+		"max": 1
+	},
+	"event_clamp": [
+		0.7,
+		1.5
+	],
+	"time": {
+		"seconds_per_hour": 20,
+		"day_start_hour": 6,
+		"bands": [
+			"morning",
+			"afternoon",
+			"evening",
+			"night"
+		],
+		"band_start_hours": [
+			6,
+			12,
+			18,
+			21
+		]
+	},
+	"reputation_start": {
+		"syndicate": 0,
+		"rust_crew": -10
+	},
+	"zones": [
+		{
+			"id": "z_workers",
+			"name_key": "ZONE_WORKERS",
+			"rect": [
+				0,
+				0,
+				20,
+				24
+			],
+			"rival": "rust_crew",
+			"base_rival": 0.5,
+			"demand": {
+				"prod_erva": [
+					1,
+					1,
+					1.1,
+					1.1
+				],
+				"prod_ferrugem": [
+					0.9,
+					0.9,
+					1,
+					1.1
+				],
+				"prod_gelo": [
+					0.8,
+					0.8,
+					0.8,
+					0.9
+				]
+			},
+			"drop_offs": [
+				[
+					8,
+					9
+				],
+				[
+					15,
+					9
+				],
+				[
+					5,
+					14
+				],
+				[
+					12,
+					19
+				],
+				[
+					18,
+					19
+				],
+				[
+					10,
+					23
+				]
+			]
+		},
+		{
+			"id": "z_square",
+			"name_key": "ZONE_SQUARE",
+			"rect": [
+				20,
+				0,
+				14,
+				13
+			],
+			"rival": "rust_crew",
+			"base_rival": 0.25,
+			"demand": {
+				"prod_erva": [
+					1,
+					1.1,
+					1.2,
+					1.1
+				],
+				"prod_ferrugem": [
+					1,
+					1,
+					1.1,
+					1.2
+				],
+				"prod_gelo": [
+					0.9,
+					0.9,
+					1,
+					1
+				]
+			},
+			"drop_offs": [
+				[
+					21,
+					2
+				],
+				[
+					31,
+					4
+				],
+				[
+					28,
+					9
+				],
+				[
+					32,
+					12
+				]
+			]
+		},
+		{
+			"id": "z_garage",
+			"name_key": "ZONE_GARAGE",
+			"rect": [
+				34,
+				0,
+				16,
+				13
+			],
+			"rival": "",
+			"base_rival": 0,
+			"demand": {
+				"prod_erva": [
+					0.9,
+					0.9,
+					1,
+					1
+				],
+				"prod_ferrugem": [
+					1,
+					1,
+					1.1,
+					1.2
+				],
+				"prod_gelo": [
+					1.1,
+					1.1,
+					1.2,
+					1.3
+				]
+			},
+			"drop_offs": [
+				[
+					36,
+					5
+				],
+				[
+					44,
+					5
+				],
+				[
+					39,
+					10
+				],
+				[
+					45,
+					9
+				]
+			]
+		},
+		{
+			"id": "z_dockgo",
+			"name_key": "ZONE_DOCKGO",
+			"rect": [
+				50,
+				0,
+				14,
+				13
+			],
+			"rival": "",
+			"base_rival": 0,
+			"demand": {
+				"prod_erva": [
+					0.8,
+					0.9,
+					1,
+					1.2
+				],
+				"prod_ferrugem": [
+					0.9,
+					1,
+					1.1,
+					1.2
+				],
+				"prod_gelo": [
+					1,
+					1,
+					1.1,
+					1.3
+				]
+			},
+			"drop_offs": [
+				[
+					52,
+					5
+				],
+				[
+					54,
+					9
+				],
+				[
+					60,
+					10
+				]
+			]
+		},
+		{
+			"id": "z_shoprow",
+			"name_key": "ZONE_SHOPROW",
+			"rect": [
+				20,
+				13,
+				24,
+				23
+			],
+			"rival": "",
+			"base_rival": 0,
+			"demand": {
+				"prod_erva": [
+					0.9,
+					1,
+					1,
+					0.9
+				],
+				"prod_ferrugem": [
+					1,
+					1.1,
+					1.1,
+					1
+				],
+				"prod_gelo": [
+					1,
+					1.1,
+					1.1,
+					1
+				]
+			},
+			"drop_offs": [
+				[
+					30,
+					19
+				],
+				[
+					37,
+					19
+				],
+				[
+					38,
+					23
+				],
+				[
+					29,
+					25
+				],
+				[
+					34,
+					35
+				]
+			]
+		},
+		{
+			"id": "z_station",
+			"name_key": "ZONE_STATION",
+			"rect": [
+				44,
+				13,
+				20,
+				23
+			],
+			"rival": "",
+			"base_rival": 0,
+			"demand": {
+				"prod_erva": [
+					0.9,
+					0.9,
+					1,
+					1
+				],
+				"prod_ferrugem": [
+					1,
+					1,
+					1,
+					1.1
+				],
+				"prod_gelo": [
+					1,
+					1,
+					1.1,
+					1.2
+				]
+			},
+			"drop_offs": [
+				[
+					50,
+					19
+				],
+				[
+					55,
+					26
+				],
+				[
+					60,
+					30
+				],
+				[
+					48,
+					23
+				]
+			]
+		},
+		{
+			"id": "z_quay",
+			"name_key": "ZONE_QUAY",
+			"rect": [
+				0,
+				0,
+				64,
+				48
+			],
+			"rival": "syndicate_if_negative",
+			"base_rival": 0.3,
+			"demand": {
+				"prod_erva": [
+					1.1,
+					1,
+					0.9,
+					0.8
+				],
+				"prod_ferrugem": [
+					1,
+					1,
+					0.9,
+					0.9
+				],
+				"prod_gelo": [
+					0.9,
+					0.9,
+					0.9,
+					1
+				]
+			},
+			"drop_offs": [
+				[
+					10,
+					35
+				],
+				[
+					13,
+					28
+				],
+				[
+					16,
+					31
+				],
+				[
+					20,
+					41
+				],
+				[
+					40,
+					41
+				],
+				[
+					50,
+					42
+				]
+			]
+		}
+	],
+	"events": {
+		"daily_chance": 0.6,
+		"list": [
+			{
+				"id": "RE-01",
+				"news_key": "EVENT_RE01",
+				"hours": 24,
+				"price_zones": {
+					"z_square": 1.15
+				}
+			},
+			{
+				"id": "RE-03",
+				"news_key": "EVENT_RE03",
+				"hours": 24,
+				"rival_zones": {
+					"z_workers": 0.3
+				}
+			},
+			{
+				"id": "RE-05",
+				"news_key": "EVENT_RE05",
+				"hours": 12,
+				"close_shops": [
+					"shop_dock_supplier"
+				]
+			},
+			{
+				"id": "RE-09",
+				"news_key": "EVENT_RE09",
+				"hours": 24
+			},
+			{
+				"id": "RE-25",
+				"news_key": "EVENT_RE25",
+				"hours": 24,
+				"price_all": 1.25
+			},
+			{
+				"id": "RE-29",
+				"news_key": "EVENT_RE29",
+				"hours": 2,
+				"price_zones": {
+					"z_station": 1.1
+				}
+			}
+		]
+	},
+	"customers": {
+		"cap": 12,
+		"max_open_orders": 3,
+		"order_interval_s": {
+			"morning": 45,
+			"afternoon": 40,
+			"evening": 30,
+			"night": 35
+		},
+		"order_interval_jitter": 0.25,
+		"order_interval_min_s": 30,
+		"order_interval_max_s": 45,
+		"first_order_delay_s": 12,
+		"spawn_min_distance": 720,
+		"leave_time_s": 2.5,
+		"zone_targets": {
+			"z_workers": [
+				2,
+				2,
+				2,
+				2
+			],
+			"z_square": [
+				1,
+				2,
+				3,
+				2
+			],
+			"z_shoprow": [
+				1,
+				2,
+				2,
+				1
+			],
+			"z_quay": [
+				2,
+				1,
+				0,
+				0
+			],
+			"z_station": [
+				0,
+				1,
+				1,
+				1
+			],
+			"z_garage": [
+				0,
+				0,
+				1,
+				2
+			],
+			"z_dockgo": [
+				0,
+				0,
+				1,
+				2
+			]
+		},
+		"archetypes": {
+			"cust_dockhand": {
+				"name_key": "CUST_DOCKHAND",
+				"products": {
+					"prod_erva": 100
+				},
+				"qty": {
+					"prod_erva": [
+						2,
+						4
+					]
+				},
+				"budget": 1,
+				"tolerance": 0.1,
+				"time_limit_s": 120,
+				"bands": [
+					"morning",
+					"afternoon"
+				],
+				"zones": {
+					"z_quay": 3,
+					"z_workers": 2,
+					"z_station": 1
+				}
+			},
+			"cust_nightowl": {
+				"name_key": "CUST_NIGHTOWL",
+				"products": {
+					"prod_erva": 70,
+					"prod_ferrugem": 30
+				},
+				"qty": {
+					"prod_erva": [
+						3,
+						6
+					],
+					"prod_ferrugem": [
+						1,
+						3
+					]
+				},
+				"budget": 1.1,
+				"tolerance": 0.2,
+				"time_limit_s": 90,
+				"bands": [
+					"evening",
+					"night"
+				],
+				"zones": {
+					"z_square": 3,
+					"z_dockgo": 2,
+					"z_garage": 2
+				}
+			},
+			"cust_consultant": {
+				"name_key": "CUST_CONSULTANT",
+				"products": {
+					"prod_ferrugem": 60,
+					"prod_gelo": 40
+				},
+				"qty": {
+					"default": [
+						1,
+						3
+					]
+				},
+				"budget": 1.25,
+				"tolerance": 0.3,
+				"time_limit_s": 60,
+				"bands": [
+					"afternoon",
+					"evening"
+				],
+				"zones": {
+					"z_shoprow": 3,
+					"z_station": 2,
+					"z_square": 1
+				}
+			},
+			"cust_regular": {
+				"name_key": "CUST_REGULAR",
+				"products": {
+					"prod_erva": 80,
+					"prod_ferrugem": 20
+				},
+				"qty": {
+					"default": [
+						4,
+						8
+					]
+				},
+				"budget": 0.95,
+				"tolerance": 0.05,
+				"time_limit_s": 150,
+				"bands": [
+					"morning",
+					"afternoon",
+					"evening",
+					"night"
+				],
+				"zones": {},
+				"spawnable": false
+			},
+			"cust_highroller": {
+				"name_key": "CUST_HIGHROLLER",
+				"products": {
+					"prod_gelo": 70,
+					"prod_ferrugem": 30
+				},
+				"qty": {
+					"default": [
+						2,
+						4
+					]
+				},
+				"budget": 1.3,
+				"tolerance": 0.35,
+				"time_limit_s": 90,
+				"bands": [
+					"night"
+				],
+				"zones": {
+					"z_garage": 3,
+					"z_dockgo": 2,
+					"z_station": 1
+				},
+				"requires_product": "prod_gelo"
+			},
+			"cust_bargain": {
+				"name_key": "CUST_BARGAIN",
+				"products": {
+					"prod_erva": 100
+				},
+				"qty": {
+					"default": [
+						5,
+						10
+					]
+				},
+				"budget": 0.8,
+				"tolerance": 0,
+				"time_limit_s": 180,
+				"bands": [
+					"afternoon"
+				],
+				"zones": {
+					"z_workers": 3,
+					"z_square": 2
+				}
+			}
+		}
+	},
+	"debt": {
+		"amount": 2500,
+		"due_day": 5,
+		"grace_days": 2,
+		"grace_penalty": 500
+	}
+}

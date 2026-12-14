@@ -1,7 +1,8 @@
 extends "res://scripts/interactables/interactable.gd"
-## "Dockside Sale Point" — sells all carried stock at the GDD packaged price
-## (Dock Weed 60/unit, +20% at night) and generates Heat per unit (+5 per Dock Weed sale).
-## AI HOOK: replace with dynamic customers/orders (phone) in Sprint 2.
+## "Dockside Sale Point" — sells all carried stock at the current market price of its zone
+## (Market autoload: base 60/unit for Dock Weed with demand, zone, saturation, competition, events and the
+## night bonus) and generates Heat per unit (+5 per Dock Weed sale). Each sale adds saturation to the zone.
+## Sprint 2: customers with orders come from scripts/economy/client_spawner.gd.
 ## AUDIO: sfx_sale_cash.tres (UI bus) on sale.
 ## ART: client with res://assets/art/sprites/npc_client.tres (procedural fallback).
 
@@ -31,8 +32,12 @@ func _ready() -> void:
 		_has_client_sprite = true
 
 
+func zone_id() -> String:
+	return str(Market.zone_at(global_position))
+
+
 func unit_price() -> int:
-	return roundi(ProductDB.sale_price(product_id, true) * GameState.sale_multiplier())
+	return int(Market.unit_price(product_id, zone_id()))
 
 
 func get_prompt(_player: Node) -> String:
@@ -40,7 +45,12 @@ func get_prompt(_player: Node) -> String:
 	var product_name := ProductDB.display_name(product_id)
 	if count <= 0:
 		return tr("PROMPT_NO_STOCK") % [get_display_name(), product_name]
-	return tr("PROMPT_SELL") % [GameState.key_label("interact"), count, product_name, GameState.format_money(unit_price() * count)]
+	var unit := unit_price()
+	var prompt := tr("PROMPT_SELL") % [GameState.key_label("interact"), count, product_name, GameState.format_money(unit * count)]
+	prompt += tr("PROMPT_SELL_UNIT_PRICE") % GameState.format_money(unit)
+	if Market.is_saturated(zone_id(), product_id):
+		prompt += tr("PRICE_HINT_SATURATED")
+	return prompt
 
 
 func interact(_player: Node) -> void:
@@ -51,6 +61,7 @@ func interact(_player: Node) -> void:
 		return
 	var total := unit_price() * count
 	GameState.add_money(total)
+	Market.record_sale(zone_id(), product_id, count)
 	var msg := tr("NOTIF_SALE") % [GameState.format_money(total), count, product_name]
 	if GameState.is_night():
 		msg += tr("SALE_NIGHT_BONUS")

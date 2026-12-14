@@ -1,0 +1,47 @@
+{
+	"_doc": "Shop definitions (SYSTEM_ECONOMY_MARKET.md §1.2 and §5). 'stock' is in purchases and is refilled to this value at 06:00 every in-game day. Prices come from materials.json.",
+	"shops": {
+		"shop_chandlery": {
+			"name_key": "SHOP_CHANDLERY",
+			"items": [
+				{
+					"id": "mat_folha",
+					"stock": 30
+				},
+				{
+					"id": "mat_soil",
+					"stock": 20
+				},
+				{
+					"id": "mat_fertilizer",
+					"stock": 20
+				},
+				{
+					"id": "tool_pot",
+					"stock": 6
+				},
+				{
+					"id": "tool_grow_lamp",
+					"stock": 4
+				}
+			]
+		},
+		"shop_dock_supplier": {
+			"name_key": "SHOP_DOCK_SUPPLIER",
+			"items": [
+				{
+					"id": "mat_saco",
+					"stock": 20
+				},
+				{
+					"id": "mat_folha",
+					"stock": 20
+				},
+				{
+					"id": "mat_solvente",
+					"stock": 10
+				}
+			]
+		}
+	}
+}

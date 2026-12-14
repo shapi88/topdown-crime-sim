@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://c4tdm2qx7nb5w"]
+[gd_scene load_steps=16 format=3 uid="uid://c4tdm2qx7nb5w"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/world/docas_velhas.tscn" id="2_map"]
@@ -11,6 +11,10 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="9_pause"]
 [ext_resource type="Script" path="res://scripts/ai/traffic_spawner.gd" id="10_traffic"]
 [ext_resource type="Script" path="res://scripts/debug/debug_overlay.gd" id="11_debug"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/shop.tscn" id="10_shop"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/grow_station.tscn" id="11_grow"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/debt_box.tscn" id="12_debt"]
+[ext_resource type="Script" path="res://scripts/economy/client_spawner.gd" id="13_spawner"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -36,6 +40,31 @@ display_name = "SALE_POINT_NAME"
 [node name="Traffic" type="Node2D" parent="."]
 z_index = 3
 script = ExtResource("10_traffic")
+[node name="GrowStation" parent="Interactables" instance=ExtResource("11_grow")]
+position = Vector2(524, 536)
+display_name = "GROW_STATION_NAME"
+
+[node name="DebtBox" parent="Interactables" instance=ExtResource("12_debt")]
+position = Vector2(312, 528)
+display_name = "DEBT_BOX_NAME"
+
+[node name="ShopChandlery" parent="Interactables" instance=ExtResource("10_shop")]
+position = Vector2(1104, 620)
+display_name = "SHOP_CHANDLERY"
+shop_id = "shop_chandlery"
+building_block = 0
+sign_color = Color(0.3, 0.75, 0.35, 1)
+
+[node name="ShopDockSupplier" parent="Interactables" instance=ExtResource("10_shop")]
+position = Vector2(1360, 750)
+display_name = "SHOP_DOCK_SUPPLIER"
+shop_id = "shop_dock_supplier"
+building_below = true
+sign_color = Color(0.85, 0.6, 0.2, 1)
+
+[node name="ClientSpawner" type="Node2D" parent="."]
+z_index = 3
+script = ExtResource("13_spawner")
 
 [node name="Vehicles" type="Node2D" parent="."]
 z_index = 3
