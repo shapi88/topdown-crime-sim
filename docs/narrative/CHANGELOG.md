@@ -2,6 +2,22 @@
 
 > **Status:** v0.4 draft — pending Homolander review
 
+## 2026-12-14 — v0.4.1 (end-of-day consolidation)
+- **Design review landed on main:** the Game Designer's [docs/design/NARRATIVE_REVIEW_v0.2.md](../design/NARRATIVE_REVIEW_v0.2.md) v1.0 arrived with the release/v0.2.0 merge (commit 8cfcae0, after this morning's review). Verdicts: P-01..P-37 → 4 accept, 12 accept with changes, 16 defer, 4 reject (P-10, P-19, P-21, P-28), 1 void (P-16); D-01..D-24 → 6 accept, 9 accept with changes, 8 defer, 1 reject (D-21 local election).
+- **Correction to the morning entry:** contradictions C1–C18 (QUESTS §7) are now all resolved in the design docs, including C7 (English names applied to GDD v0.3, SYSTEM_INFLUENCE v0.3 and README). QUESTS §7 still lists them as open until the next narrative pass.
+- **Not yet reviewed by the Game Designer:** P-38..P-40, RE-34..RE-36 and SQ-P12..SQ-P14 (added this morning).
+- **Pending narrative adjustments (review §5), for the next pass:**
+  1. Debt deadline is **five** in-game days: rename M0 "Seven Days" → "Five Days", update the prologue, add the grace-extension line and "The Estuary" card text (P-11, C3).
+  2. Daily headline lines ≤ 2 short lines; The Mizzle Courier is neutral until bought (P-01, C8).
+  3. Bertie's betrayal on a hidden **story** flag, independent of Loyalty (P-25, A3-10, A4-6, C14).
+  4. Dock & Go without fuel: repair, patrol coffee, night customers (P-30, CITY §6.5).
+  5. Fire Hall yard = faster Wanted cool-down, not Heat −5 (P-31).
+  6. Pawn & Pals fence and the Gwen Gunnerson licence chain are post-MVP; the Sprint 2 gun shop gets a one-line licence gag (P-33, P-34).
+  7. Remove the participation stipend from SQ-M5 (P-10); RE-22/RE-28 stay text-only (P-19); A2-4 without the page-count mini-game (P-21); SQ-P9 as a dialogue choice (P-28).
+  8. DEMOCRACY_NARRATIVE: rebalanced costs, automatic Sprint 2 coalition, no local election (D-21).
+  9. Arrest penalties in mission text follow ECONOMY §7.
+- **Still open for Homolander:** Q1 mascot intensity (docs assume medium), Q2 Paperwork vs Fraud, Q3 tone of Bertie's betrayal, Q4 Premium Pink.
+
 ## 2026-12-14 — v0.4 (morning review: 14 Dec trends)
 - **Design docs:** no changes to docs/design/ since 13 Dec; open contradictions C1–C18 (QUESTS §7) unchanged. C7 (Portuguese names still in GDD/SYSTEM_INFLUENCE) still waits for the Game Designer.
 - **RANDOM_EVENTS.md:** RE-34 Chatter Is Down (MVP, pager fallback), RE-35 Fence Season (MVP, City Hall barriers instead of housing; no protesters shown), RE-36 The Transparency Files (post-MVP). Counts now 36 events (17 MVP).
