@@ -1,6 +1,13 @@
 # Narrative Change Log
 
-> **Status:** v0.3 draft — pending Homolander review
+> **Status:** v0.4 draft — pending Homolander review
+
+## 2026-12-14 — v0.4 (morning review: 14 Dec trends)
+- **Design docs:** no changes to docs/design/ since 13 Dec; open contradictions C1–C18 (QUESTS §7) unchanged. C7 (Portuguese names still in GDD/SYSTEM_INFLUENCE) still waits for the Game Designer.
+- **RANDOM_EVENTS.md:** RE-34 Chatter Is Down (MVP, pager fallback), RE-35 Fence Season (MVP, City Hall barriers instead of housing; no protesters shown), RE-36 The Transparency Files (post-MVP). Counts now 36 events (17 MVP).
+- **QUESTS.md:** SQ-P12 Slice the Cake (contract split under the audit threshold), SQ-P13 The Diplomatic Bag, SQ-P14 Five Stars (gig-crime app; Cartel violence only off screen as text). New proposals P-38 to P-40.
+- **New names:** Chatter / ChatterPal / Chatty the Speech Bubble, Rolly the Roundabout, Consul Emeritus Bramwell Pouch, San Drizzle (fictional island), QuickGig.
+- **Left out of the briefing:** the aristocrat/offshore-bank idea (too close to real people) and the death-sentence story.
 
 ## 2026-12-13 — v0.3 (request via the Producer)
 - **CITY.md §6:** art-ready catalogue of police stations, fire stations, hospitals/clinics, shops, gas stations, the gun shop, party HQs, TV stations and the Parliament, with MVP vs post-MVP flags (MVP = Old Docks only; about 8 ambient buildings/props).

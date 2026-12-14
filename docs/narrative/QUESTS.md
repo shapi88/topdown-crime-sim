@@ -1,8 +1,8 @@
 # Quests — Main Missions and Side Quests
 
-> **Status:** v0.3 draft — pending Homolander review  
-> **Owner:** Narrator (narrative) · **Date:** 2026-12-13  
-> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md)  
+> **Status:** v0.4 draft — pending Homolander review  
+> **Owner:** Narrator (narrative) · **Date:** 2026-12-14  
+> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md) · [trends/2026-12-14.md](./trends/2026-12-14.md)  
 > **Language rule (Homolander, 13 Dec 2026):** everything in docs/narrative/ is in English, including names of places, factions, characters and in-world terms. Old names appear only in the rename table (STORY_BIBLE §12). The currency stays **Woke Coin (WKC)**.  
 > **Scope rule:** MVP = Old Docks only. Everything else is marked **post-MVP**. All numbers are placeholders for the Game Designer to tune.
 
@@ -16,7 +16,7 @@ Every mission states **objective**, **location** (district and POI from GDD §6 
 
 Content rules for all quests: no human trafficking gameplay; The Chains content is text-only and off-screen; the player never profits from it; fake documents are fictional financial fraud; the satire targets institutions, hypocrisy, opportunism and bureaucracy and never identity groups; drugs and corruption have story consequences.
 
-Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional parodies with invented names and no allegations about real people: **SQ-M3, A2-4, A2-9, A2-10, A2-11, A2-12, A3-9, SQ-P7 to SQ-P11**.
+Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional parodies with invented names and no allegations about real people: **SQ-M3, A2-4, A2-9, A2-10, A2-11, A2-12, A3-9, SQ-P7 to SQ-P11**. From docs/narrative/trends/2026-12-14.md: **SQ-P12 to SQ-P14**.
 
 ---
 
@@ -802,6 +802,36 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 - **Story beat / consequence:** A press conference with officials posing in front of sacks announces a "record"; street prices rise.
 - **PROPOSAL — needs Game Designer approval:** Supply Chain mechanic (§6 P-26).
 
+#### SQ-P12 — Slice the Cake
+- **Scope:** post-MVP (Tier 2 — City Hall)
+- **Giver:** Councillor Norman Cone
+- **Location:** City Hall (Downtown) for the paperwork; the Roundabout in Old Docks is the building site (map variant)
+- **Objective:** City Hall has just dropped the audit for any contract below a threshold. Cone wants the "Smart Roundabout" (2,400,000 WKC, placeholder) split into 25 slices just under the threshold, each won by a different shell bidder. The player files the 25 slice forms through their fronts before Iris Steadfast adds them up.
+- **Mechanics used:** Paperwork vs Fraud (§6.1, P-17); fronts (SYSTEM_INFLUENCE §3.2); Exposure; new hidden **Auditor Suspicion** counter per contract (P-38).
+- **Reward / effect (WKC, Heat, Exposure):** Placeholder: 1,500 WKC kickback per slice (up to 37,500 WKC, dirty money, so it counts toward the 50,000 WKC unlaundered rule); Exposure +1 per slice. If Auditor Suspicion reaches 100, Iris publishes "The Roundabout in 25 Pieces": Exposure +15 and Cone's Loyalty −20. Heat +0.
+- **Story beat / consequence:** The Roundabout is built by 25 contractors in 25 colours, with a mascot (Rolly the Roundabout) at each entrance; nobody can find the exit. Corruption has a visible cost: post-MVP map variant where the Old Docks Roundabout becomes a patchwork that slows every car, police included. Headline: "City Hall Saves Millions on Audits by No Longer Doing Them."
+- **PROPOSAL — needs Game Designer approval:** P-38 (contract slicing and Auditor Suspicion).
+
+#### SQ-P13 — The Diplomatic Bag
+- **Scope:** post-MVP (Tier 3 era — Beacon Heights / New Quay)
+- **Giver:** Consul Emeritus Bramwell Pouch — Commissioner Pressley's predecessor, rewarded on retirement with the consulate of the fictional island of San Drizzle
+- **Location:** Consulate of San Drizzle (Beacon Heights); handovers at New Quay
+- **Objective:** Choose one: **rent space in the diplomatic bag** to export batches of Harbor Ice, or **tip off San Drizzle's anti-drug agency** and let Pouch be arrested "on holiday".
+- **Mechanics used:** Production (Harbor Ice batches); Exposure; Supply Chain in reverse (P-26) for the export route.
+- **Reward / effect (WKC, Heat, Exposure):** Rent branch, placeholder: 6,000 WKC per run (dirty), Heat +0 (the bag is never searched), Exposure +4 per run. After the third run Pouch is arrested anyway: route lost, Exposure +12. Tip-off branch: no WKC, Exposure −5, and if Commissioner Pressley is a contact his Loyalty +10 (he hated his predecessor).
+- **Story beat / consequence:** The drug route has a cost either way: Pouch's arrest is front-page news and the Courier asks how a police chief became a consul. Headline: "Consulate Clarifies It Has Not Been Formally Informed Its Consul Is in Jail." Fictional island, fictional people.
+- **PROPOSAL — needs Game Designer approval:** export route as a post-MVP sales channel (reuses P-26).
+
+#### SQ-P14 — Five Stars
+- **Scope:** post-MVP (Downtown)
+- **Giver:** Ratchet (The Rust Crew), who took "delivery jobs" on an app and wants out
+- **Location:** Downtown — courier hub behind Freedom Mall
+- **Objective:** The Downtown Cartel runs QuickGig, a delivery-jobs app rated 4.9 stars that posts anonymous "parcel" jobs. Take 3 harmless delivery jobs to learn how it works, then choose: **poach its couriers** into the player's own non-violent runner network, or **leak the app to the HPD**.
+- **Mechanics used:** Orders and deliveries (GDD §2); Street Runner (GDD §3.3 upg_corredor_1); faction relationship (GDD §5.2); Heat.
+- **Reward / effect (WKC, Heat, Exposure):** Placeholder. Poach: 2 Street Runners at half price (750 WKC each), Downtown Cartel −20, Heat +10. Leak: Heat −15 in Downtown for 1 in-game day, Downtown Cartel −30, Ratchet joins as a free runner. Each delivery job: 120 WKC.
+- **Story beat / consequence:** The Cartel's other jobs (intimidation, break-ins) happen **off screen** and appear only as text in the job list, which the player cannot accept. Headline after either choice: "Delivery App Rated 4.9 Stars Turns Out to Be a Criminal Organisation; Users Praise Punctuality." Ratchet's arc gets a quiet payoff: he is the only courier who ever rated the app one star.
+- **PROPOSAL — needs Game Designer approval:** none beyond existing systems; numbers are placeholders.
+
 ## 6. Mechanic proposals — PROPOSAL, needs Game Designer approval
 
 | # | Proposal | Why | Systems touched |
@@ -843,6 +873,9 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 | P-35 | **Party offices, posters by election cycle and canvasser events** | Ambient election layer for the MVP. | Level, events |
 | P-36 | **Three TV channels (MizzleTV, AlarmNews 24, Public Channel One) as media targets** | SYSTEM_INFLUENCE has a single M4 channel. | Media |
 | P-37 | **Democracy mechanics (parties, elections, laws, polling, party flipping) — see DEMOCRACY_NARRATIVE.md** | Narrative-side proposals for SYSTEM_DEMOCRACY.md. | Influence |
+| P-38 | **Contract slicing and hidden Auditor Suspicion counter (post-MVP)** | SQ-P12: split a contract under the audit threshold; each slice adds Suspicion; a journalist NPC who "adds them up" turns it into an Exposure spike. Extends P-17. | Influence, Exposure |
+| P-39 | **Pager fallback for orders (MVP)** | RE-34: when the phone app is down, a slower pager channel keeps the loop alive and gives the existing HUD pager a role. | Orders, UI |
+| P-40 | **"The WKC Wheel" loading screen (UI only)** | Tone: the player's runners spin a hamster wheel that mints Woke Coin into a councillor's beanbag in a "Sustainability Hub"; the only upgrade is a Hamster Wellbeing Certificate that adds paperwork and no speed. No mechanical effect. | UI only |
 
 ### 6.1 P-17 Paperwork vs Fraud — detail (proposed system)
 

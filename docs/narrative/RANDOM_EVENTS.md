@@ -1,8 +1,8 @@
 # Random Events
 
-> **Status:** v0.3 draft — pending Homolander review  
-> **Owner:** Narrator (narrative) · **Date:** 2026-12-13  
-> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md)  
+> **Status:** v0.4 draft — pending Homolander review  
+> **Owner:** Narrator (narrative) · **Date:** 2026-12-14  
+> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md) · [trends/2026-12-14.md](./trends/2026-12-14.md)  
 > **Language rule (Homolander, 13 Dec 2026):** everything in docs/narrative/ is in English, including names of places, factions, characters and in-world terms. Old names appear only in the rename table (STORY_BIBLE §12). The currency stays **Woke Coin (WKC)**.  
 > **Scope rule:** MVP = Old Docks only. Everything else is marked **post-MVP**. All numbers are placeholders for the Game Designer to tune.
 
@@ -10,9 +10,9 @@
 
 ## 1. Overview
 
-- **33 events**: 15 for the MVP (Old Docks) and 18 post-MVP. Democracy-linked events (elections, polls, coalitions) are in [DEMOCRACY_NARRATIVE.md](./DEMOCRACY_NARRATIVE.md) §9 (DE-01 to DE-12).
-- **Satire-linked events:** RE-01, RE-02, RE-03, RE-04, RE-05, RE-06, RE-07, RE-08, RE-09, RE-12, RE-13, RE-14, RE-15, RE-16, RE-18, RE-21, RE-22, RE-23, RE-24, RE-25, RE-26, RE-27, RE-28, RE-29.
-- **Trend-derived events** (from the 13 Dec briefing, fictional parodies): RE-21 (grant audit), RE-22 and RE-28 (truth regulator), RE-23 (commission), RE-24 (ambulance consequence), RE-25 (record seizure), RE-26 (shelter fund), RE-27 (drug-checking campaign).
+- **36 events**: 17 for the MVP (Old Docks) and 19 post-MVP. Democracy-linked events (elections, polls, coalitions) are in [DEMOCRACY_NARRATIVE.md](./DEMOCRACY_NARRATIVE.md) §9 (DE-01 to DE-12).
+- **Satire-linked events:** RE-01, RE-02, RE-03, RE-04, RE-05, RE-06, RE-07, RE-08, RE-09, RE-12, RE-13, RE-14, RE-15, RE-16, RE-18, RE-21, RE-22, RE-23, RE-24, RE-25, RE-26, RE-27, RE-28, RE-29, RE-30, RE-31, RE-32, RE-33, RE-34, RE-35, RE-36.
+- **Trend-derived events** (from the 13 Dec briefing, fictional parodies): RE-21 (grant audit), RE-22 and RE-28 (truth regulator), RE-23 (commission), RE-24 (ambulance consequence), RE-25 (record seizure), RE-26 (shelter fund), RE-27 (drug-checking campaign). From the 14 Dec briefing: RE-34 (messaging-app outage), RE-35 (crowd barriers instead of housing), RE-36 (transparency files).
 - **Tone B:** events are loud and cartoonish (parades, mascots, ribbon-cuttings) with consequences that are real. The Chains (RE-20) is the only exception: serious, text-only.
 - Every event that touches numbers (patrols, prices, orders, Exposure, Loyalty) is a **PROPOSAL — needs Game Designer approval**; values are placeholders. Events that reuse an existing rule say so.
 - Foundation needed for the MVP events: a small **city-event scheduler** (QUESTS §6 P-04) that applies temporary modifiers to patrols, prices and orders and shows a banner/headline.
@@ -55,6 +55,9 @@
 | RE-31 | Fuel Price Parade | MVP | yes |
 | RE-32 | Party Row Poster War | MVP | yes |
 | RE-33 | Mandatory Safety Briefing | post-MVP | yes |
+| RE-34 | Chatter Is Down | MVP | yes |
+| RE-35 | Fence Season | MVP | yes |
+| RE-36 | The Transparency Files | post-MVP | yes |
 
 ---
 
@@ -291,3 +294,23 @@
 - **Flavour line (in-game):** Poster: "Safety First. Safety Second. Safety Always. Form 12-G."
 - **Notes / PROPOSAL:** PROPOSAL — shop closure; placeholder 1 day.
 
+### RE-34 — Chatter Is Down
+- **Scope:** MVP · **satire-linked** (trend 14 Dec: global messaging outage + platform banning rival assistants)
+- **Trigger:** 8% chance per in-game day; at most once per in-game week. Never during M2 (Hot Delivery) or M3.
+- **Effect on systems:** Chatter, the city's only messaging app (its terms of service ban every assistant bot except its own, "ChatterPal"), goes down for 1 in-game hour. No new phone orders arrive; orders already accepted stay valid. Old customers fall back to the **pager** (GDD §2 step 3: "Phone / Pager in the HUD"): fewer orders, but they pay more. When Chatter comes back, the queued orders arrive in one burst.
+- **Flavour line (in-game):** Status page with Chatty the Speech Bubble mascot asleep: "Chatter is taking a moment of reflection. Your messages are safe with us. We are also reading them."
+- **Notes / PROPOSAL:** PROPOSAL — pager fallback for orders (QUESTS §6 P-39) and the event scheduler (P-04). Placeholders: 0 phone orders for 1 in-game hour; pager orders at half the normal rate, +15% WKC per order; burst of 3 orders on restore. Useful QA stress test of the order system. No real company or person is parodied by name.
+
+### RE-35 — Fence Season
+- **Scope:** MVP · **satire-linked** (trend 14 Dec: city hall fences a square instead of fixing housing)
+- **Trigger:** Random morning; 15% chance per in-game day, at most once per in-game week.
+- **Effect on systems:** City Hall rings the Square with "300 metres of brand-new crowd barriers, ahead of a protest scheduled for January". Mayor Hector Ribbonsnip cuts a ribbon on the first barrier; the Fair Tide Plan housing poster next to it gets a sticker: "Postponed to next term". For one in-game day the barriers close the 2-tile alley beside the Square (an escape route) and push the Square drop-off points to its edge. Loose barrier panels can be loaded into a vehicle and sold back to City Hall's contractor at the Dock Supplier yard: the council buys its own fences back at triple price.
+- **Flavour line (in-game):** The Mizzle Courier: "Port Mizzle Inaugurates 300 Metres of New Barriers; Housing Plan Postponed to Next Term."
+- **Notes / PROPOSAL:** The target is City Hall's spending priorities, never people who protest: **no protesters appear** and the square stays empty all day (the joke). PROPOSAL — needs non-product cargo (P-02) and the event scheduler (P-04). Placeholders: 1 alley closed for 1 in-game day; max 4 panels per trip (Whale van only), 25 WKC each, Heat +0 ("civic recycling"), selling more than 12 panels in a day adds +10 Heat.
+
+### RE-36 — The Transparency Files
+- **Scope:** post-MVP (Downtown / Assembly Hill) · **satire-linked** (trend 14 Dec: court blocks release of aid-agency files)
+- **Trigger:** The player has at least one Tier 2 contact and either an Impact Grant (A2-4) or a media outlet (M2+); once per in-game month.
+- **Effect on systems:** The Ministry of Cohesion, Equity and Narrative announces it will publish the grant files of every NGO "on a schedule" (always the week before a vote). A court freezes the release. For one night the box of unredacted files sits in a courthouse van. The player chooses: **steal and auction it** to the highest bidder (a party, the Plural Horizons Foundation or The Mizzle Courier) → WKC, Exposure up; **steal and shred only the pages naming the player's front** → Exposure down, Heat up; **ignore it** → the files leak anyway and one random contact suffers a scandal.
+- **Flavour line (in-game):** Headline: "Government Releases Transparency Files; Court Orders Transparency About Releasing Them."
+- **Notes / PROPOSAL:** Satire hits both sides: the ministry that times leaks for damage and the foundations whose grant books cannot survive daylight. No real agencies or people. Uses existing rules where possible: the ignore branch is a random scandal (SYSTEM_INFLUENCE §4.1, +10 to +25). PROPOSAL placeholders: auction 20,000–40,000 WKC (dirty money) and Exposure +8; shred branch Exposure −5 and Heat +10.
