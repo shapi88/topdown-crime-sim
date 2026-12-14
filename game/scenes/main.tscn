@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://c4tdm2qx7nb5w"]
+[gd_scene load_steps=12 format=3 uid="uid://c4tdm2qx7nb5w"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/world/docas_velhas.tscn" id="2_map"]
@@ -9,6 +9,8 @@
 [ext_resource type="Script" path="res://scripts/camera/game_camera.gd" id="7_camera"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="8_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="9_pause"]
+[ext_resource type="Script" path="res://scripts/ai/traffic_spawner.gd" id="10_traffic"]
+[ext_resource type="Script" path="res://scripts/debug/debug_overlay.gd" id="11_debug"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -31,6 +33,10 @@ display_name = "STATION_NAME_WAREHOUSE"
 position = Vector2(1500, 1340)
 display_name = "SALE_POINT_NAME"
 
+[node name="Traffic" type="Node2D" parent="."]
+z_index = 3
+script = ExtResource("10_traffic")
+
 [node name="Vehicles" type="Node2D" parent="."]
 z_index = 3
 
@@ -39,7 +45,7 @@ position = Vector2(630, 560)
 vehicle_name = "VEHICLE_SEDAN_SUCATA"
 
 [node name="CarrinhaBaleia" parent="Vehicles" instance=ExtResource("4_vehicle")]
-position = Vector2(1000, 1184)
+position = Vector2(1000, 1312)
 vehicle_name = "VEHICLE_VAN_BALEIA"
 body_color = Color(0.82, 0.82, 0.76, 1)
 body_size = Vector2(68, 32)
@@ -63,3 +69,6 @@ script = ExtResource("7_camera")
 [node name="HUD" parent="." instance=ExtResource("8_hud")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("9_pause")]
+
+[node name="DebugOverlay" type="CanvasLayer" parent="."]
+script = ExtResource("11_debug")

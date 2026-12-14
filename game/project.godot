@@ -48,6 +48,9 @@ locale/fallback="en"
 2d_physics/layer_3="Vehicles"
 2d_physics/layer_4="Interactables"
 2d_physics/layer_5="NPCs_Police"
+2d_physics/layer_6="Pedestrians"
+2d_navigation/layer_1="Sidewalks"
+2d_navigation/layer_2="Roads"
 
 [physics]
 

@@ -105,7 +105,8 @@ func _update_prompt() -> void:
 			text = str(target.call("get_prompt", self))
 		var vehicle := _nearest_vehicle()
 		if vehicle != null:
-			var vt := tr("PROMPT_ENTER_VEHICLE") % [GameState.key_label("enter_exit_vehicle"), str(vehicle.call("get_display_name"))]
+			var prompt_key := "PROMPT_HIJACK_VEHICLE" if vehicle.has_method("is_ai_traffic") and bool(vehicle.call("is_ai_traffic")) else "PROMPT_ENTER_VEHICLE"
+			var vt := tr(prompt_key) % [GameState.key_label("enter_exit_vehicle"), str(vehicle.call("get_display_name"))]
 			text = vt if text == "" else text + "    ·    " + vt
 	GameState.set_interaction_prompt(text)
 
@@ -115,6 +116,9 @@ func _update_prompt() -> void:
 func _try_enter_vehicle() -> void:
 	var vehicle := _nearest_vehicle()
 	if vehicle == null:
+		return
+	if vehicle.has_method("can_be_entered") and not bool(vehicle.call("can_be_entered")):
+		GameState.push_notification(tr("NOTIF_CAR_MOVING"), "warning") # moving civilian car
 		return
 	current_vehicle = vehicle
 	velocity = Vector2.ZERO

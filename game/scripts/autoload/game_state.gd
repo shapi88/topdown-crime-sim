@@ -35,6 +35,9 @@ const COMPACT_FROM := 1000000
 const DEBT_TARGET := 2500 # debt to Tio Brito (GDD §3.4 / §5.3)
 const BASE_CARRY_CAPACITY := 6 # on-foot backpack (upg_mochila_1 -> 12)
 const HEAT_MAX := 100.0
+## Largest visible world area across supported windows (1280x800 on the Steam Deck). Off-screen spawn checks
+## use this rect centred on the camera, never the current viewport, so nothing pops in on any resolution.
+const MAX_VIEW_WORLD := Vector2(1280, 800)
 # Heat threshold for each wanted level (the GDD does not fix values; see the Sprint 1 report).
 const WANTED_THRESHOLDS := [0.0, 35.0, 65.0, 90.0]
 # Cool-down time per level, in seconds (GDD §4.2).

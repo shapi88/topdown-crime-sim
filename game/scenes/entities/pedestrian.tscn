@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/pedestrian.gd" id="1_ped"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ped"]
+radius = 7.0
+
+[node name="Pedestrian" type="CharacterBody2D" groups=["pedestrians"]]
+collision_layer = 32
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_ped")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ped")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 10.0
+target_desired_distance = 12.0
+path_max_distance = 120.0
+avoidance_enabled = true
+radius = 9.0
+neighbor_distance = 80.0
+max_neighbors = 6
+max_speed = 160.0
