@@ -23,6 +23,10 @@ func _ready() -> void:
 		_siren.volume_db = -60.0
 		add_child(_siren)
 	GameState.push_notification(tr("NOTIF_WELCOME"), "info")
+	# Sprint 2: load the save (if any) once every node of the world is ready.
+	var manager := get_node_or_null("/root/SaveManager")
+	if manager != null:
+		manager.call_deferred("on_world_ready")
 
 
 func _process(delta: float) -> void:

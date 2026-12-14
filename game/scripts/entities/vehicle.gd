@@ -216,6 +216,12 @@ func get_display_name() -> String:
 	return tr(vehicle_name)
 
 
+## Sets the health directly (used by SaveManager); updates the damage frame.
+func set_health(value: float) -> void:
+	hp = clampf(value, 0.0, max_hp)
+	_update_damage_visual()
+
+
 func repair_full() -> void:
 	hp = max_hp
 	_update_damage_visual()

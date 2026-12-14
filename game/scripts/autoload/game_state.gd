@@ -16,6 +16,7 @@ signal interaction_prompt_changed(text: String)
 signal vehicle_changed(vehicle: Node2D)
 signal day_phase_changed(night: bool)
 signal game_loaded
+signal sale_completed(total: int) # emitted by sale points; SaveManager autosaves on it
 
 const SAVE_PATH := "user://savegame.json"
 const SAVE_VERSION := 1
@@ -65,6 +66,7 @@ var current_district: String = "Docas Velhas"
 var day_count: int = 1
 var day_time: float = 30.0
 var using_gamepad: bool = false
+var unlocked_upgrades: Array[String] = [] # upgrade ids (saved by SaveManager)
 
 var _time_since_heat: float = 999.0
 var _was_night: bool = false
@@ -115,6 +117,7 @@ func reset_state() -> void:
 	raw_materials = ProductDB.empty_material_dict()
 	product_stock = ProductDB.empty_product_dict()
 	carry_capacity = BASE_CARRY_CAPACITY
+	unlocked_upgrades = []
 	heat = 0.0
 	wanted_level = 0
 	day_count = 1
@@ -407,6 +410,10 @@ func key_label(action: String) -> String:
 # STEAM HOOK: point SAVE_PATH at the folder synced by Steam Cloud (Auto-Cloud).
 
 func save_game() -> bool:
+	# Sprint 2: the atomic save system lives in the SaveManager autoload.
+	var manager := get_node_or_null("/root/SaveManager")
+	if manager != null:
+		return bool(manager.call("save_game", "manual"))
 	var data := {
 		"version": SAVE_VERSION,
 		"money": money,
@@ -432,6 +439,9 @@ func save_game() -> bool:
 
 
 func load_game() -> bool:
+	var manager := get_node_or_null("/root/SaveManager")
+	if manager != null:
+		return bool(manager.call("load_game", true))
 	if not FileAccess.file_exists(SAVE_PATH):
 		push_notification(tr("NOTIF_NO_SAVE"), "warning")
 		return false
@@ -526,6 +536,9 @@ func request_quit(exit_code: int = 0) -> void:
 	_quitting = true
 	var tree := get_tree()
 	tree.paused = false # the awaits must run even while the game is paused
+	var manager := get_node_or_null("/root/SaveManager")
+	if manager != null:
+		manager.call("save_on_quit") # clean quit: always save (ignores the autosave throttle)
 	SfxLibrary.stop_all(tree)
 	var deadline := Time.get_ticks_msec() + AUDIO_RELEASE_WAIT_MS
 	while Time.get_ticks_msec() < deadline:

@@ -145,6 +145,34 @@ func _try_exit_vehicle() -> void:
 	GameState.set_active_vehicle(null)
 
 
+## Puts the player straight into a vehicle (used when loading a save).
+func force_enter_vehicle(vehicle: CharacterBody2D) -> void:
+	if vehicle == null:
+		return
+	if current_vehicle != null:
+		force_exit_vehicle()
+	current_vehicle = vehicle
+	velocity = Vector2.ZERO
+	visible = false
+	collision_layer = 0
+	collision_mask = 0
+	global_position = vehicle.global_position
+	vehicle.call("set_occupied", true, self)
+	GameState.set_active_vehicle(vehicle)
+
+
+## Takes the player out of the current vehicle without looking for space (used when loading a save).
+func force_exit_vehicle() -> void:
+	var vehicle := current_vehicle
+	if vehicle != null:
+		vehicle.call("set_occupied", false, null)
+	current_vehicle = null
+	visible = true
+	collision_layer = LAYER_PLAYER
+	collision_mask = MASK_ON_FOOT
+	GameState.set_active_vehicle(null)
+
+
 ## Looks for a free spot beside the vehicle (left, right, rear, front). Returns Vector2.INF if there is none.
 func _find_exit_spot(vehicle: CharacterBody2D) -> Vector2:
 	var size: Vector2 = vehicle.get("body_size")

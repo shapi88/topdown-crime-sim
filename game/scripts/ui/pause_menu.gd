@@ -16,6 +16,8 @@ const CONTROLS: Array = [
 ]
 
 var _resume_button: Button
+var _new_game_button: Button
+var _confirm: ConfirmationDialog
 
 
 func _ready() -> void:
@@ -63,7 +65,23 @@ func _ready() -> void:
 	_resume_button = _add_button(box, tr("MENU_RESUME"), _on_resume)
 	_add_button(box, tr("MENU_SAVE"), _on_save)
 	_add_button(box, tr("MENU_LOAD"), _on_load)
+	_new_game_button = _add_button(box, tr("MENU_NEW_GAME"), _on_new_game)
 	_add_button(box, tr("MENU_QUIT"), _on_quit)
+
+
+	_build_confirm()
+
+
+func _build_confirm() -> void:
+	_confirm = ConfirmationDialog.new()
+	_confirm.title = tr("NEW_GAME_CONFIRM_TITLE")
+	_confirm.dialog_text = tr("NEW_GAME_CONFIRM_TEXT")
+	_confirm.ok_button_text = tr("NEW_GAME_CONFIRM_OK")
+	_confirm.cancel_button_text = tr("MENU_CANCEL")
+	_confirm.process_mode = Node.PROCESS_MODE_ALWAYS
+	_confirm.confirmed.connect(_on_new_game_confirmed)
+	_confirm.canceled.connect(func() -> void: _new_game_button.grab_focus())
+	add_child(_confirm)
 
 
 func _add_button(parent: Control, text: String, callback: Callable) -> Button:
@@ -99,6 +117,17 @@ func _on_save() -> void:
 func _on_load() -> void:
 	GameState.load_game()
 	set_paused(false)
+
+
+func _on_new_game() -> void:
+	_confirm.popup_centered()
+	_confirm.get_cancel_button().grab_focus() # safe default for gamepad users
+
+
+func _on_new_game_confirmed() -> void:
+	var manager := get_node_or_null("/root/SaveManager")
+	if manager != null:
+		manager.call("new_game")
 
 
 func _on_quit() -> void:
