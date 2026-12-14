@@ -93,14 +93,90 @@ Balance telemetry to log (dev builds): sales per zone, price per sale, saturatio
 - TC-S2-062: Democracy: poll values bounded 0–100%, elections resolve deterministically for a given state, laws apply and revert correctly.
 - TC-S2-063: Content rule check: trafficking stays off-screen and text-only (Os Correntes); satire targets institutions, not groups of people. Flag anything to update in the Steam Mature Content Survey.
 
-## 8. Exit criteria for v0.2.0
+## 8. HUD / UI legibility (pixel art UI, Metal Slug 2 style)
 
-**Blockers (must pass):** TC-S2-001, 003, 004, 041, 051, plus Sprint 1 blockers (TC-S1-001, 011, 020, 030, 031).
+Context: the UI moves to hand-drawn pixel art (dark outlines, bitmap fonts, metal panels with 9-slice). Pixel art must scale by **integer factors** with `nearest` filtering, so legibility depends on the resolution / scale pairing.
 
-**Required:** all S1 cases pass or have an accepted workaround; performance budget met at default density on Apple Silicon and low-end Windows.
+**Reference resolutions and expected integer scale** (assuming a 640x360 base UI canvas; adjust if Art picks another base):
+
+| Target | Resolution | Expected UI scale | Notes |
+|---|---|---|---|
+| 720p | 1280x720 | x2 | Minimum supported desktop. |
+| 1080p | 1920x1080 | x3 | Primary target. |
+| 1440p | 2560x1440 | x4 | |
+| Steam Deck | 1280x800 (7-inch screen, 16:10) | x2 + letterbox / extra vertical space | Held ~30–40 cm from eyes; strictest legibility case. |
+| Odd sizes | 1366x768, 1600x900, 3440x1440 (ultrawide), windowed resize | Nearest lower integer scale | Must never use fractional scaling for pixel assets. |
+
+| ID | Case | Expected | Sev |
+|---|---|---|---|
+| TC-S2-070 | Integer scaling: capture screenshots at each target; zoom 400%. | No uneven pixel sizes, no blur, no shimmering when the camera moves; 9-slice borders keep rivets/edges crisp. | S1 |
+| TC-S2-071 | Text size: smallest bitmap glyph at each target. | Cap height >= 9 physical px on desktop at 720p; on Steam Deck >= 12 physical px (Valve Deck Verified asks for readable text without zoom). | S1 |
+| TC-S2-072 | Critical HUD info (WKC cash, wanted level, minimap player arrow, phone notifications) readable at a glance at all targets. | Readable in under 1 s by a tester who has not seen the screen before; numbers up to `1.5 M WKC` / `12,500 WKC` never clipped. | S1 |
+| TC-S2-073 | Contrast: warm saturated palette over busy tiles (day and night). | Text/background contrast >= 4.5:1 for body text, >= 3:1 for large numbers; outlines/shadows keep text legible over any tile. | S2 |
+| TC-S2-074 | Colour-blind check (deuteranopia, protanopia, tritanopia simulation). | Wanted level and price up/down are not conveyed by colour alone (icons, shapes or arrows too). | S2 |
+| TC-S2-075 | Safe area and aspect ratios: 16:9, 16:10 (Deck), 21:9, windowed. | HUD anchored to corners, nothing off-screen or overlapping the minimap/phone; no stretched art. | S1 |
+| TC-S2-076 | Localisation fit: switch to `pt_PT` (longer strings). | No overflow or clipping in buttons, phone messages or pause/save menus; bitmap font has all PT glyphs (á à â ã ç é ê í ó ô õ ú) plus `,` `.` and `WKC`. | S1 |
+| TC-S2-077 | Controller / Deck navigation of pause and save/load menus. | Full navigation with D-pad/stick and A/B; visible focus state on every button; on-screen glyphs match the active input device. | S1 |
+| TC-S2-078 | Performance of the new UI: HUD with animated panels during dense traffic. | No extra frame-time cost > 1 ms vs. old HUD. | S3 |
+
+Evidence: one screenshot per target per screen (HUD day, HUD night, pause, save/load) attached to the test run, plus a photo of the Steam Deck screen at arm's length when hardware is available.
+
+## 9. Health, weapons, ammo and minimap (new HUD elements)
+
+Scope for Sprint 2: minimal combat (2–3 weapons, damage, death -> hospital, weapon switch, reload, ammo pickups) and a dynamic minimap. Values (damage, prices, death penalty) come from the Game Designer; cases below check behaviour, not balance.
+
+### 9.1 Health and death
+
+| ID | Case | Expected | Sev |
+|---|---|---|---|
+| TC-S2-080 | Damage sources (bullets, car impact, run over, explosion if any) reduce health by the specced amount; HUD bar updates the same frame. | Health never below 0 or above max; bar matches internal value. | S1 |
+| TC-S2-081 | Health pickups / hospital healing restore health up to max only. | No overheal unless specced. | S2 |
+| TC-S2-082 | Death on foot and death inside a car. | Death sequence plays once; player respawns at hospital; specced penalty applied exactly once (cash %, drugs lost, wanted reset). No double penalty, no negative cash. | S0 |
+| TC-S2-083 | Death during edge states: mid-sale, shop UI open, mid-production, mid-mission, while autosaving. | No soft-lock, no item/cash duplication, mission fails cleanly. | S1 |
+| TC-S2-084 | Save/load of health, equipped weapon, magazine and reserve ammo. | Restored exactly; dying then loading the last save does not keep the penalty and the old inventory both. | S1 |
+| TC-S2-085 | Invulnerability window after respawn (if specced) and no spawn-kill at hospital by police. | Player can always leave the hospital alive at wanted 0. | S2 |
+
+### 9.2 Weapons and ammo
+
+| ID | Case | Expected | Sev |
+|---|---|---|---|
+| TC-S2-090 | Fire until the magazine is empty. | Counter decrements by one per shot; at 0 the dry-fire sound plays and no projectile spawns. | S1 |
+| TC-S2-091 | Reload with partial and empty magazine. | Magazine fills up to capacity from reserve only; reserve decreases by exactly the rounds moved; no reload when reserve is 0 or magazine is full. | S0 |
+| TC-S2-092 | Interrupt reload (switch weapon, enter car, get hit, die, pause). | Ammo never lost or duplicated; reload either completes or cancels cleanly. | S1 |
+| TC-S2-093 | Weapon switch (keyboard, wheel, controller bumpers). | Icon and ammo on HUD change the same frame; each weapon keeps its own magazine/reserve. | S2 |
+| TC-S2-094 | Ammo pickups and gun shop purchases. | Reserve capped at max; cash deducted once; cannot buy ammo for a weapon not owned (unless specced). | S1 |
+| TC-S2-095 | Shooting rules: rate of fire held at high and low FPS (30 / 60 / 144). | Same rounds per second regardless of frame rate (fire timing is not frame-bound). | S1 |
+| TC-S2-096 | Shooting from inside a car (if supported) or blocked when not. | Behaviour matches spec; no projectiles hitting the player's own car. | S2 |
+| TC-S2-097 | Police and wanted level react to shots as specced (firing near police raises wanted). | Consistent with wanted rules from Sprint 1. | S2 |
+| TC-S2-098 | Projectile pool under stress (all weapons firing for 60 s with traffic at default density). | Performance budget from §3 holds; bullets freed on hit or timeout (no orphan growth). | S2 |
+
+### 9.3 Dynamic minimap
+
+| ID | Case | Expected | Sev |
+|---|---|---|---|
+| TC-S2-100 | Rotation / follow mode: walk and drive in all directions. | Player arrow always centred and pointing correctly; north indicator correct when rotating. | S1 |
+| TC-S2-101 | Speed zoom: accelerate to top speed, brake to stop. | Zoom eases out with speed and back in when slow; no jitter or snapping; never zooms out past the specced limit. | S2 |
+| TC-S2-102 | Markers: shops, clients, objectives, police, civilian cars. | Correct icon and position for each (within 1 minimap px); markers appear/disappear when entities spawn/despawn; no stale markers after despawn or death. | S1 |
+| TC-S2-103 | Off-edge objectives. | Objective outside the minimap radius is clamped to the edge with a direction arrow. | S2 |
+| TC-S2-104 | Streets drawn match the real map (spot-check 10 junctions). | No roads missing or offset; buildings and the drivable gas-station top match the tiles. | S2 |
+| TC-S2-105 | Minimap cost: profile SubViewport or simplified draw at default and 2x density. | <= 1 ms per frame on the low-end reference machine; update rate may be throttled (e.g. 30 Hz) without visible stutter. | S1 |
+| TC-S2-106 | Legibility at 720p / 1080p / 1440p / Steam Deck. | Icons distinguishable without colour alone (shape differs for police, client, shop, objective); readable at Deck x2 (see §8). | S1 |
+| TC-S2-107 | Resolution / window resize and pause. | Minimap stays crisp at integer scale, keeps its anchor and freezes correctly on pause. | S2 |
+
+### 9.4 HUD integration
+
+- TC-S2-110: Health bar, weapon icon, ammo (magazine / reserve), WKC cash, wanted level, minimap and phone all visible together at 720p and on Steam Deck without overlap (S1).
+- TC-S2-111: Numbers in the heavy bitmap font: ammo up to 3 digits per side, cash up to `999.9 M WKC`, never clipped (S2).
+- TC-S2-112: Content: violence level (shooting, death, run-over pedestrians) recorded for the Steam Mature Content Survey and PEGI/ESRB questionnaire (S3, tracked in `STEAM_LAUNCH_CHECKLIST.md`).
+
+## 10. Exit criteria for v0.2.0
+
+**Blockers (must pass):** TC-S2-001, 003, 004, 041, 051, 082, 091, plus Sprint 1 blockers (TC-S1-001, 011, 020, 030, 031).
+
+**Required:** HUD legibility cases TC-S2-070, 071, 072, 075, 076 pass at 720p, 1080p, 1440p and Steam Deck; all S1 cases pass or have an accepted workaround; performance budget met at default density on Apple Silicon and low-end Windows.
 
 **Release artifacts:** headless smoke test of the `.pck` / `.exe` from the GitHub release (translation keys, boot without `ERROR`), then a manual play on a real Mac.
 
-## 9. Bug report template
+## 11. Bug report template
 
 Same as Sprint 1 (severity S0–S3, build/commit, platform, steps, expected vs actual, frequency, logs, save file attached when relevant).
