@@ -1,0 +1,117 @@
+{
+	"_comment": "Weapon values (design-approved, Sprint 2). fire_rate = shots per second; range in px; spread in degrees (total cone); projectile_speed in px/s; price / ammo_price in WKC. icon_frame indexes res://assets/art/ui/weapon_icons.tres (0 fists/melee, 1 pistol, 2 SMG, 3 shotgun).",
+	"weapons": {
+		"wpn_fists": {
+			"enabled": true,
+			"name_key": "WPN_FISTS",
+			"melee": true,
+			"always_owned": true,
+			"damage": 10,
+			"pellets": 1,
+			"fire_rate": 2.5,
+			"automatic": false,
+			"mag_size": 0,
+			"reserve_max": 0,
+			"reload_time": 0,
+			"spread": 0,
+			"projectile_speed": 0,
+			"range": 34,
+			"icon": "fists",
+			"icon_frame": 0,
+			"price": 0,
+			"ammo_price": 0,
+			"ammo_pack": 0,
+			"sfx": {
+				"fire": "sfx_fist_swing",
+				"hit": "sfx_fist_punch"
+			}
+		},
+		"wpn_pistol": {
+			"enabled": true,
+			"name_key": "WPN_PISTOL",
+			"melee": false,
+			"damage": 25,
+			"pellets": 1,
+			"fire_rate": 3,
+			"automatic": false,
+			"mag_size": 12,
+			"reserve_max": 72,
+			"reload_time": 1.2,
+			"spread": 3,
+			"projectile_speed": 1400,
+			"range": 600,
+			"icon": "pistol",
+			"icon_frame": 1,
+			"price": 600,
+			"ammo_price": 40,
+			"ammo_pack": 12,
+			"sfx": {
+				"fire": "sfx_pistol_shot"
+			}
+		},
+		"wpn_shotgun": {
+			"enabled": true,
+			"name_key": "WPN_SHOTGUN",
+			"melee": false,
+			"damage": 9,
+			"pellets": 8,
+			"fire_rate": 1.2,
+			"automatic": false,
+			"mag_size": 6,
+			"reserve_max": 36,
+			"reload_time": 2,
+			"spread": 22,
+			"projectile_speed": 1200,
+			"range": 260,
+			"icon": "shotgun",
+			"icon_frame": 3,
+			"price": 1800,
+			"ammo_price": 60,
+			"ammo_pack": 6,
+			"unlock_day": 3,
+			"sfx": {
+				"fire": "sfx_shotgun_shot"
+			}
+		},
+		"wpn_smg": {
+			"enabled": true,
+			"name_key": "WPN_SMG",
+			"melee": false,
+			"damage": 12,
+			"pellets": 1,
+			"fire_rate": 10,
+			"automatic": true,
+			"mag_size": 30,
+			"reserve_max": 180,
+			"reload_time": 1.6,
+			"spread": 7,
+			"projectile_speed": 1400,
+			"range": 500,
+			"icon": "smg",
+			"icon_frame": 2,
+			"price": 3500,
+			"ammo_price": 150,
+			"ammo_pack": 30,
+			"unlock_influence_tier": "street",
+			"sfx": {
+				"fire": "sfx_smg_shot"
+			}
+		}
+	},
+	"order": [
+		"wpn_fists",
+		"wpn_pistol",
+		"wpn_shotgun",
+		"wpn_smg"
+	],
+	"starting_loadout": {
+		"wpn_fists": {
+			"mag": 0,
+			"reserve": 0
+		},
+		"wpn_pistol": {
+			"mag": 12,
+			"reserve": 0
+		}
+	}
+}

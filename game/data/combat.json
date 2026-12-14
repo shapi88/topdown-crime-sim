@@ -1,0 +1,58 @@
+{
+	"_comment": "Combat values (design-approved, Sprint 2, design commit 5632288). Heat values are added to GameState heat (0-100).",
+	"player": {
+		"max_hp": 100,
+		"regen_cap": 30,
+		"regen_rate": 1,
+		"regen_delay": 5,
+		"hurt_sfx_min_interval": 0.25
+	},
+	"hospital": {
+		"full_heal_cost": 100
+	},
+	"police": {
+		"shot_damage": 15
+	},
+	"heat": {
+		"fire_with_witnesses": 10,
+		"witness_radius": 320,
+		"witness_cooldown": 3,
+		"hit_police": 25,
+		"kill_pedestrian": 15,
+		"hit_pedestrian": 4
+	},
+	"pedestrian": {
+		"max_hp": 30,
+		"fade_time": 1.2,
+		"flee_radius": 500
+	},
+	"vehicle_impact": {
+		"min_speed": 150,
+		"damage_per_speed": 0.12,
+		"cooldown": 0.6,
+		"in_car_share": 0.3,
+		"in_car_min": 4
+	},
+	"projectile_damage_to_vehicles": 0.5,
+	"death": {
+		"respawn_marker": "HospitalSpawn",
+		"respawn_hp": 50,
+		"lose_carried_product": true,
+		"cash_loss_fraction": 0.2,
+		"hospital_bill": 150,
+		"keep_weapons": true,
+		"lose_magazine_ammo": true,
+		"keep_reserve_ammo": true,
+		"heat_rule": "drop_one_wanted_level",
+		"keep_stash": true,
+		"overlay_time": 3
+	},
+	"arrest": {
+		"respawn_marker": "PoliceStationSpawn",
+		"lose_carried_product": true,
+		"lose_weapons": true,
+		"fine": 300,
+		"fine_cash_fraction": 0.25,
+		"heat_after": 0
+	}
+}
