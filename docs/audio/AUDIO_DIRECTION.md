@@ -68,6 +68,7 @@ All are native `AudioStreamWAV` resources (16-bit, 22,050 Hz, mono), loadable di
 | Buying supplies at a shop | `sfx/sfx_cash_register.tres` | SFX | One-shot | Key clacks, bell, drawer slide and thud, 0.85 s. Distinct from `sfx_sale_cash` (player selling) |
 | Fire truck siren | `sfx/sfx_firetruck_siren_loop.tres` | Police | Loop | Slow mechanical wail 400–900 Hz, 2 s |
 | Ambulance siren | `sfx/sfx_ambulance_siren_loop.tres` | Police | Loop | European two-tone hi-lo 436/580 Hz, 1 s |
+| Car horn (player and NPC) | `sfx/sfx_car_horn.tres` | Vehicles | One-shot | 0.45 s two-note horn. NPC cars: `AudioStreamPlayer2D`, `max_distance = 700`, pitch ±8 % per car (set once at spawn so each car has its own horn), max 2 horns at once |
 | City traffic bed | `ambience/amb_traffic_loop.tres` | Ambience | Loop | Road rumble, passing cars, distant horns, 6 s @ 16 kHz |
 
 Integration notes:
@@ -85,6 +86,8 @@ Integration notes:
 | Reload | `sfx/sfx_reload.tres` | SFX | One-shot | 0.9 s: mag out, mag in, slide rack. Scale `pitch_scale` to fit each weapon's reload time |
 | Empty trigger | `sfx/sfx_dry_fire.tres` | SFX | One-shot | 0.15 s click, play when firing with an empty magazine |
 | Player hurt | `sfx/sfx_player_hurt.tres` | SFX | One-shot | 0.35 s thump + non-verbal "oof". Throttle to one every 0.25 s |
+| Fists, swing (miss) | `sfx/sfx_fist_swing.tres` | SFX | One-shot | 0.2 s whoosh on every punch |
+| Fists, hit | `sfx/sfx_fist_punch.tres` | SFX | One-shot | 0.25 s thud + slap, on impact (play with the swing) |
 | Button press | `ui/ui_click.tres` | UI | One-shot | Chunky metal tick + square blip |
 | Focus / hover | `ui/ui_focus.tres` | UI | One-shot | Quiet tick, also on controller focus change |
 | Back / cancel | `ui/ui_back.tres` | UI | One-shot | Two descending blips |
@@ -93,6 +96,7 @@ Integration notes:
 | Phone vibration | `ui/ui_phone_vibrate.tres` | UI | One-shot | Two buzzes; pair with `sfx_order_notify` for new customer messages |
 
 Integration notes:
+- Weapon sound mapping in `weapons.tres`: `wpn_fists` uses `sfx_fist_swing` (+ `sfx_fist_punch` on hit), `wpn_pistol` uses `sfx_pistol_shot`, `wpn_shotgun` uses `sfx_shotgun_shot` (once per shot, not per pellet), `wpn_smg` uses `sfx_smg_shot`. `sfx_reload`, `sfx_dry_fire` and `sfx_player_hurt` are shared.
 - Weapon shots: `AudioStreamPlayer2D` on the shooter with `max_distance = 1200` (gunfire must be heard off-screen). Use `play_varied` with pitch ±6 % and volume ±1.5 dB. For the SMG, a pool of 3 players per weapon so rounds overlap instead of cutting each other.
 - NPC/police shots use the same files; the player's own shots can be non-positional at -2 dB so they never pan.
 - Player hurt, reload and dry fire are non-positional (`AudioStreamPlayer`) on the player.

@@ -482,6 +482,37 @@ def gen_player_hurt() -> list[float]:
     return apply_fade(normalize(out, 0.85), 1, 30)
 
 
+def gen_fist_swing() -> list[float]:
+    """Fist swing (miss): short airy whoosh, band-swept noise (0.2 s)."""
+    rng = random.Random(240)
+    n = int(SAMPLE_RATE * 0.2)
+    out = [0.0] * n
+    y1 = y2 = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        env = math.sin(math.pi * t / 0.2) ** 2
+        x = rng.uniform(-1, 1)
+        cut = 600 + 2400 * (t / 0.2)
+        a = TWO_PI * cut / SAMPLE_RATE
+        y1 += a * (x - y1)
+        y2 += a * (y1 - y2)
+        out[i] = (y1 - y2) * env
+    return apply_fade(normalize(out, 0.55), 1, 15)
+
+
+def gen_fist_punch() -> list[float]:
+    """Fist hit: low body thud + slap transient (0.25 s)."""
+    rng = random.Random(241)
+    n = int(SAMPLE_RATE * 0.25)
+    slap = _noise_burst(rng, n, 0.008, 4500)
+    out = [0.0] * n
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        f = 95 * (1.0 + 0.8 * math.exp(-t / 0.015))
+        out[i] = math.tanh(1.5 * (math.sin(TWO_PI * f * t) * math.exp(-t / 0.05) + 0.9 * slap[i]))
+    return apply_fade(normalize(out, 0.9), 0.5, 25)
+
+
 # ---------------------------------------------------------------------------
 # Sprint 2: arcade UI (Metal Slug 2 style HUD)
 # ---------------------------------------------------------------------------
@@ -572,6 +603,26 @@ def gen_phone_vibrate() -> list[float]:
     return apply_fade(normalize(lowpass_1pole(out, 2500), 0.6), 1, 20)
 
 
+def gen_car_horn() -> list[float]:
+    """Car horn: classic two-note dual horn (F#4 + A#4), buzzy, 0.45 s. Hold = retrigger."""
+    n = int(SAMPLE_RATE * 0.45)
+    out = [0.0] * n
+    p1 = p2 = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        wob = 1.0 + 0.004 * math.sin(TWO_PI * 6 * t)
+        p1 += TWO_PI * 370.0 * wob / SAMPLE_RATE
+        p2 += TWO_PI * 466.0 * wob / SAMPLE_RATE
+        v = 0.0
+        for h in range(1, 10):
+            w = 1.0 / h
+            v += w * (math.sin(h * p1) + 0.85 * math.sin(h * p2))
+        env = min(1.0, t / 0.012) * min(1.0, (0.45 - t) / 0.04)
+        out[i] = math.tanh(1.6 * v * 0.4) * env
+    out = lowpass_1pole(out, 3500)
+    return apply_fade(normalize(out, 0.8), 1, 10)
+
+
 def floats_to_pcm16_bytes(samples: list[float]) -> bytes:
     ints = [int(clamp(s) * 32767.0) for s in samples]
     return struct.pack(f"<{len(ints)}h", *ints)
@@ -635,6 +686,9 @@ def main() -> None:
         ("sfx_reload", gen_reload, False),
         ("sfx_dry_fire", gen_dry_fire, False),
         ("sfx_player_hurt", gen_player_hurt, False),
+        ("sfx_fist_swing", gen_fist_swing, False),
+        ("sfx_fist_punch", gen_fist_punch, False),
+        ("sfx_car_horn", gen_car_horn, False),
         # Sprint 2: arcade UI
         ("ui_click", gen_ui_click, False),
         ("ui_focus", gen_ui_focus, False),
