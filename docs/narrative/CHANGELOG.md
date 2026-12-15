@@ -2,6 +2,12 @@
 
 > **Status:** v0.5 draft — pending Homolander review
 
+## 2026-12-15 — v0.5.1 (end-of-day consolidation)
+- **No further changes today:** after the morning review (58f7fd7, 8872d58) there were no new commits to docs/narrative/ or docs/design/, and no new narrative decisions from Homolander.
+- **Not yet reviewed by the Game Designer:** P-38..P-42, RE-34..RE-39 and SQ-P12..SQ-P16.
+- **Next narrative pass (review §5, part 2):** neutral Courier and ≤ 2-line headlines (§5.2), Bertie's hidden story flag (§5.3), Pawn & Pals / gun-licence gag (§5.6), RE-22/RE-28 text-only (§5.7), DEMOCRACY_NARRATIVE rebalance (§5.8), arrest penalties in mission text (§5.9).
+- **Still open for Homolander:** Q1 mascot intensity, Q2 Paperwork vs Fraud, Q3 tone of Bertie's betrayal, Q4 Premium Pink.
+
 ## 2026-12-15 — v0.5 (morning review: design review v1.0 applied, part 1; 15 Dec trends)
 - **Design docs:** no changes to docs/design/ since the v0.2.0 merge (8cfcae0). New code in v0.2.0 (combat, shops/market, traffic, save/load, pixel UI) matches the design docs; nothing in docs/narrative/ contradicts it.
 - **Debt deadline (review §5.1, P-11, C3):** Act 0 / M0 renamed **"Five Days"**; due at the end of in-game day 5, one grace extension (+2 days, +500 WKC) with a new Bertie line, and the final **"The Estuary"** card text with "Reload day 5" (STORY_BIBLE §4, §5, §7, §12; QUESTS M0).
