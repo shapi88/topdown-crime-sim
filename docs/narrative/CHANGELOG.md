@@ -4,7 +4,7 @@
 
 ## 2026-12-15 — v0.5 (morning review: design review v1.0 applied, part 1; 15 Dec trends)
 - **Design docs:** no changes to docs/design/ since the v0.2.0 merge (8cfcae0). New code in v0.2.0 (combat, shops/market, traffic, save/load, pixel UI) matches the design docs; nothing in docs/narrative/ contradicts it.
-- **Debt deadline (review §5.1, P-11, C3):** Act 0 / M0 renamed **"Five Days"**; due at the end of in-game day 5, one grace extension (+2 days, +500 WKC) with a new Bertie line, and the final **"The Estuary"** card text with "Reload day 5" (STORY_BIBLE §6, §10, §12; QUESTS M0).
+- **Debt deadline (review §5.1, P-11, C3):** Act 0 / M0 renamed **"Five Days"**; due at the end of in-game day 5, one grace extension (+2 days, +500 WKC) with a new Bertie line, and the final **"The Estuary"** card text with "Reload day 5" (STORY_BIBLE §4, §5, §7, §12; QUESTS M0).
 - **Dock & Go without fuel (§5.4, P-30):** CITY §6.5 and §6.10 now show repair (80 WKC), patrol coffee (20 WKC) and night customers; pumps are decorative ("Fuel Temporarily Paused Pending Consultation"). RE-31 renamed "Repair Price Parade".
 - **Fire Hall yard (§5.5, P-31):** cool-down spot (Wanted cool-down ×1.5 out of line of sight) in QUESTS CB-1 and CITY, replacing Heat −5.
 - **Rejected proposals applied (§5.7):** SQ-M5 has no stipend (P-10); A2-4 and MG-1 use a flat Slim/Padded choice instead of the page-count mini-game (P-21); SQ-P9 is a dialogue choice (P-28).

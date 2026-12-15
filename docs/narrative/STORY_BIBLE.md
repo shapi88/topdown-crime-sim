@@ -140,7 +140,7 @@ Every week, a parade crosses Station Avenue. Each float is a **pilot programme**
 | **4** | **The State** | Vector of corruption | Whole city | post-MVP (Phase 4.4) | Tier 4, Beacon Group (M5), betrayal, Public Hearing, endings | Reckoning: the city he rigged is the city he lives in |
 
 ### Act 0 — Five Days (MVP)
-Victor, ex-customs broker, is fired after a container of "chemicals" vanishes from the South Quay. His signature is on the clearance form. Uncle Bertie Bonds lends him money for legal fees and "a quiet disappearance" (2,500 WKC), then gives him the key to **Warehouse 4B** and five days. *(Debt due at the end of in-game day 5 = real minute 40, GDD §3. One grace extension: +2 in-game days and +500 WKC, SYSTEM_ECONOMY_MARKET §9. A second miss shows "The Estuary" card, §10. Resolves C3.)*
+Victor, ex-customs broker, is fired after a container of "chemicals" vanishes from the South Quay. His signature is on the clearance form. Uncle Bertie Bonds lends him money for legal fees and "a quiet disappearance" (2,500 WKC), then gives him the key to **Warehouse 4B** and five days. *(Debt due at the end of in-game day 5 = real minute 40, GDD §3. One grace extension: +2 in-game days and +500 WKC, SYSTEM_ECONOMY_MARKET §9. A second miss shows "The Estuary" card, §7. Resolves C3.)*
 
 Grace line (Bertie, on the phone, day 5 at midnight): *"I'm not a monster, Victor. I'm a lender. Two more days. The extra five hundred is for my disappointment."*
 

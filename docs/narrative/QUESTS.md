@@ -29,7 +29,7 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 - **Objective:** Read the ultimatum, take the key to Warehouse 4B and the Junker sedan. No gameplay beyond walking to the hideout.
 - **Mechanics used:** Intro text; spawn at Warehouse 4B with 150 WKC and the Junker (GDD §3.4, §5.3).
 - **Reward / effect (WKC, Heat, Exposure):** Starting 150 WKC. No Heat. No Exposure.
-- **Story beat / consequence:** Introduces the 2,500 WKC debt and the ultimatum: due at the end of in-game day 5 (GDD §3). If missed, Bertie grants one extension (+2 days, debt 3,000 WKC, SYSTEM_ECONOMY_MARKET §9); a second miss shows "The Estuary" card (STORY_BIBLE §10). Bertie, deadpan, under a banner of Lumi the Lighthouse: "You'll sign nothing. You've already signed enough." **Seed B1:** a framed photo on the tavern wall with a cropped-out handshake.
+- **Story beat / consequence:** Introduces the 2,500 WKC debt and the ultimatum: due at the end of in-game day 5 (GDD §3). If missed, Bertie grants one extension (+2 days, debt 3,000 WKC, SYSTEM_ECONOMY_MARKET §9); a second miss shows "The Estuary" card (STORY_BIBLE §7). Bertie, deadpan, under a banner of Lumi the Lighthouse: "You'll sign nothing. You've already signed enough." **Seed B1:** a framed photo on the tavern wall with a cropped-out handshake.
 
 #### M1 — First Batch (GDD M1)
 - **Scope:** MVP (Old Docks)
