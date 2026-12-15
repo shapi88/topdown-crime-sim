@@ -1,6 +1,18 @@
 # Narrative Change Log
 
-> **Status:** v0.4 draft — pending Homolander review
+> **Status:** v0.5 draft — pending Homolander review
+
+## 2026-12-15 — v0.5 (morning review: design review v1.0 applied, part 1; 15 Dec trends)
+- **Design docs:** no changes to docs/design/ since the v0.2.0 merge (8cfcae0). New code in v0.2.0 (combat, shops/market, traffic, save/load, pixel UI) matches the design docs; nothing in docs/narrative/ contradicts it.
+- **Debt deadline (review §5.1, P-11, C3):** Act 0 / M0 renamed **"Five Days"**; due at the end of in-game day 5, one grace extension (+2 days, +500 WKC) with a new Bertie line, and the final **"The Estuary"** card text with "Reload day 5" (STORY_BIBLE §6, §10, §12; QUESTS M0).
+- **Dock & Go without fuel (§5.4, P-30):** CITY §6.5 and §6.10 now show repair (80 WKC), patrol coffee (20 WKC) and night customers; pumps are decorative ("Fuel Temporarily Paused Pending Consultation"). RE-31 renamed "Repair Price Parade".
+- **Fire Hall yard (§5.5, P-31):** cool-down spot (Wanted cool-down ×1.5 out of line of sight) in QUESTS CB-1 and CITY, replacing Heat −5.
+- **Rejected proposals applied (§5.7):** SQ-M5 has no stipend (P-10); A2-4 and MG-1 use a flat Slim/Padded choice instead of the page-count mini-game (P-21); SQ-P9 is a dialogue choice (P-28).
+- **QUESTS §7:** marked C1–C18 as resolved (history only). §6 points to the review verdicts.
+- **15 Dec trends:** SQ-P15 The Diversified Trust of One, SQ-P16 Five Times the Rent (satire aimed at the councillor and the scheme, never the residents); RE-37 Sticker Recall, RE-38 One-Twelfth Mode (MVP), RE-39 The Blank Form Audit; proposals P-41 Green Sticker and P-42 One-Twelfth Mode. Counts: 39 events (18 MVP).
+- **Left out of the briefing:** the stadium mass trial (too close to a real country's incarceration policy) and the compliance-officer upgrade (waits for Homolander's Q2 Paperwork vs Fraud).
+- **Still pending from review §5:** headline length / neutral Courier (§5.2), Bertie's hidden story flag (§5.3), Pawn & Pals and the gun-licence gag (§5.6), RE-22/RE-28 text-only (§5.7, P-19), DEMOCRACY_NARRATIVE rebalance (§5.8), arrest penalties in mission text (§5.9).
+- **Still open for Homolander:** Q1 mascot intensity, Q2 Paperwork vs Fraud, Q3 tone of Bertie's betrayal, Q4 Premium Pink.
 
 ## 2026-12-14 — v0.4.1 (end-of-day consolidation)
 - **Design review landed on main:** the Game Designer's [docs/design/NARRATIVE_REVIEW_v0.2.md](../design/NARRATIVE_REVIEW_v0.2.md) v1.0 arrived with the release/v0.2.0 merge (commit 8cfcae0, after this morning's review). Verdicts: P-01..P-37 → 4 accept, 12 accept with changes, 16 defer, 4 reject (P-10, P-19, P-21, P-28), 1 void (P-16); D-01..D-24 → 6 accept, 9 accept with changes, 8 defer, 1 reject (D-21 local election).

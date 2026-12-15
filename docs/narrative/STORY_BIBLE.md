@@ -76,7 +76,7 @@ Institutions, hypocrisy, opportunism, bureaucracy, jargon and box-ticking. The j
 - **Lumi the Lighthouse** (city mascot, from a loudspeaker): "Remember, citizens: if you see something, say something, and then fill in Form 12-B!"
 - **Commissioner Percy Pressley:** "Crime is down forty per cent! We simply stopped counting it on Tuesdays."
 - **Victor:** "I sell exactly what it says on the bag. In this city, that makes me a whistleblower."
-- **Uncle Bertie Bonds:** "The loan is due in seven days. The grant you applied for will be reviewed in seven years. Guess which one I trust more."
+- **Uncle Bertie Bonds:** "The loan is due in five days. The grant you applied for will be reviewed in five years. Guess which one I trust more."
 - **Director Cecily Haloway:** "We do not have problems. We have *opportunities for stakeholder alignment*."
 - **Gary Stakeholder** (MOVE manager, ordering at midnight): "It's not a purchase, it's a pilot of a purchase."
 
@@ -133,14 +133,16 @@ Every week, a parade crosses Station Avenue. Each float is a **pilot programme**
 
 | Act | Name | Player role | Setting | Scope | Mechanics focus | Emotional turn |
 | :---: | --- | --- | --- | :---: | --- | --- |
-| **0** | **Seven Days (prologue)** | Scapegoat | The Crooked Anchor, Warehouse 4B | MVP | Intro text, key, ultimatum | Fall from grace |
+| **0** | **Five Days (prologue)** | Scapegoat | The Crooked Anchor, Warehouse 4B | MVP | Intro text, key, ultimatum | Fall from grace |
 | **1** | **The Dealer** | Street dealer | Old Docks | **MVP** | Core loop, Heat, Syndicate reputation, debt | Survival → "Dockmaster" |
 | **2** | **The Fixer** | Street boss / launderer | Downtown + Old Docks | post-MVP (Phase 4.1–4.2) | Tier 1–2, fronts, M1–M2 media, Exposure, Paperwork vs Fraud | Discovers that the *paperwork* is the real market |
 | **3** | **The Lobbyist** | Political player | Assembly Hill, The Cinders, Beacon Heights | post-MVP (Phase 4.3) | Tier 3, laws, documents scheme, M3–M4 media, The Chains arc | Chooses what kind of power to build |
 | **4** | **The State** | Vector of corruption | Whole city | post-MVP (Phase 4.4) | Tier 4, Beacon Group (M5), betrayal, Public Hearing, endings | Reckoning: the city he rigged is the city he lives in |
 
-### Act 0 — Seven Days (MVP)
-Victor, ex-customs broker, is fired after a container of "chemicals" vanishes from the South Quay. His signature is on the clearance form. Uncle Bertie Bonds lends him money for legal fees and "a quiet disappearance" (2,500 WKC), then gives him the key to **Warehouse 4B** and seven days. *(7 in-game days = 56 real minutes; see GDD contradiction C3 in QUESTS.md §7: the ultimatum should be soft.)*
+### Act 0 — Five Days (MVP)
+Victor, ex-customs broker, is fired after a container of "chemicals" vanishes from the South Quay. His signature is on the clearance form. Uncle Bertie Bonds lends him money for legal fees and "a quiet disappearance" (2,500 WKC), then gives him the key to **Warehouse 4B** and five days. *(Debt due at the end of in-game day 5 = real minute 40, GDD §3. One grace extension: +2 in-game days and +500 WKC, SYSTEM_ECONOMY_MARKET §9. A second miss shows "The Estuary" card, §10. Resolves C3.)*
+
+Grace line (Bertie, on the phone, day 5 at midnight): *"I'm not a monster, Victor. I'm a lender. Two more days. The extra five hundred is for my disappointment."*
 
 ### Act 1 — The Dealer (MVP; Old Docks)
 Victor learns the docks as a seller: supply from the Dock Supplier, production in Warehouse 4B, deliveries to the Workers' Quarter, escapes from the Harbor Police (HPD), pressure from The Rust Crew (Ratchet's "corner tax"), and Foreman Rudy Rigg's Syndicate access. Satire is **ambient and cartoonish** here: mascots on banners, a parade crossing Station Avenue, signs, newspaper headlines and side quests. The big idea is planted but not explained.
@@ -318,7 +320,7 @@ Tier 4: minister, immunity, rigged public contracts, operations against rivals, 
 | Ending | Condition | Result |
 | --- | --- | --- |
 | **Dockmaster** (default) | Debt paid, Syndicate reputation ≥ 20 (M4) | "Dockmaster" status; the envelope from the Downtown Cartel; hook to Downtown. |
-| **The Estuary** (soft fail) | Ultimatum not met / repeated BUSTED | PROPOSAL — needs Game Designer approval: non-graphic game-over card ("Victor's cheque bounced."), restart from last save. |
+| **The Estuary** (soft fail) | Second missed debt deadline (after the one grace extension) | Accepted with changes (NARRATIVE_REVIEW_v0.2, P-11): non-graphic card, then an offer to reload the day-5 autosave. Card text: *"THE ESTUARY. Victor's cheque bounced. So did Victor's reputation. Uncle Bertie sold the debt to a nicer man with a worse boat. Nobody saw Victor in Old Docks again, which the Fair Tide Plan counted as 'one fewer person in housing need'."* Button: **"Reload day 5"**. |
 
 ### 7.2 Full-game endings and Director Haloway's fate
 At the end of Act 4, the **Public Hearing** (televised) lets the player decide **Director Cecily Haloway's fate**. This choice is combined with the existing endings in SYSTEM_INFLUENCE §5.3 and does not replace their conditions.
@@ -516,7 +518,7 @@ At the end of Act 4, the **Public Hearing** (televised) lets the player decide *
 | Character | Marta Vilar-Sousa | **Mandy Teleprompt** |
 | Character | Zé Lopes | **Joe Morningside** |
 | Character | Dona Ermelinda (trends briefing) | **Ethel Stampwell** |
-| Mission | Sete Dias / O Dealer / O Fixer / O Lobista / O Estado | **Seven Days / The Dealer / The Fixer / The Lobbyist / The State** |
+| Mission | Sete Dias / O Dealer / O Fixer / O Lobista / O Estado | **Five Days (first draft: Seven Days) / The Dealer / The Fixer / The Lobbyist / The State** |
 | Mission | Doze Carimbos | **The Stamp (SQ-M3)** |
 | Mission | O Envelope | **The Envelope** |
 | Proposal | P-16 (in-world Portuguese names for English-labelled entities) | **REVERSED: the rule is now English everywhere (see §12)** |

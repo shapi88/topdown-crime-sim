@@ -10,7 +10,7 @@
 
 ## 1. Overview
 
-- **36 events**: 17 for the MVP (Old Docks) and 19 post-MVP. Democracy-linked events (elections, polls, coalitions) are in [DEMOCRACY_NARRATIVE.md](./DEMOCRACY_NARRATIVE.md) §9 (DE-01 to DE-12).
+- **39 events**: 18 for the MVP (Old Docks) and 21 post-MVP. Democracy-linked events (elections, polls, coalitions) are in [DEMOCRACY_NARRATIVE.md](./DEMOCRACY_NARRATIVE.md) §9 (DE-01 to DE-12).
 - **Satire-linked events:** RE-01, RE-02, RE-03, RE-04, RE-05, RE-06, RE-07, RE-08, RE-09, RE-12, RE-13, RE-14, RE-15, RE-16, RE-18, RE-21, RE-22, RE-23, RE-24, RE-25, RE-26, RE-27, RE-28, RE-29, RE-30, RE-31, RE-32, RE-33, RE-34, RE-35, RE-36.
 - **Trend-derived events** (from the 13 Dec briefing, fictional parodies): RE-21 (grant audit), RE-22 and RE-28 (truth regulator), RE-23 (commission), RE-24 (ambulance consequence), RE-25 (record seizure), RE-26 (shelter fund), RE-27 (drug-checking campaign). From the 14 Dec briefing: RE-34 (messaging-app outage), RE-35 (crowd barriers instead of housing), RE-36 (transparency files).
 - **Tone B:** events are loud and cartoonish (parades, mascots, ribbon-cuttings) with consequences that are real. The Chains (RE-20) is the only exception: serious, text-only.
@@ -52,12 +52,15 @@
 | RE-28 | Complaint to the Truth Regulator | post-MVP | yes |
 | RE-29 | Parade of Pilots | MVP | yes |
 | RE-30 | Fire Drill Day | MVP | yes |
-| RE-31 | Fuel Price Parade | MVP | yes |
+| RE-31 | Repair Price Parade | MVP | yes |
 | RE-32 | Party Row Poster War | MVP | yes |
 | RE-33 | Mandatory Safety Briefing | post-MVP | yes |
 | RE-34 | Chatter Is Down | MVP | yes |
 | RE-35 | Fence Season | MVP | yes |
 | RE-36 | The Transparency Files | post-MVP | yes |
+| RE-37 | Sticker Recall | post-MVP | yes |
+| RE-38 | One-Twelfth Mode | MVP | yes |
+| RE-39 | The Blank Form Audit | post-MVP | yes |
 
 ---
 
@@ -273,11 +276,11 @@
 - **Flavour line (in-game):** Banner: "Fire Safety Drill: Please Evacuate the Concept of Fire."
 - **Notes / PROPOSAL:** PROPOSAL — road block and patrol modifiers (event scheduler P-04); placeholder: +20% patrols on Central Street, +10% orders at the Square.
 
-### RE-31 — Fuel Price Parade
+### RE-31 — Repair Price Parade
 - **Scope:** MVP · **satire-linked**
 - **Trigger:** Random morning at the Dock & Go gas station; 10% chance per day.
-- **Effect on systems:** Pete Pumper raises the price board with an "Inclusion Levy"; a small parade of angry mascots forms. Patrols come to calm things down; stock in the area is easier to hide among the crowd.
-- **Flavour line (in-game):** Price board: "2 WKC per litre + 1 WKC Inclusion Levy + 1 WKC Levy Explanation Fee."
+- **Effect on systems:** Pete Pumper adds an "Inclusion Levy" to the repair and coffee board (there is no fuel in the game, P-30); a small parade of angry mascots forms. Patrols come to calm things down; stock in the area is easier to hide among the crowd.
+- **Flavour line (in-game):** Price board: "Repair 80 WKC + 1 WKC Inclusion Levy + 1 WKC Levy Explanation Fee. Coffee: still 20."
 - **Notes / PROPOSAL:** PROPOSAL — local patrol attraction; placeholder: +30% patrols at Dock & Go, −10% elsewhere on the east side for 1 in-game hour.
 
 ### RE-32 — Party Row Poster War
@@ -314,3 +317,24 @@
 - **Effect on systems:** The Ministry of Cohesion, Equity and Narrative announces it will publish the grant files of every NGO "on a schedule" (always the week before a vote). A court freezes the release. For one night the box of unredacted files sits in a courthouse van. The player chooses: **steal and auction it** to the highest bidder (a party, the Plural Horizons Foundation or The Mizzle Courier) → WKC, Exposure up; **steal and shred only the pages naming the player's front** → Exposure down, Heat up; **ignore it** → the files leak anyway and one random contact suffers a scandal.
 - **Flavour line (in-game):** Headline: "Government Releases Transparency Files; Court Orders Transparency About Releasing Them."
 - **Notes / PROPOSAL:** Satire hits both sides: the ministry that times leaks for damage and the foundations whose grant books cannot survive daylight. No real agencies or people. Uses existing rules where possible: the ignore branch is a random scandal (SYSTEM_INFLUENCE §4.1, +10 to +25). PROPOSAL placeholders: auction 20,000–40,000 WKC (dirty money) and Exposure +8; shred branch Exposure −5 and Heat +10.
+
+### RE-37 — Sticker Recall
+- **Scope:** post-MVP (needs P-41 Green Sticker) · **satire-linked** (trend 15 Dec: bribes at vehicle-inspection centres)
+- **Trigger:** The player has bought at least one bribed green sticker; 10% chance per in-game day.
+- **Effect on systems:** The inspector who sold the stickers is arrested mid-shift, live on MizzleTV. Every sticker he issued that week is void: those cars count as "hot" at checkpoints again until re-inspected (honestly, or at a new inspector with a higher price).
+- **Flavour line (in-game):** Headline: "Inspector Approved Tank as 'Light Passenger Vehicle'; Tank Owner 'Very Satisfied'."
+- **Notes / PROPOSAL:** Depends on QUESTS §6 P-41. Placeholder: re-inspection bribe +50% for 3 in-game days.
+
+### RE-38 — One-Twelfth Mode
+- **Scope:** MVP (Old Docks; city-wide later) · **satire-linked** (trend 15 Dec: a budget stuck on the head of state's desk; spending by monthly twelfths)
+- **Trigger:** Once per run, after M2; or on a random in-game day after day 3.
+- **Effect on systems:** The city budget is "under review", so public services run at one twelfth: one traffic light in twelve works (the rest blink amber), the bus stops coming, and HPD patrols are reduced for one in-game day — a crime window. The catch: at midnight the budget passes with a "catch-up policing" line and patrols come back doubled for 1 in-game hour.
+- **Flavour line (in-game):** Headline: "City Runs at One Twelfth; Residents Report No Noticeable Difference."
+- **Notes / PROPOSAL:** QUESTS §6 P-42. Placeholder: −50% patrols for one in-game day, then +100% for one in-game hour. Uses existing patrol tuning; no new system.
+
+### RE-39 — The Blank Form Audit
+- **Scope:** post-MVP (Downtown; needs P-06 Impact Grant) · **satire-linked** (trend 15 Dec: grants approved with blank applications)
+- **Trigger:** The player has an approved Impact Grant (A2-4); 15% chance per in-game week.
+- **Effect on systems:** The Inclusive Resilience Fund discovers it approved the player's application with the "impact narrative" box left empty. An auditor arrives. The player chooses (dialogue, no mini-game, per P-21): **fill the box with jargon** (a bribe to the clerk, WKC) → audit passes; **claim the box was "optional"** → 50% the Fund agrees and makes it optional for everyone, 50% Exposure up; **return the money** → Exposure down, grant lost.
+- **Flavour line (in-game):** Headline: "Grant Office Announces Application Form Is Now Optional, Including the Form."
+- **Notes / PROPOSAL:** Placeholders: clerk bribe 800 WKC; Exposure +5 on the failed bluff; Exposure −3 on repayment.

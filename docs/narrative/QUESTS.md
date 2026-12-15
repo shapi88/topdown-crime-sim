@@ -1,8 +1,8 @@
 # Quests — Main Missions and Side Quests
 
-> **Status:** v0.4 draft — pending Homolander review  
-> **Owner:** Narrator (narrative) · **Date:** 2026-12-14  
-> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md) · [trends/2026-12-14.md](./trends/2026-12-14.md)  
+> **Status:** v0.5 draft — pending Homolander review  
+> **Owner:** Narrator (narrative) · **Date:** 2026-12-15  
+> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md) · [trends/2026-12-14.md](./trends/2026-12-14.md) · [trends/2026-12-15.md](./trends/2026-12-15.md) · [NARRATIVE_REVIEW_v0.2.md](../design/NARRATIVE_REVIEW_v0.2.md)  
 > **Language rule (Homolander, 13 Dec 2026):** everything in docs/narrative/ is in English, including names of places, factions, characters and in-world terms. Old names appear only in the rename table (STORY_BIBLE §12). The currency stays **Woke Coin (WKC)**.  
 > **Scope rule:** MVP = Old Docks only. Everything else is marked **post-MVP**. All numbers are placeholders for the Game Designer to tune.
 
@@ -16,20 +16,20 @@ Every mission states **objective**, **location** (district and POI from GDD §6 
 
 Content rules for all quests: no human trafficking gameplay; The Chains content is text-only and off-screen; the player never profits from it; fake documents are fictional financial fraud; the satire targets institutions, hypocrisy, opportunism and bureaucracy and never identity groups; drugs and corruption have story consequences.
 
-Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional parodies with invented names and no allegations about real people: **SQ-M3, A2-4, A2-9, A2-10, A2-11, A2-12, A3-9, SQ-P7 to SQ-P11**. From docs/narrative/trends/2026-12-14.md: **SQ-P12 to SQ-P14**.
+Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional parodies with invented names and no allegations about real people: **SQ-M3, A2-4, A2-9, A2-10, A2-11, A2-12, A3-9, SQ-P7 to SQ-P11**. From docs/narrative/trends/2026-12-14.md: **SQ-P12 to SQ-P14**. From docs/narrative/trends/2026-12-15.md: **SQ-P15, SQ-P16**.
 
 ---
 
 ## 2. MVP — Act 0 and Act 1: The Dealer (Old Docks only)
 
-#### M0 — Seven Days (prologue, non-playable text)
+#### M0 — Five Days (prologue, non-playable text)
 - **Scope:** MVP (Old Docks)
 - **Giver:** Uncle Bertie Bonds
 - **Location:** The Crooked Anchor (north-east of Old Docks)
 - **Objective:** Read the ultimatum, take the key to Warehouse 4B and the Junker sedan. No gameplay beyond walking to the hideout.
 - **Mechanics used:** Intro text; spawn at Warehouse 4B with 150 WKC and the Junker (GDD §3.4, §5.3).
 - **Reward / effect (WKC, Heat, Exposure):** Starting 150 WKC. No Heat. No Exposure.
-- **Story beat / consequence:** Introduces the 2,500 WKC debt and the 7-day ultimatum. Bertie, deadpan, under a banner of Lumi the Lighthouse: "You'll sign nothing. You've already signed enough." **Seed B1:** a framed photo on the tavern wall with a cropped-out handshake.
+- **Story beat / consequence:** Introduces the 2,500 WKC debt and the ultimatum: due at the end of in-game day 5 (GDD §3). If missed, Bertie grants one extension (+2 days, debt 3,000 WKC, SYSTEM_ECONOMY_MARKET §9); a second miss shows "The Estuary" card (STORY_BIBLE §10). Bertie, deadpan, under a banner of Lumi the Lighthouse: "You'll sign nothing. You've already signed enough." **Seed B1:** a framed photo on the tavern wall with a cropped-out handshake.
 
 #### M1 — First Batch (GDD M1)
 - **Scope:** MVP (Old Docks)
@@ -132,10 +132,10 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 - **Giver:** MOVE facilitator at the Square
 - **Location:** Square
 - **Objective:** Attend a 3-minute consultation panel (talk to the facilitator, answer the questions with the "approved vocabulary").
-- **Mechanics used:** Dialogue minigame (choose the correct jargon).
-- **Reward / effect (WKC, Heat, Exposure):** Participation stipend (placeholder 40 WKC) and a "clearance sticker" flavour item. Heat +0; Exposure 0.
+- **Mechanics used:** Dialogue choices (choose the correct jargon); no new system.
+- **Reward / effect (WKC, Heat, Exposure):** No WKC (the participation stipend was rejected, NARRATIVE_REVIEW_v0.2 P-10). A "clearance sticker" flavour item and a rumour: the facilitator mentions which corner the HPD will "consult" tomorrow. Heat +0; Exposure 0.
 - **Story beat / consequence:** Everybody agrees; the bench will be teal. Results in 2031. Sally the Seal gives a thumbs-up.
-- **PROPOSAL — needs Game Designer approval:** Dialogue minigame, small WKC income source, sticker item.
+- **PROPOSAL — needs Game Designer approval:** sticker flavour item only (no income, no mini-game).
 
 ## 3b. Story mission givers and their first chains (v0.3)
 
@@ -269,7 +269,7 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 - **Scope:** MVP (Old Docks) · **Location:** Chandlery / Garage → Old Docks Fire Hall
 - **Objective:** Buy a pump valve (60 WKC) and deliver it to the Fire Hall before dusk.
 - **Mechanics used:** Timed delivery; WKC cost.
-- **Reward / effect (WKC, Heat, Exposure):** Captain pays 100 WKC; the Fire Hall yard becomes a hiding spot: Heat −5 when hiding in it (PROPOSAL).
+- **Reward / effect (WKC, Heat, Exposure):** Captain pays 100 WKC; the Fire Hall yard becomes a cool-down spot: standing in the yard out of police line of sight makes the Wanted cool-down run ×1.5 (SYSTEM_ECONOMY_MARKET, Sprint 2; replaces the old Heat −5 idea, P-31).
 - **Story beat / consequence:** The truck has a trophy for "Fire Safety Excellence" and no water.
 - **PROPOSAL — needs Game Designer approval:** Hiding-spot Heat reduction (needs approval).
 
@@ -323,7 +323,7 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 ##### MG-1 — Boats That Do Not Float
 - **Scope:** post-MVP · **Location:** MOVE Tower front desk
 - **Objective:** Apply to the Fund for Innovation in Boats That Do Not Float with a padded application (see A2-4).
-- **Mechanics used:** Page-count Impact Grant (P-21).
+- **Mechanics used:** Impact Grant as a flat choice (P-06; the page-count mini-game P-21 was rejected).
 - **Reward / effect (WKC, Heat, Exposure):** See A2-4 (fee 2,000 WKC; payout 40 WKC/page; Exposure +3).
 - **Story beat / consequence:** The fund's mascot is a boat made of paper.
 
@@ -455,10 +455,10 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 - **Giver:** Dr. Mathilda Grantham
 - **Location:** Downtown — MOVE Tower front desk / Fine Foam
 - **Objective:** Apply to the **Fund for Innovation in Boats That Do Not Float** for the laundromat. Funding depends on **how many pages of PDF** the application has, not on its purpose. Gary Stakeholder, the Impact Director, measures the impact of the fund in Impact Reports.
-- **Mechanics used:** New: Grant Applications on front businesses with a page-count mini-game.
-- **Reward / effect (WKC, Heat, Exposure):** Placeholder: fee 2,000 WKC; each padded page costs 20 WKC and pays 40 WKC (cap 200 pages); 2 in-game days of processing; payout clean (laundered); Exposure +3. A random audit may follow (RE-21).
+- **Mechanics used:** New: Grant Applications on front businesses (P-06) as a flat choice — "Slim" or "Padded" application. The page count is flavour text only (the mini-game P-21 was rejected).
+- **Reward / effect (WKC, Heat, Exposure):** Placeholder: fee 2,000 WKC; Slim application pays 2,500 WKC; Padded costs 2,000 WKC more and pays 6,000 WKC with Exposure +2 extra ("200 pages, 3 of them about boats"); 2 in-game days of processing; payout clean (laundered); Exposure +3. A random audit may follow (RE-21).
 - **Story beat / consequence:** Mathilda: "A product has customers. A grant has only applicants." The boat on the poster has an anchor made of paper.
-- **PROPOSAL — needs Game Designer approval:** Grant Applications mechanic with page count (§6 P-06 / P-21); all numbers are placeholders.
+- **PROPOSAL — needs Game Designer approval:** Grant Applications mechanic as a flat choice (§6 P-06); all numbers are placeholders.
 
 #### A2-5 — Unfiltered
 - **Scope:** post-MVP (Phase 4.2)
@@ -778,10 +778,10 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 - **Giver:** Iris Steadfast
 - **Location:** Downtown — Citizen Service Centre (the Penthouse)
 - **Objective:** City Hall bought a penthouse as a "Citizen Service Centre". Find who ordered it by recovering the hidden "technical sheet" (authors, dates, file properties).
-- **Mechanics used:** New: a small investigation mini-game (document properties).
+- **Mechanics used:** Dialogue choice (P-28 accepted as a choice, not a mini-game): ask the City Hall archivist, the printer repairman or the interior designer; each path names a different suspect.
 - **Reward / effect (WKC, Heat, Exposure):** Exposure −5 if the player sells the answer to Iris; or +10,000 WKC if sold to a rival councillor. Exposure +3.
 - **Story beat / consequence:** Headline: "City Hall Explains the Penthouse Is Accessible Only by Citizens Who Can Afford the Penthouse."
-- **PROPOSAL — needs Game Designer approval:** Investigation mini-game (§6 P-28).
+- **PROPOSAL — needs Game Designer approval:** none beyond dialogue choices (§6 P-28, as reviewed).
 
 #### SQ-P10 — The Mizzle Oracle
 - **Scope:** post-MVP
@@ -832,7 +832,29 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 - **Story beat / consequence:** The Cartel's other jobs (intimidation, break-ins) happen **off screen** and appear only as text in the job list, which the player cannot accept. Headline after either choice: "Delivery App Rated 4.9 Stars Turns Out to Be a Criminal Organisation; Users Praise Punctuality." Ratchet's arc gets a quiet payoff: he is the only courier who ever rated the app one star.
 - **PROPOSAL — needs Game Designer approval:** none beyond existing systems; numbers are placeholders.
 
+#### SQ-P15 — The Diversified Trust of One
+- **Scope:** post-MVP (Assembly Hill)
+- **Giver:** Deputy Percival Holdings (a Tier 2 contact)
+- **Location:** Assembly Hill — the members' tea room, then a notary booth in Downtown
+- **Objective:** The new Assembly ethics law bars deputies from buying shares in single companies but exempts "diversified trusts". Holdings is about to vote a harbour contract to Brightwater Works and wants shares in it. Set up a "diversified trust" whose only holding is Brightwater Works, by bribing the notary (dialogue choice) and filing it the day before the vote.
+- **Mechanics used:** Influence Network bribe (SYSTEM_INFLUENCE); Exposure; dialogue choice. No new system.
+- **Reward / effect (WKC, Heat, Exposure):** Placeholder: +4,000 WKC fee from Holdings and his vote counts as bought once (Party Capture +5 for his party). Exposure +4. If The Mizzle Courier is not player-owned, 30% chance the trust leaks: Exposure +8 more and Holdings becomes unavailable for 7 in-game days.
+- **Story beat / consequence:** Headline: "Ethics Law Passed Unanimously by Those It Exempts." The trust's brochure lists its strategy as "focused diversification".
+- **PROPOSAL — needs Game Designer approval:** numbers only (placeholders). Trend source: docs/narrative/trends/2026-12-15.md item 6; fictional, no real people.
+
+#### SQ-P16 — Five Times the Rent
+- **Scope:** post-MVP (Downtown)
+- **Giver:** Iris Steadfast (The Mizzle Courier), or the player's own media outlet once owned
+- **Location:** Downtown — City Hall housing desk, then a bunk-bed block owned through a shell company
+- **Objective:** Councillor Rex Overbunk denounces "slumlords" in the Assembly by day and, through a shell company, bills the city's supported-housing scheme five times market rent for flats with no support at all. Get proof: the invoices at the housing desk and the empty "support office" (a locked cupboard with a poster). The residents are never photographed and never the joke. Then choose: **sell the story** or **blackmail Overbunk** for a cut of the rent.
+- **Mechanics used:** Exposure; Media Control (if the player owns an outlet); Influence Network (Overbunk as a Tier 2 contact if blackmailed).
+- **Reward / effect (WKC, Heat, Exposure):** Placeholder. Sell: +3,000 WKC and Exposure −5 (the city talks about someone else for a week). Blackmail: +500 WKC per in-game week while Overbunk stays in office, Exposure +3, and the scheme keeps running.
+- **Story beat / consequence:** If sold, the city audits the scheme and the residents get the support they were billed for; Overbunk opens a "listening tour". If blackmailed, the money flows, and later the scandal surfaces with the player's name on a payment (Exposure +10 in the last act). Headline (sold): "Councillor Against Slumlords Found to Be Very Experienced With Slumlords."
+- **PROPOSAL — needs Game Designer approval:** numbers only. Trend source: trends/2026-12-15.md item 4; fictional parody, satire aimed at the politician and the scheme, not the residents.
+
 ## 6. Mechanic proposals — PROPOSAL, needs Game Designer approval
+
+> Verdicts for P-01..P-37 are in [NARRATIVE_REVIEW_v0.2.md](../design/NARRATIVE_REVIEW_v0.2.md) §2. Rejected: P-10, P-19, P-21, P-28 (as mini-games); quests above now follow those verdicts. P-38 onwards are not yet reviewed.
 
 | # | Proposal | Why | Systems touched |
 | --- | --- | --- | --- |
@@ -876,6 +898,8 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 | P-38 | **Contract slicing and hidden Auditor Suspicion counter (post-MVP)** | SQ-P12: split a contract under the audit threshold; each slice adds Suspicion; a journalist NPC who "adds them up" turns it into an Exposure spike. Extends P-17. | Influence, Exposure |
 | P-39 | **Pager fallback for orders (MVP)** | RE-34: when the phone app is down, a slower pager channel keeps the loop alive and gives the existing HUD pager a role. | Orders, UI |
 | P-40 | **"The WKC Wheel" loading screen (UI only)** | Tone: the player's runners spin a hamster wheel that mints Woke Coin into a councillor's beanbag in a "Sustainability Hub"; the only upgrade is a Hamster Wellbeing Certificate that adds paperwork and no speed. No mechanical effect. | UI only |
+| P-41 | **Green Sticker (vehicle inspection bribe)** | Trend 15 Dec: a stolen or chase-flagged car stays "hot" at HPD checkpoints until it gets a green inspection sticker; Dock & Go's repair desk can sell one "no questions asked". Ties car theft, checkpoints and corruption satire into one loop. Post-MVP unless the GD wants it with Sprint 2 repair. | Vehicles, Heat |
+| P-42 | **"One-Twelfth Mode" city event** | RE-38: while the city budget is stuck, patrols and traffic lights run at reduced capacity for one in-game day (a crime window), with a catch at the end. Uses existing patrol-count tuning. | Heat, events |
 
 ### 6.1 P-17 Paperwork vs Fraud — detail (proposed system)
 
@@ -892,6 +916,8 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 ---
 
 ## 7. GDD / SYSTEM_INFLUENCE contradictions and gaps found (Narrator, v0.2)
+
+> **Status (15 Dec 2026):** all of C1–C18 are **resolved** in the design docs (GDD v0.3, SYSTEM_INFLUENCE v0.3, SYSTEM_ECONOMY_MARKET, SYSTEM_DEMOCRACY; see NARRATIVE_REVIEW_v0.2 §4). The table is kept as history. The design docs win where this table disagrees.
 
 | # | Topic | Finding |
 | --- | --- | --- |

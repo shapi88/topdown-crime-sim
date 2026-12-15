@@ -287,7 +287,7 @@ South-west corner of Port Mizzle. Water on the whole south edge (southern edge o
 ### 6.2 Fire stations
 | Building | District | Scope | Position / footprint | Landmark look | Mascot / signage gags | Controlled by | Gameplay role |
 | --- | --- | :---: | --- | --- | --- | --- | --- |
-| **Old Docks Fire Hall** | Old Docks | **MVP** (ambient + Captain Chip Burnside's chain) | North-centre-east, tiles (36–42, 12–18), ~7×7 | Red-brick hall with two garage doors and a hose-drying tower; one fire truck outside | The truck has no water pressure and a banner "Fire Safety Certified (Pressure Pending)"; a mascot **Sparky the Safety Salamander** on the door | Municipal Fire Service (Captain Burnside) | Mission giver (CB chain); fire-drill event RE-30; the truck is a moving obstacle; hiding spot in the hall's yard |
+| **Old Docks Fire Hall** | Old Docks | **MVP** (ambient + Captain Chip Burnside's chain) | North-centre-east, tiles (36–42, 12–18), ~7×7 | Red-brick hall with two garage doors and a hose-drying tower; one fire truck outside | The truck has no water pressure and a banner "Fire Safety Certified (Pressure Pending)"; a mascot **Sparky the Safety Salamander** on the door | Municipal Fire Service (Captain Burnside) | Mission giver (CB chain); fire-drill event RE-30; the truck is a moving obstacle (Sprint 2 stretch); the yard is a cool-down spot (Wanted cool-down ×1.5 out of line of sight) |
 | **Central Fire Station** | Downtown | post-MVP | West of City Hall, ~9×8 | Neo-classical hall with a brass pole and a fireboat on the promenade | Fireboat "Splash" with a banner "Now Accepting Water Applications" | Municipal Fire Service | Ambient; fire events; a rigged equipment contract (Tier 4 flavour) |
 
 ### 6.3 Hospitals and clinics
@@ -312,7 +312,7 @@ South-west corner of Port Mizzle. Water on the whole south edge (southern edge o
 ### 6.5 Gas stations
 | Building | District | Scope | Position / footprint | Landmark look | Mascot / signage gags | Controlled by | Gameplay role |
 | --- | --- | :---: | --- | --- | --- | --- | --- |
-| **Dock & Go** | Old Docks | **MVP** (ambient; refuel is a PROPOSAL) | East edge by Station Avenue, tiles (58–63, 12–17), ~6×6 | Low canopy, four pumps, a shop window and a stack of oil drums | Price sign "Fuel: 2 WKC per Litre (Plus 1 WKC Inclusion Levy)"; mascot **Penny the Pump** | Independent (owner: Pete Pumper) | Patrol officers buy coffee here (patrol info); customer hub; PROPOSAL: fuel for vehicles |
+| **Dock & Go** | Old Docks | **MVP** (Sprint 2: repair, patrol coffee, night customers; no fuel) | East edge by Station Avenue, tiles (58–63, 12–17), ~6×6 | Low canopy, four pumps, a shop window and a stack of oil drums | Pumps are decorative: taped-over nozzles with a sign "Fuel Temporarily Paused Pending Consultation". Service board: "Repair 80 WKC (Plus Inclusion Levy, Waived)" and "Coffee 20 WKC"; mascot **Penny the Pump** | Independent (owner: Pete Pumper) | Repair desk (80 WKC, restores the car); **Coffee with the patrol** (20 WKC, police cars on the minimap for 1 in-game hour); night customer hub (SYSTEM_ECONOMY_MARKET; P-30 accepted without fuel) |
 | **Eco-Fuel Plus** | Downtown | post-MVP | North-west, ~7×7 | Hexagonal canopy with fake solar panels | Sign "Carbon Offset Included, Carbon Not Included" | Plural Horizons Foundation (partner) | Front-business candidate; high-margin customers |
 | **Rust & Refuel** | The Cinders | post-MVP | Along the industrial road, ~6×6 | Rusty canopy with a faded sign, 24h | Sign "We Fill You Up (Don't Ask What)" | Independent | Night hub (not a sales hotspot for The Chains' areas); fuel stop |
 
@@ -352,7 +352,7 @@ South-west corner of Port Mizzle. Water on the whole south edge (southern edge o
 | Old Docks Fire Hall | Mission giver (Captain Chip Burnside), RE-30, moving obstacle (fire truck) |
 | Harbour Health Centre | Mission giver (Dr. Penny Plaster); shows drug consequences |
 | Shop Row (4 shops) + Headline Hut | Customer hubs, flavour, daily headline |
-| Dock & Go gas station | Mission giver (Pete Pumper); patrol coffee run; fuel is a PROPOSAL |
+| Dock & Go gas station | Mission giver (Pete Pumper); repair desk; patrol coffee; night customers; no fuel |
 | Party Row + Megaphone Barn | Ambient election posters; rally events (RE-32) |
 | Relay mast and OB vans | Decor; event vans |
 | Listening Booths | HPD line-of-sight cosmetics; tip-line source |
