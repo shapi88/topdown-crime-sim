@@ -1,6 +1,15 @@
 # Narrative Change Log
 
-> **Status:** v0.5 draft — pending Homolander review
+> **Status:** v0.6 draft — pending Homolander review
+
+## 2026-12-16 — v0.6 (morning review: Bertie's hidden story flag; 16 Dec trends)
+- **Design docs:** no changes to docs/design/ since 15 Dec (the only new commits are the 15 Dec end-of-day log and the 16 Dec trend briefing).
+- **Bertie's betrayal on a hidden story flag (review §5.3, P-25, C14):** STORY_BIBLE §5.2 and §7.5, QUESTS A3-10 and A4-6 now use `bertie_informant` (true from the prologue, never shown, not affected by Loyalty) and a hidden clue counter `bertie_clues` (Confront unlocks at 3+). Turn him / Cut ties clear the flag; Keep him close sets `bertie_warning`. No clue-tracker UI yet; Bertie is left out of random informant rolls. P-25 marked accepted with changes in QUESTS §6.
+- **16 Dec trends:** SQ-P17 The Pizza Tax (inspection bribe, post-MVP); RE-40 Who Watches the Watchers? (post-MVP); proposals P-43 Collegial Cover and P-44 Harbour Glut. Counts: 40 events (18 MVP). Also listed RE-37..RE-39 in the RANDOM_EVENTS overview, where they were missing.
+- **Left out of the briefing:** the migration-agency backlog and the visa-screening report (too close to immigration status and origin; the content rules keep satire away from groups of people). The pothole-invoice app and the animal-welfare councillor are kept for a later pass.
+- **Still pending from review §5:** neutral Courier and ≤ 2-line headlines (§5.2), Pawn & Pals / gun-licence gag (§5.6), RE-22/RE-28 text-only (§5.7), DEMOCRACY_NARRATIVE rebalance (§5.8), arrest penalties in mission text (§5.9).
+- **Not yet reviewed by the Game Designer:** P-38..P-44, RE-34..RE-40, SQ-P12..SQ-P17.
+- **Still open for Homolander:** Q1 mascot intensity, Q2 Paperwork vs Fraud, Q3 tone of Bertie's betrayal, Q4 Premium Pink.
 
 ## 2026-12-15 — v0.5.1 (end-of-day consolidation)
 - **No further changes today:** after the morning review (58f7fd7, 8872d58) there were no new commits to docs/narrative/ or docs/design/, and no new narrative decisions from Homolander.

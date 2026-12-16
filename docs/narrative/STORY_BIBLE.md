@@ -1,7 +1,7 @@
 # Story Bible — Port Mizzle
 
 > **Status:** v0.3 draft — pending Homolander review  
-> **Owner:** Narrator (narrative) · **Date:** 2026-12-13  
+> **Owner:** Narrator (narrative) · **Date:** 2026-12-16  
 > **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md)  
 > **Language rule (Homolander, 13 Dec 2026):** everything in docs/narrative/ is in English, including names of places, factions, characters and in-world terms. Old names appear only in the rename table (STORY_BIBLE §12). The currency stays **Woke Coin (WKC)**.  
 > **Scope rule:** MVP = Old Docks only. Everything else is marked **post-MVP**. All numbers are placeholders for the Game Designer to tune.
@@ -189,7 +189,7 @@ Tier 4: minister, immunity, rigged public contracts, operations against rivals, 
 | B8 | 2–3 | In the Contacts app his Loyalty is permanently 100 and he never asks for payment (**suspiciously perfect**). | Contacts app |
 | B9 | 3 | The container file (A2-8) lists "B. Bonds" as the witness who "verified the cargo as stolen". | A2-8 |
 | B10 | 3 | Mathilda warns: "Everyone who lends money to people like you works for somebody." | Dialogue |
-*Counterplay (PROPOSAL):* with 3 or more clues, Act 3 unlocks **"Confront Bertie"** (§7.5), which changes the betrayal's consequences.
+*Counterplay (accepted with changes, NARRATIVE_REVIEW_v0.2 P-25):* each clue the player sees adds 1 to a hidden counter `bertie_clues` (0–10). With 3 or more, Act 3 unlocks **"Confront Bertie"** (§7.5), which changes the betrayal's consequences. There is **no clue-tracker UI** for now (review: "clue tracker UI later"); Victor's phone only gets a one-line note per clue (e.g. "Bertie kept the pen. Why keep a pen?"). B8 is the deliberate tell: Bertie's Loyalty sits at 100 because Loyalty has nothing to do with his betrayal.
 
 ### 5.3 Antagonists and power brokers
 | Name | Role | Scope | Notes |
@@ -365,14 +365,19 @@ At the end of Act 4, the **Public Hearing** (televised) lets the player decide *
 
 **The beat (just before the Public Hearing).** Bertie visits The Crooked Anchor (closed for the occasion), pours Victor a drink and says: *"I was going to tell you, but I filled in the form and it said I couldn't."* He gives MOVE the **container file** and Victor's ledger in exchange for his own loan being written off.
 
+**The hidden story flag (accepted with changes, review P-25 / C14).** The betrayal does **not** use the Loyalty rule (SYSTEM_INFLUENCE §4.2 makes contacts informants only at Loyalty < 20). It runs on a hidden **story** flag instead:
+- `bertie_informant = true` from the prologue. It is never shown in the Contacts app, and Loyalty, gifts, payments and bribes cannot change it.
+- Only **"Confront Bertie"** (A3-10) can change it: **Turn him** or **Cut ties** sets it to false (no betrayal); **Keep him close** leaves it true and sets `bertie_warning = true` (1-day warning before A4-6).
+- At the start of Act 4, if the flag is still true, A4-6 fires before the Public Hearing. The effects below reuse the existing informant effects; only the trigger is scripted.
+
 **Mechanical consequences (placeholders mapped to existing informant rules, SYSTEM_INFLUENCE §4.2):**
 - **+25 Exposure immediately**, and next day **one front or the hideout is raided** (existing "informant" effect).
 - **The Crooked Anchor is shut** (the tutorial tavern becomes a locked door with a MOVE sticker).
 - The **Expose** option at the Hearing is locked unless the player holds a backup copy (A2-8) or pre-empted the betrayal.
 - Bertie's choices after betrayal (existing options for informants, §4.2–4.3): **Buy him back** (3× upfront cost; he returns but is "owned"), **Hand him to the ACU** (Exposure −20, network Loyalty −15), **Make him leave town** (Conscience −10).
-- **Hidden informant flag is a PROPOSAL** (needs Game Designer approval): Bertie is scripted as an informant regardless of Loyalty so the usual loyalty tools cannot prevent it.
+- The Loyalty tools (gifts, raises, Loyalty-based informant checks) never fire for Bertie; he is excluded from random informant rolls so he only betrays once, in A4-6.
 
-**Pre-empting it ("Confront Bertie", PROPOSAL):** with 3 or more clues (B1–B10) the player can confront him at the end of Act 3. Outcomes: **(a) Turn him** (Bertie feeds MOVE false files, Exposure −10, Victor gets a backup copy), **(b) Cut ties** (Conscience −5, no betrayal), or **(c) Keep him close** (betrayal still happens but with a 1-day warning).
+**Pre-empting it ("Confront Bertie", accepted with changes, review P-25):** with 3 or more clues (B1–B10) the player can confront him at the end of Act 3. Outcomes: **(a) Turn him** (Bertie feeds MOVE false files, Exposure −10, Victor gets a backup copy), **(b) Cut ties** (Conscience −5, no betrayal), or **(c) Keep him close** (betrayal still happens but with a 1-day warning).
 
 ---
 
@@ -536,6 +541,7 @@ The table above covers every Portuguese name found in the GDD, README and SYSTEM
 ---
 
 ## 14. Change log
+- **2026-12-16 (narrative v0.6):** Bertie's betrayal now runs on a hidden story flag (`bertie_informant`) independent of Loyalty, with a hidden clue counter and no tracker UI yet (§5.2, §7.5; review P-25, C14).
 - **v0.3 (2026-12-13):** added civic/commercial building catalogue (CITY §6), five satirical parties, three TV stations and the Assembly (§6.6–6.8), ten mission givers with chains (§5.7, QUESTS §3b) and the democracy narrative (DEMOCRACY_NARRATIVE.md).
 - **v0 (2026-12-13):** first draft.
 - **v0.2 (2026-12-13):** Tone B applied; Haloway's fate is a choice at the Public Hearing; the word "woke" only in Woke Coin; Bertie betrayal and foreshadowing; everything renamed to English with a rename table; trends integrated (§11).

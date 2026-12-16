@@ -1,8 +1,8 @@
 # Random Events
 
-> **Status:** v0.4 draft — pending Homolander review  
-> **Owner:** Narrator (narrative) · **Date:** 2026-12-14  
-> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md) · [trends/2026-12-14.md](./trends/2026-12-14.md)  
+> **Status:** v0.6 draft — pending Homolander review  
+> **Owner:** Narrator (narrative) · **Date:** 2026-12-16  
+> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md) · [trends/2026-12-14.md](./trends/2026-12-14.md) · [trends/2026-12-15.md](./trends/2026-12-15.md) · [trends/2026-12-16.md](./trends/2026-12-16.md)  
 > **Language rule (Homolander, 13 Dec 2026):** everything in docs/narrative/ is in English, including names of places, factions, characters and in-world terms. Old names appear only in the rename table (STORY_BIBLE §12). The currency stays **Woke Coin (WKC)**.  
 > **Scope rule:** MVP = Old Docks only. Everything else is marked **post-MVP**. All numbers are placeholders for the Game Designer to tune.
 
@@ -10,9 +10,9 @@
 
 ## 1. Overview
 
-- **39 events**: 18 for the MVP (Old Docks) and 21 post-MVP. Democracy-linked events (elections, polls, coalitions) are in [DEMOCRACY_NARRATIVE.md](./DEMOCRACY_NARRATIVE.md) §9 (DE-01 to DE-12).
-- **Satire-linked events:** RE-01, RE-02, RE-03, RE-04, RE-05, RE-06, RE-07, RE-08, RE-09, RE-12, RE-13, RE-14, RE-15, RE-16, RE-18, RE-21, RE-22, RE-23, RE-24, RE-25, RE-26, RE-27, RE-28, RE-29, RE-30, RE-31, RE-32, RE-33, RE-34, RE-35, RE-36.
-- **Trend-derived events** (from the 13 Dec briefing, fictional parodies): RE-21 (grant audit), RE-22 and RE-28 (truth regulator), RE-23 (commission), RE-24 (ambulance consequence), RE-25 (record seizure), RE-26 (shelter fund), RE-27 (drug-checking campaign). From the 14 Dec briefing: RE-34 (messaging-app outage), RE-35 (crowd barriers instead of housing), RE-36 (transparency files).
+- **40 events**: 18 for the MVP (Old Docks) and 22 post-MVP. Democracy-linked events (elections, polls, coalitions) are in [DEMOCRACY_NARRATIVE.md](./DEMOCRACY_NARRATIVE.md) §9 (DE-01 to DE-12).
+- **Satire-linked events:** RE-01, RE-02, RE-03, RE-04, RE-05, RE-06, RE-07, RE-08, RE-09, RE-12, RE-13, RE-14, RE-15, RE-16, RE-18, RE-21, RE-22, RE-23, RE-24, RE-25, RE-26, RE-27, RE-28, RE-29, RE-30, RE-31, RE-32, RE-33, RE-34, RE-35, RE-36, RE-37, RE-38, RE-39, RE-40.
+- **Trend-derived events** (from the 13 Dec briefing, fictional parodies): RE-21 (grant audit), RE-22 and RE-28 (truth regulator), RE-23 (commission), RE-24 (ambulance consequence), RE-25 (record seizure), RE-26 (shelter fund), RE-27 (drug-checking campaign). From the 14 Dec briefing: RE-34 (messaging-app outage), RE-35 (crowd barriers instead of housing), RE-36 (transparency files). From the 15 Dec briefing: RE-37 (sticker recall), RE-38 (budget by twelfths), RE-39 (blank-form grants). From the 16 Dec briefing: RE-40 (anti-corruption chief investigates herself).
 - **Tone B:** events are loud and cartoonish (parades, mascots, ribbon-cuttings) with consequences that are real. The Chains (RE-20) is the only exception: serious, text-only.
 - Every event that touches numbers (patrols, prices, orders, Exposure, Loyalty) is a **PROPOSAL — needs Game Designer approval**; values are placeholders. Events that reuse an existing rule say so.
 - Foundation needed for the MVP events: a small **city-event scheduler** (QUESTS §6 P-04) that applies temporary modifiers to patrols, prices and orders and shows a banner/headline.
@@ -61,6 +61,7 @@
 | RE-37 | Sticker Recall | post-MVP | yes |
 | RE-38 | One-Twelfth Mode | MVP | yes |
 | RE-39 | The Blank Form Audit | post-MVP | yes |
+| RE-40 | Who Watches the Watchers? | post-MVP | yes |
 
 ---
 
@@ -338,3 +339,10 @@
 - **Effect on systems:** The Inclusive Resilience Fund discovers it approved the player's application with the "impact narrative" box left empty. An auditor arrives. The player chooses (dialogue, no mini-game, per P-21): **fill the box with jargon** (a bribe to the clerk, WKC) → audit passes; **claim the box was "optional"** → 50% the Fund agrees and makes it optional for everyone, 50% Exposure up; **return the money** → Exposure down, grant lost.
 - **Flavour line (in-game):** Headline: "Grant Office Announces Application Form Is Now Optional, Including the Form."
 - **Notes / PROPOSAL:** Placeholders: clerk bribe 800 WKC; Exposure +5 on the failed bluff; Exposure −3 on repayment.
+
+### RE-40 — Who Watches the Watchers?
+- **Scope:** post-MVP (Old Docks HPD station; needs a bought HPD contact, SYSTEM_INFLUENCE §3.1) · **satire-linked** (trend 16 Dec: the head of a police anti-corruption unit arrested for corruption)
+- **Trigger:** The player has at least one bought HPD contact; 10% chance per in-game week.
+- **Effect on systems:** Inspector Prudence Spotless, head of HPD Internal Affairs (and quietly on the player's payroll), opens an investigation into Internal Affairs, leads it herself and clears herself in one afternoon. For that in-game day the evidence locker is "being reorganised". The player chooses: **buy the locker contents** (WKC) → one pending case file disappears; **leak the story** to The Mizzle Courier → Spotless is suspended and the player loses her as a contact; **do nothing** → no effect.
+- **Flavour line (in-game):** Headline: "Anti-Corruption Chief Investigates Herself, Finds Everything in Order."
+- **Notes / PROPOSAL:** Placeholders: locker 1,500 WKC and Exposure −5; leak Exposure −3 and the contact lost; buying the locker adds +1 to the "paper trail" the ACU can find later. Uses existing contact and Exposure rules; no new system.

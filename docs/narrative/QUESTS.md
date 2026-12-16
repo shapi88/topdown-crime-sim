@@ -1,8 +1,8 @@
 # Quests — Main Missions and Side Quests
 
-> **Status:** v0.5 draft — pending Homolander review  
-> **Owner:** Narrator (narrative) · **Date:** 2026-12-15  
-> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md) · [trends/2026-12-14.md](./trends/2026-12-14.md) · [trends/2026-12-15.md](./trends/2026-12-15.md) · [NARRATIVE_REVIEW_v0.2.md](../design/NARRATIVE_REVIEW_v0.2.md)  
+> **Status:** v0.6 draft — pending Homolander review  
+> **Owner:** Narrator (narrative) · **Date:** 2026-12-16  
+> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md) · [trends/2026-12-14.md](./trends/2026-12-14.md) · [trends/2026-12-15.md](./trends/2026-12-15.md) · [trends/2026-12-16.md](./trends/2026-12-16.md) · [NARRATIVE_REVIEW_v0.2.md](../design/NARRATIVE_REVIEW_v0.2.md)  
 > **Language rule (Homolander, 13 Dec 2026):** everything in docs/narrative/ is in English, including names of places, factions, characters and in-world terms. Old names appear only in the rename table (STORY_BIBLE §12). The currency stays **Woke Coin (WKC)**.  
 > **Scope rule:** MVP = Old Docks only. Everything else is marked **post-MVP**. All numbers are placeholders for the Game Designer to tune.
 
@@ -16,7 +16,7 @@ Every mission states **objective**, **location** (district and POI from GDD §6 
 
 Content rules for all quests: no human trafficking gameplay; The Chains content is text-only and off-screen; the player never profits from it; fake documents are fictional financial fraud; the satire targets institutions, hypocrisy, opportunism and bureaucracy and never identity groups; drugs and corruption have story consequences.
 
-Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional parodies with invented names and no allegations about real people: **SQ-M3, A2-4, A2-9, A2-10, A2-11, A2-12, A3-9, SQ-P7 to SQ-P11**. From docs/narrative/trends/2026-12-14.md: **SQ-P12 to SQ-P14**. From docs/narrative/trends/2026-12-15.md: **SQ-P15, SQ-P16**.
+Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional parodies with invented names and no allegations about real people: **SQ-M3, A2-4, A2-9, A2-10, A2-11, A2-12, A3-9, SQ-P7 to SQ-P11**. From docs/narrative/trends/2026-12-14.md: **SQ-P12 to SQ-P14**. From docs/narrative/trends/2026-12-15.md: **SQ-P15, SQ-P16**. From docs/narrative/trends/2026-12-16.md: **SQ-P17**.
 
 ---
 
@@ -626,10 +626,10 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 - **Giver:** Dr. Mathilda Grantham (warning)
 - **Location:** The Crooked Anchor (about to close)
 - **Objective:** With 3 or more clues (B1–B10), confront Uncle Bertie Bonds about the pen, the photo and the file.
-- **Mechanics used:** Branching dialogue; clue counter.
+- **Mechanics used:** Branching dialogue; hidden clue counter `bertie_clues` (unlocks at 3+; no tracker UI yet). Sets the hidden story flag `bertie_informant` (STORY_BIBLE §7.5).
 - **Reward / effect (WKC, Heat, Exposure):** (a) Turn him: Exposure −10, a backup of every file. (b) Cut ties: Conscience −5, no betrayal. (c) Keep him close: betrayal still happens with a 1-day warning.
 - **Story beat / consequence:** Bertie, caught between two creditors: "I only ever wanted to be paid."
-- **PROPOSAL — needs Game Designer approval:** Clue tracker and Confront branching (§6 P-25).
+- **Design status:** accepted with changes (NARRATIVE_REVIEW_v0.2 P-25): Confront branching on a hidden story flag; clue-tracker UI later.
 
 ### Act 4
 #### A4-1 — The Minister Takes Your Call
@@ -683,10 +683,10 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 - **Giver:** Uncle Bertie Bonds
 - **Location:** The Crooked Anchor (Old Docks)
 - **Objective:** Victor is invited to the tavern. Bertie pours a drink and hands the **container file** and Victor's ledger to MOVE in exchange for his own "Community Resilience Loan" being written off. The player chooses how to respond.
-- **Mechanics used:** Scripted informant event (SYSTEM_INFLUENCE §4.2 effects).
+- **Mechanics used:** Scripted informant event, triggered at the start of Act 4 when the hidden story flag `bertie_informant` is true (not by Loyalty < 20); effects as SYSTEM_INFLUENCE §4.2. With `bertie_warning` (A3-10 "Keep him close") the phone shows a 1-day warning first.
 - **Reward / effect (WKC, Heat, Exposure):** +25 Exposure immediately; next day a front or the hideout is raided; The Crooked Anchor is shut with a MOVE sticker; the **Expose** option at the Hearing is locked unless the player has a backup copy (A2-8) or pre-empted (A3-10). Responses: **Buy him back** (3× upfront cost), **Hand him to the ACU** (Exposure −20, network Loyalty −15), **Make him leave town** (Conscience −10).
 - **Story beat / consequence:** "I was going to tell you, but I filled in the form and it said I couldn't." The pen from M4 is on the table. The framed photo (B1) is now uncropped: Bertie and Cecily Haloway.
-- **PROPOSAL — needs Game Designer approval:** Hidden-informant flag regardless of Loyalty (§6 P-25).
+- **Design status:** accepted with changes (NARRATIVE_REVIEW_v0.2 P-25, C14): hidden story flag, independent of Loyalty.
 
 #### A4-7 — The Public Hearing
 - **Scope:** post-MVP (Phase 4.4)
@@ -852,9 +852,19 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 - **Story beat / consequence:** If sold, the city audits the scheme and the residents get the support they were billed for; Overbunk opens a "listening tour". If blackmailed, the money flows, and later the scandal surfaces with the player's name on a payment (Exposure +10 in the last act). Headline (sold): "Councillor Against Slumlords Found to Be Very Experienced With Slumlords."
 - **PROPOSAL — needs Game Designer approval:** numbers only. Trend source: trends/2026-12-15.md item 4; fictional parody, satire aimed at the politician and the scheme, not the residents.
 
+#### SQ-P17 — The Pizza Tax
+- **Scope:** post-MVP (Downtown; needs front businesses)
+- **Giver:** Inspector Hollis Fastrack, Building & Hygiene Permits desk, City Hall
+- **Location:** Downtown — City Hall permits desk; then the player's first front business
+- **Objective:** The front cannot open without an opening inspection, and the next free slot is in 30 in-game days. Fastrack hints that a "large pizza, extra cheese" delivered to his desk speeds things up. Choose: **pay the pizza tax** (a pizza box lined with WKC), **wait the 30 days**, or **tip off Iris Steadfast** with a photo of the pizza-box pile behind his desk.
+- **Mechanics used:** Bribe (WKC); Exposure; a hidden "paper trail" flag on the front.
+- **Reward / effect (WKC, Heat, Exposure):** Placeholder. Pay: −300 WKC, the front opens today, paper trail set (later a 5% weekly audit check: Exposure +5 unless a lawyer cleans it for 500 WKC). Wait: no cost, front opens on day 30, Heat 0. Tip off: Exposure −3, Fastrack is replaced by Inspector Glenda Slowe, whose next free slot is in 60 days.
+- **Story beat / consequence:** If tipped off, Fastrack is convicted of accepting pizza and appeals. Headline: "Inspector Convicted of Taking Pizza; Pizza Declines to Comment." The satire is aimed at the permit desk and the inspector, never at the small business owners in the queue.
+- **PROPOSAL — needs Game Designer approval:** numbers and the paper-trail audit check. Trend source: trends/2026-12-16.md item 6; fictional parody, invented names.
+
 ## 6. Mechanic proposals — PROPOSAL, needs Game Designer approval
 
-> Verdicts for P-01..P-37 are in [NARRATIVE_REVIEW_v0.2.md](../design/NARRATIVE_REVIEW_v0.2.md) §2. Rejected: P-10, P-19, P-21, P-28 (as mini-games); quests above now follow those verdicts. P-38 onwards are not yet reviewed.
+> Verdicts for P-01..P-37 are in [NARRATIVE_REVIEW_v0.2.md](../design/NARRATIVE_REVIEW_v0.2.md) §2. Rejected: P-10, P-19, P-21, P-28 (as mini-games); quests above now follow those verdicts. P-38 onwards are not yet reviewed. P-25 is applied as accepted with changes (16 Dec).
 
 | # | Proposal | Why | Systems touched |
 | --- | --- | --- | --- |
@@ -882,7 +892,7 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 | P-22 | **Recurring "installation fee" for the Conflict of Interest Commission** | Reduces investigation risk; a satirical running cost. | Exposure |
 | P-23 | **Visible odds on every job, including bribes (design trend A)** | Reduces frustration; matches the satire of "metrics". | UI, jobs |
 | P-24 | **"Mizzle-gram" social feed on the phone (design trend B)** | Cheap 2D UI; outrage cycles move prices and Heat. | UI, economy |
-| P-25 | **Hidden informant flag for Uncle Bertie + "Confront Bertie" branch + clue tracker** | Needed for the betrayal beat and foreshadowing. | Influence, narrative |
+| P-25 | **Hidden informant flag for Uncle Bertie + "Confront Bertie" branch + clue tracker** | Needed for the betrayal beat and foreshadowing. **Accepted with changes** (review v1.0): hidden story flag, not Loyalty; clue-tracker UI later. Applied in A3-10, A4-6 and STORY_BIBLE §7.5 (16 Dec). | Influence, narrative |
 | P-26 | **Supply Chain (container precursors, reclassification, raids on precursors)** | Links the harbour to production. | Economy, Heat |
 | P-27 | **Bout-fixing and betting mini-system** | The Fixed Bout side quest. | Economy |
 | P-28 | **Investigation mini-game (document properties)** | The Penthouse Metadata side quest. | UI |
@@ -900,6 +910,8 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 | P-40 | **"The WKC Wheel" loading screen (UI only)** | Tone: the player's runners spin a hamster wheel that mints Woke Coin into a councillor's beanbag in a "Sustainability Hub"; the only upgrade is a Hamster Wellbeing Certificate that adds paperwork and no speed. No mechanical effect. | UI only |
 | P-41 | **Green Sticker (vehicle inspection bribe)** | Trend 15 Dec: a stolen or chase-flagged car stays "hot" at HPD checkpoints until it gets a green inspection sticker; Dock & Go's repair desk can sell one "no questions asked". Ties car theft, checkpoints and corruption satire into one loop. Post-MVP unless the GD wants it with Sprint 2 repair. | Vehicles, Heat |
 | P-42 | **"One-Twelfth Mode" city event** | RE-38: while the city budget is stuck, patrols and traffic lights run at reduced capacity for one in-game day (a crime window), with a catch at the end. Uses existing patrol-count tuning. | Heat, events |
+| P-43 | **Collegial Cover (bribe a whole board)** | Trend 16 Dec: ex-telecom boss Cornelius Quorum answers every question in an endless trial with "it was a board decision". Mechanic: bribe a whole board (3–5 members of one body, e.g. the Port Authority board) for one group price; the Exposure from that bribe is split across the members, so no single member reaches the informant or witness threshold. Cost: more WKC upfront than one bribe; if one member is caught, all of them are. Post-MVP. | Influence, Exposure |
+| P-44 | **Harbour Glut (supply-shock market event)** | Trend 16 Dec: an oversupply via the estuary halves the wholesale price of the top product for 3 in-game days while street prices stay flat (a margin windfall), but The Rust Crew floods the corners (more turf events) and the Dock Supplier pays part of deals in product instead of WKC. Headline: "Price of 'Powder' Falls Faster Than Rents; Economists Baffled." Needs the market layer (SYSTEM_ECONOMY_MARKET); MVP only if the GD wants it with the Sprint 2 market. | Economy, Heat |
 
 ### 6.1 P-17 Paperwork vs Fraud — detail (proposed system)
 
