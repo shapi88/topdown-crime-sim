@@ -1,6 +1,12 @@
 # Narrative Change Log
 
-> **Status:** v0.6 draft — pending Homolander review
+> **Status:** v0.6.1 draft — pending Homolander review
+
+## 2026-12-16 — v0.6.1 (end-of-day consolidation)
+- **No further changes today:** after the trend briefing (d7f6a9a) and the morning review (b727dbe) there were no new commits to docs/narrative/ or docs/design/, and no new narrative decisions from Homolander.
+- **Consistency check:** RANDOM_EVENTS lists RE-01..RE-40 (40 events, 18 MVP), matching the overview count; the Bertie flag (`bertie_informant`, `bertie_clues`, `bertie_warning`) is described the same way in STORY_BIBLE §5.2/§7.5 and QUESTS A3-10/A4-6.
+- **Not yet reviewed by the Game Designer:** P-38..P-44, RE-34..RE-40, SQ-P12..SQ-P17.
+- **Still open for Homolander:** Q1 mascot intensity, Q2 Paperwork vs Fraud, Q3 tone of Bertie's betrayal, Q4 Premium Pink (STORY_BIBLE §13).
 
 ## 2026-12-16 — v0.6 (morning review: Bertie's hidden story flag; 16 Dec trends)
 - **Design docs:** no changes to docs/design/ since 15 Dec (the only new commits are the 15 Dec end-of-day log and the 16 Dec trend briefing).
