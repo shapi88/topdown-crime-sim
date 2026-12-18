@@ -85,7 +85,7 @@ Port Mizzle is a **theme park of virtue**. Under the harbour-noir base map, ever
 | --- | --- | :---: | --- |
 | **Neighbourhood Service Counter** (rubber-stamp office) | Old Docks, Square | MVP | Ethel Stampwell's counter (SQ-M3). One window, one stamp, a coffee machine nobody may touch |
 | **Conflict of Interest Commission (being installed)** | Downtown, next to City Hall | post-MVP | Permanent scaffolding, a sign "Opening Soon (Phase 1 of 11)", a plastic plant |
-| **Official Truth Regulator (OTR)** | Downtown | post-MVP | Glass office that rates newspaper articles with smiley faces |
+| **Official Truth Regulator (OTR)** | Downtown | post-MVP | Glass office that rates newspaper articles with smiley faces (flavour only, RE-22/RE-28) |
 | **Pensions & Whatnot Ltd. call centre** | The Cinders | post-MVP | Rows of headset desks (text-only helpline; no characters of note) |
 | **Citizen Service Centre (the Penthouse)** | Downtown, top of a tower | post-MVP | A luxury penthouse that City Hall bought; reachable only by a lift that costs 10 WKC a ride |
 | **Fixed Bout Arena** | Old Docks, behind the South Quay warehouses | post-MVP | Informal fight nights (cartoon brawls, no blood); sponsored by the "Sports Integrity Foundation" |
@@ -265,6 +265,7 @@ South-west corner of Port Mizzle. Water on the whole south edge (southern edge o
 0. **Tone B overlay (STORY_BIBLE §2.6):** Lumi the Lighthouse banner, Officer Wagsworth inflatable, the Smiling Crane, 2 parade floats and about 20 signage decals as an overlay layer above the noir base. Victor remains normal-proportioned.
 1. Tiles listed in the Sprint 1 atlas; add **MOVE teal decals** (banner, seal sticker, phase sign) as an object layer.
 2. Props: suggestion box (Participatory Panel), unfinished bike lane decals, "Reflective Recycling Point" sign, committee mural, HPD banner.
+2b. **Smart Inclusive Recycling Booth** (RE-41, MVP): one 2×2-tile prop at the Roundabout, a painted tin shack in MOVE teal with a cracked QR-code screen, a lid welded shut and a brass plaque reading "300,000 WKC — Green Transition Infrastructure". Blocks line of sight like any cover prop. Ribbon-cutting variant: red ribbon, two mascots and a three-piece brass band.
 3. Landmark silhouettes readable at 2× zoom (cranes, tavern sign, HPD station, dry fountain).
 4. Night lighting pass for Tavern, Square and Station Avenue.
 5. Do not use green, amber, red or blue for decoration outside their semantic roles.

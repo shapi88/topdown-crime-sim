@@ -1,7 +1,7 @@
 # Story Bible — Port Mizzle
 
 > **Status:** v0.3 draft — pending Homolander review  
-> **Owner:** Narrator (narrative) · **Date:** 2026-12-16  
+> **Owner:** Narrator (narrative) · **Date:** 2026-12-18  
 > **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md)  
 > **Language rule (Homolander, 13 Dec 2026):** everything in docs/narrative/ is in English, including names of places, factions, characters and in-world terms. Old names appear only in the rename table (STORY_BIBLE §12). The currency stays **Woke Coin (WKC)**.  
 > **Scope rule:** MVP = Old Docks only. Everything else is marked **post-MVP**. All numbers are placeholders for the Game Designer to tune.
@@ -116,7 +116,7 @@ The current ART_DIRECTION.md is "clean pixel art, industrial harbour noir". Tone
 | **Active Listening** | A phase that precedes inaction. |
 | **Inclusion Contribution** | Euphemism for a bribe. |
 | **The Mizzle Courier** | The city newspaper (SYSTEM_INFLUENCE §5.2 and §8). |
-| **Official Truth Regulator (OTR)** | Media regulator that scores articles for "pluralism" (trend-derived, post-MVP). |
+| **Official Truth Regulator (OTR)** | Media regulator that "rates" articles with smiley faces. Pure flavour: no score and no effect on systems (review P-19; trend-derived, post-MVP). |
 | **Conflict of Interest Commission (CIC)** | A commission that is permanently "being installed" (trend-derived). |
 
 ### 3.3 City overview (full detail in CITY.md)
@@ -418,7 +418,8 @@ At the end of Act 4, the **Public Hearing** (televised) lets the player decide *
 6. **RE-12 Hero of Inclusion Award** — buy a plaque; Exposure down (existing donation rule).
 7. **RE-13 Seal Audit** — buy a seal for fronts.
 8. **RE-21 The Audit Finds No Purpose** — an auditor is satisfied because nobody has one.
-9. **RE-22 The Pluralism Score** — the Official Truth Regulator rates a story.
+9. **RE-22 The Pluralism Score** — the Official Truth Regulator rates a story with smiley faces (text-only flavour).
+10. **RE-41 The Golden Recycling Booth** (MVP) — a 300,000 WKC smart bin whose lid does not open.
 
 ---
 
@@ -541,6 +542,7 @@ The table above covers every Portuguese name found in the GDD, README and SYSTEM
 ---
 
 ## 14. Change log
+- **2026-12-18 (narrative v0.7):** the OTR is flavour only (§3.2, §10): RE-22 and RE-28 are text-only, with no pluralism score (review P-19). New from the 18 Dec trends: Deputy Mayor Miles Perdiem and City Comptroller Dudley Ledger (QUESTS SQ-P18, SQ-P19).
 - **2026-12-16 (narrative v0.6):** Bertie's betrayal now runs on a hidden story flag (`bertie_informant`) independent of Loyalty, with a hidden clue counter and no tracker UI yet (§5.2, §7.5; review P-25, C14).
 - **v0.3 (2026-12-13):** added civic/commercial building catalogue (CITY §6), five satirical parties, three TV stations and the Assembly (§6.6–6.8), ten mission givers with chains (§5.7, QUESTS §3b) and the democracy narrative (DEMOCRACY_NARRATIVE.md).
 - **v0 (2026-12-13):** first draft.

@@ -1,6 +1,15 @@
 # Narrative Change Log
 
-> **Status:** v0.6.1 draft — pending Homolander review
+> **Status:** v0.7 draft — pending Homolander review
+
+## 2026-12-18 — v0.7 (morning review: OTR events text-only; 18 Dec trends)
+- **Design docs:** no changes to docs/design/ since 16 Dec. The only new commit is the 18 Dec trend briefing (8acf842). No commits on 17 Dec.
+- **Focused fix: RE-22/RE-28 text-only (review §5.7, P-19):** RE-22 The Pluralism Score and RE-28 Complaint to the Truth Regulator now have no effect on systems (no pluralism score, no fee, no Exposure); one headline or ticker line each. Aligned the OTR in STORY_BIBLE §3.2 and §10, CITY §6, DEMOCRACY_NARRATIVE §4, §6 and §7.1, and marked P-19 as rejected in QUESTS §6.
+- **18 Dec trends:** SQ-P18 Climate Summit by the Pool (per-diem forgery as pure financial fraud, post-MVP); SQ-P19 Operation Kitchen (police spying on police, post-MVP); RE-41 The Golden Recycling Booth (**MVP**, Roundabout prop and cover) with an Art brief in CITY §5 item 2b; RE-42 The Marble Helicopter (post-MVP); proposal P-45 Booth Maintenance Contract. Counts: 42 events (19 MVP).
+- **Left out of the briefing:** the AI betting on street overdoses (too close to mocking real victims); the parenting-podcast "masculinity" segment (aims at a debate on gender, not at an institution). The circular NGO subsidy and the "transparency except for the Assembly" law overlap A2-4/SQ-P15 and RE-36, and are kept for a later pass.
+- **Still pending from review §5:** neutral Courier and ≤ 2-line headlines (§5.2), Pawn & Pals / gun-licence gag (§5.6), DEMOCRACY_NARRATIVE rebalance (§5.8), arrest penalties in mission text (§5.9).
+- **Not yet reviewed by the Game Designer:** P-38..P-45, RE-34..RE-42, SQ-P12..SQ-P19.
+- **Still open for Homolander:** Q1 mascot intensity, Q2 Paperwork vs Fraud, Q3 tone of Bertie's betrayal, Q4 Premium Pink (STORY_BIBLE §13).
 
 ## 2026-12-16 — v0.6.1 (end-of-day consolidation)
 - **No further changes today:** after the trend briefing (d7f6a9a) and the morning review (b727dbe) there were no new commits to docs/narrative/ or docs/design/, and no new narrative decisions from Homolander.

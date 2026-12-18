@@ -50,7 +50,7 @@ Port Mizzle is a theme park of virtue, and the **Assembly** is its main stage. P
 - **Poll sources for the player:** buy a poll from **Pamela Pollster** (question wording: neutral, leading or absurd), watch the **Mizzle-gram feed** (P-24), or rely on TV segments.
 - **Visible odds (design trend A):** every bribe and law shows its success chance; polls feed those odds.
 - **Placeholder shifts per action:** TV primetime slot ±2 poll points per day (see §7); canvassing +4 in one district; scandal drop −5; funded debate answer +3; bribe-based endorsements ±1.
-- **Polling consequences:** a poll that is too good to be true triggers an **OTR pluralism review** (RE-22, Exposure +4).
+- **Polling consequences:** a poll that is too good to be true gets an **OTR smiley-face headline** (RE-22, text-only flavour, no effect on systems; review P-19). Any Exposure comes only from the lever itself (§7.1).
 
 ## 5. Seats, blocs and coalitions (PROPOSAL; resolves SYSTEM_INFLUENCE contradiction C15)
 
@@ -88,7 +88,7 @@ Port Mizzle is a theme park of virtue, and the **Assembly** is its main stage. P
 | **Mascot Licensing Act** | new | HHU, ESP | Mascots must be licensed; Beacon Group collects fees | +3 | Mascot disputes in the street |
 | **Emergency Services Efficiency Act** | new | HHU, ESP | Ambulances may use any road; Emergency Logistics route cheaper | +10 | Hospital Waiting List rises |
 | **Firearms Licensing Simplification Act** | new | MFL, HHU | Shorter waiting period; a grounded bureaucratic change; Lawful Arms inspections stricter | +10 | Headline; FFM protests (post-MVP combat only) |
-| **Truth in Pluralism Act** | new | FFM, PFF | OTR gets power over pluralism scores | +6 | Media fights |
+| **Truth in Pluralism Act** | new | FFM, PFF | The OTR gets a bigger glass office and a second smiley face (cosmetic; no pluralism score, review P-19) | +6 | Media fights (headlines only) |
 | **Subsidy Transparency Act** (backfire) | new | ESP (by accident) | Grants must publish recipients; grant payouts −40% | +0 (hurts) | Iris Steadfast's finest hour |
 | **Conflict of Interest Commission (Opening) Act** | new | All five (unanimously, then amended) | The Commission opens; the installation fee disappears; real investigations begin | −5 | The sign "Opening Soon" is replaced by "Opened (Phase 11 of 11)" |
 
@@ -101,7 +101,7 @@ Port Mizzle is a theme park of virtue, and the **Assembly** is its main stage. P
 | **Campaign Funding** (existing) | A party's poll +2 per 25,000 WKC | 50,000–200,000 WKC | +5 | Exposure on audit |
 | **Donation through a benefactor front** (existing) | Public Reputation | 10,000 WKC | −5 | A gala headline |
 | **Promise a post** (existing media rule extended to politicians) | Cheap flip | 10–20% of cash cost | 0 until deadline | Whistleblower if missed |
-| **TV primetime slot** | A party's poll ±2/day | 5,000 WKC per slot | +2 | OTR review; rival counter-programming |
+| **TV primetime slot** | A party's poll ±2/day | 5,000 WKC per slot | +2 | OTR complaint headline (RE-28, flavour); rival counter-programming |
 | **Buy a poll** | The player's odds and the narrative | 5,000 WKC | +2 | Leaked wording |
 | **Scandal leak (AlarmNews 24)** | −5 poll on a rival | 3,000 WKC | +3 | Counter-leak |
 | **Bury in committee** | Delays a law by +2 days | 10,000 WKC | +2 | Committee chair Loyalty −5 |

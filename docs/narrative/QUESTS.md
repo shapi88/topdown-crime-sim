@@ -1,8 +1,8 @@
 # Quests — Main Missions and Side Quests
 
-> **Status:** v0.6 draft — pending Homolander review  
-> **Owner:** Narrator (narrative) · **Date:** 2026-12-16  
-> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md) · [trends/2026-12-14.md](./trends/2026-12-14.md) · [trends/2026-12-15.md](./trends/2026-12-15.md) · [trends/2026-12-16.md](./trends/2026-12-16.md) · [NARRATIVE_REVIEW_v0.2.md](../design/NARRATIVE_REVIEW_v0.2.md)  
+> **Status:** v0.7 draft — pending Homolander review  
+> **Owner:** Narrator (narrative) · **Date:** 2026-12-18  
+> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md) · [trends/2026-12-14.md](./trends/2026-12-14.md) · [trends/2026-12-15.md](./trends/2026-12-15.md) · [trends/2026-12-16.md](./trends/2026-12-16.md) · [trends/2026-12-18.md](./trends/2026-12-18.md) · [NARRATIVE_REVIEW_v0.2.md](../design/NARRATIVE_REVIEW_v0.2.md)  
 > **Language rule (Homolander, 13 Dec 2026):** everything in docs/narrative/ is in English, including names of places, factions, characters and in-world terms. Old names appear only in the rename table (STORY_BIBLE §12). The currency stays **Woke Coin (WKC)**.  
 > **Scope rule:** MVP = Old Docks only. Everything else is marked **post-MVP**. All numbers are placeholders for the Game Designer to tune.
 
@@ -16,7 +16,7 @@ Every mission states **objective**, **location** (district and POI from GDD §6 
 
 Content rules for all quests: no human trafficking gameplay; The Chains content is text-only and off-screen; the player never profits from it; fake documents are fictional financial fraud; the satire targets institutions, hypocrisy, opportunism and bureaucracy and never identity groups; drugs and corruption have story consequences.
 
-Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional parodies with invented names and no allegations about real people: **SQ-M3, A2-4, A2-9, A2-10, A2-11, A2-12, A3-9, SQ-P7 to SQ-P11**. From docs/narrative/trends/2026-12-14.md: **SQ-P12 to SQ-P14**. From docs/narrative/trends/2026-12-15.md: **SQ-P15, SQ-P16**. From docs/narrative/trends/2026-12-16.md: **SQ-P17**.
+Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional parodies with invented names and no allegations about real people: **SQ-M3, A2-4, A2-9, A2-10, A2-11, A2-12, A3-9, SQ-P7 to SQ-P11**. From docs/narrative/trends/2026-12-14.md: **SQ-P12 to SQ-P14**. From docs/narrative/trends/2026-12-15.md: **SQ-P15, SQ-P16**. From docs/narrative/trends/2026-12-16.md: **SQ-P17**. From docs/narrative/trends/2026-12-18.md: **SQ-P18, SQ-P19**.
 
 ---
 
@@ -862,6 +862,26 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 - **Story beat / consequence:** If tipped off, Fastrack is convicted of accepting pizza and appeals. Headline: "Inspector Convicted of Taking Pizza; Pizza Declines to Comment." The satire is aimed at the permit desk and the inspector, never at the small business owners in the queue.
 - **PROPOSAL — needs Game Designer approval:** numbers and the paper-trail audit check. Trend source: trends/2026-12-16.md item 6; fictional parody, invented names.
 
+#### SQ-P18 — Climate Summit by the Pool
+- **Scope:** post-MVP (Downtown; needs a front business with a print shop)
+- **Giver:** Deputy Mayor Miles Perdiem, Deputy Mayor for International Twinning, City Hall
+- **Location:** Downtown — City Hall travel office; the player's print-shop front
+- **Objective:** Perdiem has claimed 40 days of per-diems for "international climate summits" that were all held at the Sandbar Resort, 12 km down the coast (off-map, text only). An expenses audit is coming. He wants a pack of fake conference badges, boarding passes and a "summit programme" for summits that never happened. Choose: **forge the pack**; **forge it and keep a copy** as leverage; or **refuse** and send the real resort receipts to Iris Steadfast.
+- **Mechanics used:** Document forgery as pure financial fraud (clearly fictional expense papers, no people involved); Exposure; a leverage flag on a Tier 2 politician (SYSTEM_INFLUENCE §3).
+- **Reward / effect (WKC, Heat, Exposure):** Placeholder. Forge: +1,200 WKC, Exposure +3, City Hall inspections on the player's fronts −20% for 3 in-game days. Keep a copy: as Forge, plus flag `perdiem_leverage` (a later Tier 2 bribe on him costs −50%; if the copy is ever found, Exposure +8). Refuse: Exposure −3, Perdiem resigns "to spend more time with his per-diems", no WKC.
+- **Story beat / consequence:** Headline: "Deputy Mayor Attended 40 Climate Summits; All Had a Swim-Up Bar." If forged, Perdiem returns in A4-7 as a nervous witness. The satire is aimed at the expenses office and the official, never at travellers or council staff.
+- **PROPOSAL — needs Game Designer approval:** numbers and the leverage flag. Trend source: trends/2026-12-18.md item 1; fictional parody, invented names.
+
+#### SQ-P19 — Operation Kitchen
+- **Scope:** post-MVP (Downtown; needs at least one bought HPD contact)
+- **Giver:** Commissioner Percy Pressley (an unmarked envelope paid from the "Civic Harmony Fund")
+- **Location:** Downtown — City Hall car park, then a chase across Downtown
+- **Objective:** Prosecutors are about to seize a USB drive carried by the chauffeur of City Comptroller Dudley Ledger. It holds the HPD's off-books accounts, including the commissioner's. Take the drive before the prosecutors' van arrives (quiet grab at a red light, or a car chase), then choose: **deliver it to Pressley**; **leak it to The Mizzle Courier**; or **sell copies to both sides**.
+- **Mechanics used:** Driving and chase (GDD); Wanted; Exposure; bought HPD contact (SYSTEM_INFLUENCE §3.1).
+- **Reward / effect (WKC, Heat, Exposure):** Placeholder. Deliver: +2,000 WKC, HPD patrols near the player's properties −10% for 7 in-game days. Leak: Exposure −4, Pressley is suspended and an Acting Commissioner raises patrols +10% for 7 days. Sell to both: +3,500 WKC, Exposure +6, flag `double_dealer` (after 5 in-game days both buyers find out and each sends a heavy, using the existing combat encounter).
+- **Story beat / consequence:** Headline: "Police Spied on Police to Find Out What the Police Knew." Whatever the choice, the drive is evidence at the Public Hearing (A4-7): delivered, it protects the player; leaked, it helps the prosecution of Pressley; sold twice, both sides bring it.
+- **PROPOSAL — needs Game Designer approval:** numbers and the `double_dealer` follow-up. Trend source: trends/2026-12-18.md item 2; fictional parody, invented names.
+
 ## 6. Mechanic proposals — PROPOSAL, needs Game Designer approval
 
 > Verdicts for P-01..P-37 are in [NARRATIVE_REVIEW_v0.2.md](../design/NARRATIVE_REVIEW_v0.2.md) §2. Rejected: P-10, P-19, P-21, P-28 (as mini-games); quests above now follow those verdicts. P-38 onwards are not yet reviewed. P-25 is applied as accepted with changes (16 Dec).
@@ -886,7 +906,7 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 | P-16 | **REVERSED.** Previously: Portuguese in-world names. Now: **everything is English** (STORY_BIBLE §12 rename table). GDD/README/SYSTEM_INFLUENCE need the new names. | Homolander's naming decision, 13 Dec. | Naming |
 | P-17 | **Paperwork vs Fraud system** — honest citizens (customers, regulars) face stamps and queues; the player's fronts can exploit automatic payouts. Components: (a) **ghost subscribers** — a front earns commission per fictional enrolee, an inspector is paid per form; (b) **proof of employment** — real payslips rejected, a street notary's stamped declaration accepted; (c) **stamp offices** with queues and a coffee shortcut. Choice tension: help honest citizens (Conscience, Public Reputation) or exploit the payouts (WKC, Exposure). | Strongest combo from the trends briefing; ties directly to the premise and to Exposure, Conscience and Public Reputation. Safe: documents and names are invented; no people involved. | Fronts, Exposure, Conscience, orders |
 | P-18 | **Premium Pink (mystery product with hidden effects)** | Customers rate by colour and label; reveals after the sale; adds risk to the economy. | Economy, Heat |
-| P-19 | **Official Truth Regulator (OTR): pluralism score on each article** | A story's Heat and spread depend on a score that favours and bribes can move. | Media |
+| P-19 | **Official Truth Regulator (OTR): pluralism score on each article** (rejected; RE-22 and RE-28 are now text-only flavour, 18 Dec) | A story's Heat and spread depend on a score that favours and bribes can move. | Media |
 | P-20 | **Emergency Logistics + Hospital Waiting List counter** | A fast route that damages the city; the Courier blames the player at 10 points. | Routes, Exposure, Conscience |
 | P-21 | **Page-count Grant mini-game** | Impact Grant payout scales with PDF pages; padding costs WKC. | Fronts |
 | P-22 | **Recurring "installation fee" for the Conflict of Interest Commission** | Reduces investigation risk; a satirical running cost. | Exposure |
@@ -912,6 +932,7 @@ Trend-derived quests (from docs/narrative/trends/2026-12-13.md) are fictional pa
 | P-42 | **"One-Twelfth Mode" city event** | RE-38: while the city budget is stuck, patrols and traffic lights run at reduced capacity for one in-game day (a crime window), with a catch at the end. Uses existing patrol-count tuning. | Heat, events |
 | P-43 | **Collegial Cover (bribe a whole board)** | Trend 16 Dec: ex-telecom boss Cornelius Quorum answers every question in an endless trial with "it was a board decision". Mechanic: bribe a whole board (3–5 members of one body, e.g. the Port Authority board) for one group price; the Exposure from that bribe is split across the members, so no single member reaches the informant or witness threshold. Cost: more WKC upfront than one bribe; if one member is caught, all of them are. Post-MVP. | Influence, Exposure |
 | P-44 | **Harbour Glut (supply-shock market event)** | Trend 16 Dec: an oversupply via the estuary halves the wholesale price of the top product for 3 in-game days while street prices stay flat (a margin windfall), but The Rust Crew floods the corners (more turf events) and the Dock Supplier pays part of deals in product instead of WKC. Headline: "Price of 'Powder' Falls Faster Than Rents; Economists Baffled." Needs the market layer (SYSTEM_ECONOMY_MARKET); MVP only if the GD wants it with the Sprint 2 market. | Economy, Heat |
+| P-45 | **Booth Maintenance Contract (laundering front and dead drop)** | Trend 18 Dec: EU-funded recycling kiosks bought at several times the market price. Post-MVP: once RE-41 has put Smart Inclusive Recycling Booths in the city, the player can buy the municipal maintenance contract (placeholder 5,000 WKC plus a Tier 2 Licensing Inspector favour). Each booth launders a small daily amount as "maintenance fees" (placeholder 300 WKC/day per booth) and works as a dead drop for deliveries. Risk: a regional procurement audit (10% per in-game month) adds Exposure +6 if the player maintains more than 3 booths. Fits the Steam trend for interactive fronts (briefing 18 Dec, design trend A). | Laundering, Exposure |
 
 ### 6.1 P-17 Paperwork vs Fraud — detail (proposed system)
 

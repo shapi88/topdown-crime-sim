@@ -1,8 +1,8 @@
 # Random Events
 
-> **Status:** v0.6 draft — pending Homolander review  
-> **Owner:** Narrator (narrative) · **Date:** 2026-12-16  
-> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md) · [trends/2026-12-14.md](./trends/2026-12-14.md) · [trends/2026-12-15.md](./trends/2026-12-15.md) · [trends/2026-12-16.md](./trends/2026-12-16.md)  
+> **Status:** v0.7 draft — pending Homolander review  
+> **Owner:** Narrator (narrative) · **Date:** 2026-12-18  
+> **Read with:** [GDD_MVP.md](../design/GDD_MVP.md) · [SYSTEM_INFLUENCE.md](../design/SYSTEM_INFLUENCE.md) · [trends/2026-12-13.md](./trends/2026-12-13.md) · [trends/2026-12-14.md](./trends/2026-12-14.md) · [trends/2026-12-15.md](./trends/2026-12-15.md) · [trends/2026-12-16.md](./trends/2026-12-16.md) · [trends/2026-12-18.md](./trends/2026-12-18.md)  
 > **Language rule (Homolander, 13 Dec 2026):** everything in docs/narrative/ is in English, including names of places, factions, characters and in-world terms. Old names appear only in the rename table (STORY_BIBLE §12). The currency stays **Woke Coin (WKC)**.  
 > **Scope rule:** MVP = Old Docks only. Everything else is marked **post-MVP**. All numbers are placeholders for the Game Designer to tune.
 
@@ -10,10 +10,10 @@
 
 ## 1. Overview
 
-- **40 events**: 18 for the MVP (Old Docks) and 22 post-MVP. Democracy-linked events (elections, polls, coalitions) are in [DEMOCRACY_NARRATIVE.md](./DEMOCRACY_NARRATIVE.md) §9 (DE-01 to DE-12).
-- **Satire-linked events:** RE-01, RE-02, RE-03, RE-04, RE-05, RE-06, RE-07, RE-08, RE-09, RE-12, RE-13, RE-14, RE-15, RE-16, RE-18, RE-21, RE-22, RE-23, RE-24, RE-25, RE-26, RE-27, RE-28, RE-29, RE-30, RE-31, RE-32, RE-33, RE-34, RE-35, RE-36, RE-37, RE-38, RE-39, RE-40.
-- **Trend-derived events** (from the 13 Dec briefing, fictional parodies): RE-21 (grant audit), RE-22 and RE-28 (truth regulator), RE-23 (commission), RE-24 (ambulance consequence), RE-25 (record seizure), RE-26 (shelter fund), RE-27 (drug-checking campaign). From the 14 Dec briefing: RE-34 (messaging-app outage), RE-35 (crowd barriers instead of housing), RE-36 (transparency files). From the 15 Dec briefing: RE-37 (sticker recall), RE-38 (budget by twelfths), RE-39 (blank-form grants). From the 16 Dec briefing: RE-40 (anti-corruption chief investigates herself).
-- **Tone B:** events are loud and cartoonish (parades, mascots, ribbon-cuttings) with consequences that are real. The Chains (RE-20) is the only exception: serious, text-only.
+- **42 events**: 19 for the MVP (Old Docks) and 23 post-MVP. Democracy-linked events (elections, polls, coalitions) are in [DEMOCRACY_NARRATIVE.md](./DEMOCRACY_NARRATIVE.md) §9 (DE-01 to DE-12).
+- **Satire-linked events:** RE-01, RE-02, RE-03, RE-04, RE-05, RE-06, RE-07, RE-08, RE-09, RE-12, RE-13, RE-14, RE-15, RE-16, RE-18, RE-21, RE-22, RE-23, RE-24, RE-25, RE-26, RE-27, RE-28, RE-29, RE-30, RE-31, RE-32, RE-33, RE-34, RE-35, RE-36, RE-37, RE-38, RE-39, RE-40, RE-41, RE-42.
+- **Trend-derived events** (from the 13 Dec briefing, fictional parodies): RE-21 (grant audit), RE-22 and RE-28 (truth regulator; text-only flavour since review P-19), RE-23 (commission), RE-24 (ambulance consequence), RE-25 (record seizure), RE-26 (shelter fund), RE-27 (drug-checking campaign). From the 14 Dec briefing: RE-34 (messaging-app outage), RE-35 (crowd barriers instead of housing), RE-36 (transparency files). From the 15 Dec briefing: RE-37 (sticker recall), RE-38 (budget by twelfths), RE-39 (blank-form grants). From the 16 Dec briefing: RE-40 (anti-corruption chief investigates herself). From the 18 Dec briefing: RE-41 (gold-plated recycling booth), RE-42 (marble helicopter).
+- **Tone B:** events are loud and cartoonish (parades, mascots, ribbon-cuttings) with consequences that are real. The Chains (RE-20) is the only exception: serious, text-only. RE-22 and RE-28 are text-only flavour (one headline or ticker line, no effect on systems).
 - Every event that touches numbers (patrols, prices, orders, Exposure, Loyalty) is a **PROPOSAL — needs Game Designer approval**; values are placeholders. Events that reuse an existing rule say so.
 - Foundation needed for the MVP events: a small **city-event scheduler** (QUESTS §6 P-04) that applies temporary modifiers to patrols, prices and orders and shows a banner/headline.
 - Content rules: no event mocks any group of people; no real people are named; no event involves trafficking except RE-20 (text only).
@@ -62,6 +62,8 @@
 | RE-38 | One-Twelfth Mode | MVP | yes |
 | RE-39 | The Blank Form Audit | post-MVP | yes |
 | RE-40 | Who Watches the Watchers? | post-MVP | yes |
+| RE-41 | The Golden Recycling Booth | MVP | yes |
+| RE-42 | The Marble Helicopter | post-MVP | yes |
 
 ---
 
@@ -215,11 +217,11 @@
 - **Notes / PROPOSAL:** PROPOSAL — placeholder fee 1,000 WKC or Exposure +4.
 
 ### RE-22 — The Pluralism Score
-- **Scope:** post-MVP · **satire-linked**
-- **Trigger:** A newspaper story about the player is published (M2 or higher outlet in the city).
-- **Effect on systems:** The Official Truth Regulator (OTR) rates the article with a smiley face and a "pluralism score". Bribes or favours can move the score: higher score = story spreads less (lower Exposure); lower score = more Heat.
-- **Flavour line (in-game):** Headline: "Regulator of Truth Investigated for Running a Side Business in Truth."
-- **Notes / PROPOSAL:** PROPOSAL — pluralism score on stories (QUESTS §6 P-19); placeholder ±5 Exposure.
+- **Scope:** post-MVP · **satire-linked** · **text-only flavour** (review P-19: rejected as a system)
+- **Trigger:** A Mizzle Courier story about the player's operation runs (any headline that already raises Exposure under the existing Media rules, SYSTEM_INFLUENCE §8); at most once per in-game week.
+- **Effect on systems:** **None of its own.** One extra line appears under the headline card: the Official Truth Regulator (OTR) has "rated" the article with smiley faces. There is no pluralism score, no bribe option and no Heat or Exposure change; the story's Exposure is handled only by the existing Exposure and Media Control rules.
+- **Flavour line (in-game):** "OTR Rates Article Three Smiley Faces out of Five. Regulator of Truth Investigated for Running a Side Business in Truth."
+- **Notes:** Text-only per [NARRATIVE_REVIEW_v0.2.md](../design/NARRATIVE_REVIEW_v0.2.md) §2 (P-19 rejected: it duplicates Exposure and Media Control). Needs only a headline string; no new system, no numbers.
 
 ### RE-23 — Commission Opening Day (Postponed)
 - **Scope:** post-MVP · **satire-linked**
@@ -257,11 +259,11 @@
 - **Notes / PROPOSAL:** PROPOSAL — customer distrust modifier; placeholder −20% demand for 2 days.
 
 ### RE-28 — Complaint to the Truth Regulator
-- **Scope:** post-MVP · **satire-linked**
-- **Trigger:** The player owns a TV outlet (M4) and a rival owns another.
-- **Effect on systems:** The rival channel files a complaint about "excessive airtime" for the player. The OTR opens a review; Exposure +5 unless the player pays a "pluralism correction fee".
-- **Flavour line (in-game):** Complaint: "Too much airtime, in a city with too much airtime."
-- **Notes / PROPOSAL:** PROPOSAL — placeholder fee 15,000 WKC or Exposure +5.
+- **Scope:** post-MVP · **satire-linked** · **text-only flavour** (review P-19: rejected as a system)
+- **Trigger:** The player owns a TV outlet (M4) and a rival owns another; at most once per in-game month.
+- **Effect on systems:** **None of its own.** A news-ticker line reports that the rival channel has complained to the OTR about the player's "excessive airtime" and that the OTR has opened a review. The review never ends. No fee, no Exposure change, no effect on airtime.
+- **Flavour line (in-game):** Complaint: "Too much airtime, in a city with too much airtime." One month later: "OTR Extends Review to Review the Review."
+- **Notes:** Text-only per [NARRATIVE_REVIEW_v0.2.md](../design/NARRATIVE_REVIEW_v0.2.md) §2 (P-19 rejected). Replaces the earlier placeholder "pluralism correction fee" (15,000 WKC or Exposure +5). Needs only two ticker strings.
 
 ### RE-29 — Parade of Pilots
 - **Scope:** MVP · **satire-linked**
@@ -346,3 +348,17 @@
 - **Effect on systems:** Inspector Prudence Spotless, head of HPD Internal Affairs (and quietly on the player's payroll), opens an investigation into Internal Affairs, leads it herself and clears herself in one afternoon. For that in-game day the evidence locker is "being reorganised". The player chooses: **buy the locker contents** (WKC) → one pending case file disappears; **leak the story** to The Mizzle Courier → Spotless is suspended and the player loses her as a contact; **do nothing** → no effect.
 - **Flavour line (in-game):** Headline: "Anti-Corruption Chief Investigates Herself, Finds Everything in Order."
 - **Notes / PROPOSAL:** Placeholders: locker 1,500 WKC and Exposure −5; leak Exposure −3 and the contact lost; buying the locker adds +1 to the "paper trail" the ACU can find later. Uses existing contact and Exposure rules; no new system.
+
+### RE-41 — The Golden Recycling Booth
+- **Scope:** MVP (Old Docks, Roundabout) · **satire-linked** (trend 18 Dec: EU-funded recycling kiosks bought at several times the normal price)
+- **Trigger:** Once, the first in-game morning after M2 is complete; the booth then stays as a permanent prop. Afterwards, 10% chance per in-game week of a "re-inauguration".
+- **Effect on systems:** City Hall installs a **Smart Inclusive Recycling Booth** at the Roundabout: a painted tin shack with a broken QR code and a lid that does not open. A plaque states its price: 300,000 WKC. The ribbon-cutting (mascots, a brass band of three) pulls patrols for 1 in-game hour. After the event the booth is ordinary cover that blocks patrol line of sight (existing cover rule).
+- **Flavour line (in-game):** Headline: "City Opens 300,000 WKC Smart Bin; Lid Still Doesn't Open."
+- **Notes / PROPOSAL:** Placeholders: +20% patrols at the Roundabout and −10% on the rest of the east side for 1 in-game hour during the ceremony. Needs the event scheduler (QUESTS §6 P-04) and one Art prop (CITY §5, item 2b). The booth as a laundering front and dead drop is post-MVP proposal **P-45** (QUESTS §6). The joke is the procurement, never the people who recycle.
+
+### RE-42 — The Marble Helicopter
+- **Scope:** post-MVP (Downtown, City Hall roof helipad) · **satire-linked** (trend 18 Dec: no-bid contracts that included a luxury aircraft with a marble shower)
+- **Trigger:** The player owns a newspaper (M2 or higher) or has met Iris Steadfast; 10% chance per in-game month.
+- **Effect on systems:** The HPD signs a no-bid 900,000 WKC contract for a "rapid-response patrol helicopter" with a minibar and a marble bathroom. It never flies: the marble is too heavy. The player chooses: **photograph it** for The Mizzle Courier (WKC bounty; the headline hurts the HPD, which patrols harder for a few days out of spite); **raid the minibar** (a crate of champagne to sell; seen = Wanted level 1); or **ignore it**.
+- **Flavour line (in-game):** Headline: "Police Helicopter Grounded: Marble Shower Exceeds Take-off Weight."
+- **Notes / PROPOSAL:** Placeholders: photo +800 WKC, Exposure −2, HPD patrols +10% city-wide for 3 in-game days; minibar +600 WKC, Heat +10 if seen. Uses existing Wanted, Heat and Exposure rules; no new system. Satire aimed at procurement and the police brass, not at officers on patrol.
